@@ -1,0 +1,3626 @@
+[
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1139.449831296223,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 157.294282253883,
+        "wet_stage_mass_kg": 41.294282253883026,
+        "propellant_mass_kg": 28.16485402849472,
+        "dry_stage_mass_kg": 13.129428225388303,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1893.6936690290408,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 66.92128166251209,
+        "wet_stage_mass_kg": 45.92128166251209,
+        "propellant_mass_kg": 27.21072786301064,
+        "dry_stage_mass_kg": 18.71055379950145,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1788.6936690290408,
+        "payload_kg": 86.92128166251209,
+        "initial_mass_kg": 191.7032783049296,
+        "wet_stage_mass_kg": 104.78199664241751,
+        "propellant_mass_kg": 74.60815704532742,
+        "dry_stage_mass_kg": 30.1738395970901,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 348.9975605588126,
+        "initial_mass_kg": 454.4026589703393,
+        "wet_stage_mass_kg": 105.40509841152667,
+        "propellant_mass_kg": 81.364588570374,
+        "dry_stage_mass_kg": 24.04050984115267,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 454.4026589703393,
+        "initial_mass_kg": 1139.449831296223,
+        "wet_stage_mass_kg": 685.0471723258837,
+        "propellant_mass_kg": 598.5424550932953,
+        "dry_stage_mass_kg": 86.50471723258838,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_df7cec411ae6",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 0,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1143.9699801812142,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.97391575290754,
+        "wet_stage_mass_kg": 40.973915752907544,
+        "propellant_mass_kg": 27.876524177616787,
+        "dry_stage_mass_kg": 13.097391575290754,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1917.5097953009142,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 67.47461315566566,
+        "wet_stage_mass_kg": 46.474613155665665,
+        "propellant_mass_kg": 27.69765957698578,
+        "dry_stage_mass_kg": 18.77695357867988,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1812.5097953009142,
+        "payload_kg": 87.47461315566566,
+        "initial_mass_kg": 194.27711760556647,
+        "wet_stage_mass_kg": 106.80250444990081,
+        "propellant_mass_kg": 76.38620391591272,
+        "dry_stage_mass_kg": 30.416300533988096,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 351.25103335847405,
+        "initial_mass_kg": 456.28459408593994,
+        "wet_stage_mass_kg": 105.03356072746593,
+        "propellant_mass_kg": 81.03020465471934,
+        "dry_stage_mass_kg": 24.00335607274659,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 456.28459408593994,
+        "initial_mass_kg": 1143.9699801812142,
+        "wet_stage_mass_kg": 687.6853860952742,
+        "propellant_mass_kg": 600.9168474857469,
+        "dry_stage_mass_kg": 86.76853860952743,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_5a144ec5cdf6",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 1,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1152.8077193113172,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.3783709323343,
+        "wet_stage_mass_kg": 40.378370932334306,
+        "propellant_mass_kg": 27.340533839100875,
+        "dry_stage_mass_kg": 13.037837093233431,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1962.3014033376874,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 68.53027605808418,
+        "wet_stage_mass_kg": 47.530276058084176,
+        "propellant_mass_kg": 28.626642931114077,
+        "dry_stage_mass_kg": 18.9036331269701,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1857.3014033376874,
+        "payload_kg": 88.53027605808418,
+        "initial_mass_kg": 199.23221974557327,
+        "wet_stage_mass_kg": 110.70194368748908,
+        "propellant_mass_kg": 79.81771044499038,
+        "dry_stage_mass_kg": 30.884233242498688,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 355.61059067790757,
+        "initial_mass_kg": 459.96413032128055,
+        "wet_stage_mass_kg": 104.35353964337297,
+        "propellant_mass_kg": 80.41818567903567,
+        "dry_stage_mass_kg": 23.935353964337295,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 459.96413032128055,
+        "initial_mass_kg": 1152.8077193113172,
+        "wet_stage_mass_kg": 692.8435889900368,
+        "propellant_mass_kg": 605.5592300910331,
+        "dry_stage_mass_kg": 87.28435889900368,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_0137ed586068",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 2,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1268.0828004391465,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 157.294282253883,
+        "wet_stage_mass_kg": 41.294282253883026,
+        "propellant_mass_kg": 28.16485402849472,
+        "dry_stage_mass_kg": 13.129428225388303,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1893.6936690290408,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 76.08315576871598,
+        "wet_stage_mass_kg": 55.08315576871598,
+        "propellant_mass_kg": 34.471513961095745,
+        "dry_stage_mass_kg": 20.611641807620238,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1788.6936690290408,
+        "payload_kg": 96.08315576871598,
+        "initial_mass_kg": 234.60372452613953,
+        "wet_stage_mass_kg": 138.52056875742355,
+        "propellant_mass_kg": 101.92768913138426,
+        "dry_stage_mass_kg": 36.5928796260393,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 391.89800678002257,
+        "initial_mass_kg": 507.9581740238038,
+        "wet_stage_mass_kg": 116.06016724378122,
+        "propellant_mass_kg": 90.9541505194031,
+        "dry_stage_mass_kg": 25.106016724378122,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 507.9581740238038,
+        "initial_mass_kg": 1268.0828004391465,
+        "wet_stage_mass_kg": 760.1246264153426,
+        "propellant_mass_kg": 666.1121637738083,
+        "dry_stage_mass_kg": 94.01246264153427,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_97d5a3d1ad30",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 3,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1276.5360037736496,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.97391575290754,
+        "wet_stage_mass_kg": 40.973915752907544,
+        "propellant_mass_kg": 27.876524177616787,
+        "dry_stage_mass_kg": 13.097391575290754,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1917.5097953009142,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 76.86422889542638,
+        "wet_stage_mass_kg": 55.86422889542638,
+        "propellant_mass_kg": 35.143236850066685,
+        "dry_stage_mass_kg": 20.720992045359694,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1812.5097953009142,
+        "payload_kg": 96.86422889542638,
+        "initial_mass_kg": 238.57951095330023,
+        "wet_stage_mass_kg": 141.71528205787385,
+        "propellant_mass_kg": 104.67514256977151,
+        "dry_stage_mass_kg": 37.04013948810234,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 395.5534267062078,
+        "initial_mass_kg": 511.477611236887,
+        "wet_stage_mass_kg": 115.92418453067921,
+        "propellant_mass_kg": 90.83176607761129,
+        "dry_stage_mass_kg": 25.09241845306792,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 511.477611236887,
+        "initial_mass_kg": 1276.5360037736496,
+        "wet_stage_mass_kg": 765.0583925367627,
+        "propellant_mass_kg": 670.5525532830864,
+        "dry_stage_mass_kg": 94.50583925367627,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_48c0e977a1af",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 4,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1282.9203306419865,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 157.294282253883,
+        "wet_stage_mass_kg": 41.294282253883026,
+        "propellant_mass_kg": 28.16485402849472,
+        "dry_stage_mass_kg": 13.129428225388303,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3682.3873380580817,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 239.55219668505612,
+        "wet_stage_mass_kg": 198.55219668505612,
+        "propellant_mass_kg": 152.7259330828494,
+        "dry_stage_mass_kg": 45.82626360220674,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 396.84647893893913,
+        "initial_mass_kg": 514.1356849483284,
+        "wet_stage_mass_kg": 117.28920600938929,
+        "propellant_mass_kg": 92.06028540845037,
+        "dry_stage_mass_kg": 25.228920600938928,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 514.1356849483284,
+        "initial_mass_kg": 1282.9203306419865,
+        "wet_stage_mass_kg": 768.7846456936581,
+        "propellant_mass_kg": 673.9061811242924,
+        "dry_stage_mass_kg": 94.87846456936582,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_74231145f8ce",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 12,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1293.0695342390622,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.3783709323343,
+        "wet_stage_mass_kg": 40.378370932334306,
+        "propellant_mass_kg": 27.340533839100875,
+        "dry_stage_mass_kg": 13.037837093233431,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1962.3014033376874,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 78.36074887706152,
+        "wet_stage_mass_kg": 57.36074887706152,
+        "propellant_mass_kg": 36.4302440342729,
+        "dry_stage_mass_kg": 20.930504842788615,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1857.3014033376874,
+        "payload_kg": 98.36074887706152,
+        "initial_mass_kg": 246.28499249393116,
+        "wet_stage_mass_kg": 147.92424361686963,
+        "propellant_mass_kg": 110.01484951050789,
+        "dry_stage_mass_kg": 37.909394106361745,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 402.66336342626545,
+        "initial_mass_kg": 518.3612410374515,
+        "wet_stage_mass_kg": 115.69787761118604,
+        "propellant_mass_kg": 90.62808985006744,
+        "dry_stage_mass_kg": 25.069787761118604,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 518.3612410374515,
+        "initial_mass_kg": 1293.0695342390622,
+        "wet_stage_mass_kg": 774.7082932016108,
+        "propellant_mass_kg": 679.2374638814497,
+        "dry_stage_mass_kg": 95.47082932016109,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_bd65a38e5936",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 5,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1293.6997515731773,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.97391575290754,
+        "wet_stage_mass_kg": 40.973915752907544,
+        "propellant_mass_kg": 27.876524177616787,
+        "dry_stage_mass_kg": 13.097391575290754,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3730.0195906018284,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 244.3154837593773,
+        "wet_stage_mass_kg": 203.3154837593773,
+        "propellant_mass_kg": 156.91762570825202,
+        "dry_stage_mass_kg": 46.39785805112527,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 401.28939951228483,
+        "initial_mass_kg": 518.6236279989672,
+        "wet_stage_mass_kg": 117.33422848668239,
+        "propellant_mass_kg": 92.10080563801415,
+        "dry_stage_mass_kg": 25.23342284866824,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 518.6236279989672,
+        "initial_mass_kg": 1293.6997515731773,
+        "wet_stage_mass_kg": 775.0761235742102,
+        "propellant_mass_kg": 679.5685112167893,
+        "dry_stage_mass_kg": 95.50761235742102,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_47aa698e4c15",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 13,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1314.9426262917812,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.3783709323343,
+        "wet_stage_mass_kg": 40.378370932334306,
+        "propellant_mass_kg": 27.340533839100875,
+        "dry_stage_mass_kg": 13.037837093233431,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3819.6028066753747,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 253.62262483663739,
+        "wet_stage_mass_kg": 212.62262483663739,
+        "propellant_mass_kg": 165.1079098562409,
+        "dry_stage_mass_kg": 47.514714980396484,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 410.0009957689717,
+        "initial_mass_kg": 527.467963198188,
+        "wet_stage_mass_kg": 117.46696742921638,
+        "propellant_mass_kg": 92.22027068629474,
+        "dry_stage_mass_kg": 25.24669674292164,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 527.467963198188,
+        "initial_mass_kg": 1314.9426262917812,
+        "wet_stage_mass_kg": 787.4746630935931,
+        "propellant_mass_kg": 690.7271967842338,
+        "dry_stage_mass_kg": 96.74746630935931,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_884204b9c2a4",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 14,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1526.2427155798355,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 208.6584108113259,
+        "wet_stage_mass_kg": 142.6584108113259,
+        "propellant_mass_kg": 107.9394015139668,
+        "dry_stage_mass_kg": 34.71900929735911,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 228.6584108113259,
+        "initial_mass_kg": 615.4414056839269,
+        "wet_stage_mass_kg": 386.782994872601,
+        "propellant_mass_kg": 318.3690354878889,
+        "dry_stage_mass_kg": 68.41395938471211,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 615.4414056839269,
+        "initial_mass_kg": 1526.2427155798355,
+        "wet_stage_mass_kg": 910.8013098959087,
+        "propellant_mass_kg": 801.7211789063178,
+        "dry_stage_mass_kg": 109.08013098959088,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_295bdc89e165",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 25,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1526.2427155798355,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 208.6584108113259,
+        "wet_stage_mass_kg": 142.6584108113259,
+        "propellant_mass_kg": 107.9394015139668,
+        "dry_stage_mass_kg": 34.71900929735911,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 228.6584108113259,
+        "initial_mass_kg": 615.4414056839269,
+        "wet_stage_mass_kg": 386.782994872601,
+        "propellant_mass_kg": 318.3690354878889,
+        "dry_stage_mass_kg": 68.41395938471211,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 615.4414056839269,
+        "initial_mass_kg": 1526.2427155798355,
+        "wet_stage_mass_kg": 910.8013098959087,
+        "propellant_mass_kg": 801.7211789063178,
+        "dry_stage_mass_kg": 109.08013098959088,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_dd577fd52627",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 24,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1526.2427155798355,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 208.6584108113259,
+        "wet_stage_mass_kg": 142.6584108113259,
+        "propellant_mass_kg": 107.9394015139668,
+        "dry_stage_mass_kg": 34.71900929735911,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 228.6584108113259,
+        "initial_mass_kg": 615.4414056839269,
+        "wet_stage_mass_kg": 386.782994872601,
+        "propellant_mass_kg": 318.3690354878889,
+        "dry_stage_mass_kg": 68.41395938471211,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 615.4414056839269,
+        "initial_mass_kg": 1526.2427155798355,
+        "wet_stage_mass_kg": 910.8013098959087,
+        "propellant_mass_kg": 801.7211789063178,
+        "dry_stage_mass_kg": 109.08013098959088,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_e539fd0ecc56",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 26,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1569.8828499095794,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 157.294282253883,
+        "wet_stage_mass_kg": 41.294282253883026,
+        "propellant_mass_kg": 28.16485402849472,
+        "dry_stage_mass_kg": 13.129428225388303,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3682.3873380580817,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 335.2572107834542,
+        "wet_stage_mass_kg": 294.2572107834542,
+        "propellant_mass_kg": 231.5612012737706,
+        "dry_stage_mass_kg": 62.69600950968359,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 492.5514930373372,
+        "initial_mass_kg": 633.6106968586878,
+        "wet_stage_mass_kg": 141.0592038213506,
+        "propellant_mass_kg": 113.45328343921553,
+        "dry_stage_mass_kg": 27.60592038213506,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 633.6106968586878,
+        "initial_mass_kg": 1569.8828499095794,
+        "wet_stage_mass_kg": 936.2721530508916,
+        "propellant_mass_kg": 824.6449377458024,
+        "dry_stage_mass_kg": 111.62721530508917,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_37d6e4e02e48",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 15,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1587.2820373079571,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 166.3224982495603,
+        "wet_stage_mass_kg": 50.32249824956032,
+        "propellant_mass_kg": 35.483798459613084,
+        "dry_stage_mass_kg": 14.838699789947238,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1893.6936690290408,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 66.92128166251209,
+        "wet_stage_mass_kg": 45.92128166251209,
+        "propellant_mass_kg": 27.21072786301064,
+        "dry_stage_mass_kg": 18.71055379950145,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1788.6936690290408,
+        "payload_kg": 86.92128166251209,
+        "initial_mass_kg": 191.7032783049296,
+        "wet_stage_mass_kg": 104.78199664241751,
+        "propellant_mass_kg": 74.60815704532742,
+        "dry_stage_mass_kg": 30.1738395970901,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 358.0257765544899,
+        "initial_mass_kg": 492.4014211748017,
+        "wet_stage_mass_kg": 134.37564462031187,
+        "propellant_mass_kg": 105.05056726587445,
+        "dry_stage_mass_kg": 29.325077354437425,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 492.4014211748017,
+        "initial_mass_kg": 1587.2820373079571,
+        "wet_stage_mass_kg": 1094.8806161331554,
+        "propellant_mass_kg": 945.8949421971768,
+        "dry_stage_mass_kg": 148.98567393597864,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_0e07b36a088b",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 6,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1592.1248066265935,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.89570213098457,
+        "wet_stage_mass_kg": 49.895702130984574,
+        "propellant_mass_kg": 35.108217875266426,
+        "dry_stage_mass_kg": 14.787484255718148,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1917.5097953009142,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 67.47461315566566,
+        "wet_stage_mass_kg": 46.474613155665665,
+        "propellant_mass_kg": 27.69765957698578,
+        "dry_stage_mass_kg": 18.77695357867988,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1812.5097953009142,
+        "payload_kg": 87.47461315566566,
+        "initial_mass_kg": 194.27711760556647,
+        "wet_stage_mass_kg": 106.80250444990081,
+        "propellant_mass_kg": 76.38620391591272,
+        "dry_stage_mass_kg": 30.416300533988096,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 360.17281973655105,
+        "initial_mass_kg": 493.9647488147337,
+        "wet_stage_mass_kg": 133.79192907818265,
+        "propellant_mass_kg": 104.53689758880071,
+        "dry_stage_mass_kg": 29.255031489381913,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 493.9647488147337,
+        "initial_mass_kg": 1592.1248066265935,
+        "wet_stage_mass_kg": 1098.1600578118598,
+        "propellant_mass_kg": 948.7808508744366,
+        "dry_stage_mass_kg": 149.37920693742316,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_d81e26097281",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 7,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1594.21434192046,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.97391575290754,
+        "wet_stage_mass_kg": 40.973915752907544,
+        "propellant_mass_kg": 27.876524177616787,
+        "dry_stage_mass_kg": 13.097391575290754,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3730.0195906018284,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 344.74480363722023,
+        "wet_stage_mass_kg": 303.74480363722023,
+        "propellant_mass_kg": 239.72053112800938,
+        "dry_stage_mass_kg": 64.02427250921085,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 501.7187193901278,
+        "initial_mass_kg": 643.7409581388586,
+        "wet_stage_mass_kg": 142.02223874873087,
+        "propellant_mass_kg": 114.32001487385779,
+        "dry_stage_mass_kg": 27.702223874873088,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 643.7409581388586,
+        "initial_mass_kg": 1594.21434192046,
+        "wet_stage_mass_kg": 950.4733837816013,
+        "propellant_mass_kg": 837.4260454034412,
+        "dry_stage_mass_kg": 113.04733837816013,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_c614ad7cceb7",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 16,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1601.709705024768,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.10307456494147,
+        "wet_stage_mass_kg": 49.103074564941465,
+        "propellant_mass_kg": 34.41070561714849,
+        "dry_stage_mass_kg": 14.692368947792975,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1962.3014033376874,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 68.53027605808418,
+        "wet_stage_mass_kg": 47.530276058084176,
+        "propellant_mass_kg": 28.626642931114077,
+        "dry_stage_mass_kg": 18.9036331269701,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1857.3014033376874,
+        "payload_kg": 88.53027605808418,
+        "initial_mass_kg": 199.23221974557327,
+        "wet_stage_mass_kg": 110.70194368748908,
+        "propellant_mass_kg": 79.81771044499038,
+        "dry_stage_mass_kg": 30.884233242498688,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 364.33529431051477,
+        "initial_mass_kg": 497.0589157274836,
+        "wet_stage_mass_kg": 132.72362141696885,
+        "propellant_mass_kg": 103.59678684693259,
+        "dry_stage_mass_kg": 29.126834570036262,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 497.0589157274836,
+        "initial_mass_kg": 1601.709705024768,
+        "wet_stage_mass_kg": 1104.6507892972843,
+        "propellant_mass_kg": 954.4926945816102,
+        "dry_stage_mass_kg": 150.1580947156741,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_96421f91fa18",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 8,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1643.0272470018504,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 156.3783709323343,
+        "wet_stage_mass_kg": 40.378370932334306,
+        "propellant_mass_kg": 27.340533839100875,
+        "dry_stage_mass_kg": 13.037837093233431,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3819.6028066753747,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 363.6831648949169,
+        "wet_stage_mass_kg": 322.6831648949169,
+        "propellant_mass_kg": 256.00752180962854,
+        "dry_stage_mass_kg": 66.67564308528837,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 520.0615358272512,
+        "initial_mass_kg": 664.063899374749,
+        "wet_stage_mass_kg": 144.00236354749777,
+        "propellant_mass_kg": 116.10212719274799,
+        "dry_stage_mass_kg": 27.90023635474978,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 664.063899374749,
+        "initial_mass_kg": 1643.0272470018504,
+        "wet_stage_mass_kg": 978.9633476271013,
+        "propellant_mass_kg": 863.0670128643911,
+        "dry_stage_mass_kg": 115.89633476271013,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_dca0a9612ba1",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 17,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1762.704837811036,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 166.3224982495603,
+        "wet_stage_mass_kg": 50.32249824956032,
+        "propellant_mass_kg": 35.483798459613084,
+        "dry_stage_mass_kg": 14.838699789947238,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1893.6936690290408,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 76.08315576871598,
+        "wet_stage_mass_kg": 55.08315576871598,
+        "propellant_mass_kg": 34.471513961095745,
+        "dry_stage_mass_kg": 20.611641807620238,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1788.6936690290408,
+        "payload_kg": 96.08315576871598,
+        "initial_mass_kg": 234.60372452613953,
+        "wet_stage_mass_kg": 138.52056875742355,
+        "propellant_mass_kg": 101.92768913138426,
+        "dry_stage_mass_kg": 36.5928796260393,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 400.92622277569984,
+        "initial_mass_kg": 549.0308607901395,
+        "wet_stage_mass_kg": 148.10463801443962,
+        "propellant_mass_kg": 117.13208145270686,
+        "dry_stage_mass_kg": 30.972556561732752,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 549.0308607901395,
+        "initial_mass_kg": 1762.704837811036,
+        "wet_stage_mass_kg": 1213.6739770208965,
+        "propellant_mass_kg": 1050.4330997783889,
+        "dry_stage_mass_kg": 163.24087724250757,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_d710fa31ceb0",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 9,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1772.8154043004201,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.89570213098457,
+        "wet_stage_mass_kg": 49.895702130984574,
+        "propellant_mass_kg": 35.108217875266426,
+        "dry_stage_mass_kg": 14.787484255718148,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1917.5097953009142,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 76.86422889542638,
+        "wet_stage_mass_kg": 55.86422889542638,
+        "propellant_mass_kg": 35.143236850066685,
+        "dry_stage_mass_kg": 20.720992045359694,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1812.5097953009142,
+        "payload_kg": 96.86422889542638,
+        "initial_mass_kg": 238.57951095330023,
+        "wet_stage_mass_kg": 141.71528205787385,
+        "propellant_mass_kg": 104.67514256977151,
+        "dry_stage_mass_kg": 37.04013948810234,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 404.4752130842848,
+        "initial_mass_kg": 552.2947222314428,
+        "wet_stage_mass_kg": 147.81950914715802,
+        "propellant_mass_kg": 116.88116804949905,
+        "dry_stage_mass_kg": 30.938341097658963,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 552.2947222314428,
+        "initial_mass_kg": 1772.8154043004201,
+        "wet_stage_mass_kg": 1220.5206820689773,
+        "propellant_mass_kg": 1056.4582002207,
+        "dry_stage_mass_kg": 164.06248184827726,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_abfc05ca7ea9",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 10,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": true,
+    "imleo_kg": 1782.939472198113,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 166.3224982495603,
+        "wet_stage_mass_kg": 50.32249824956032,
+        "propellant_mass_kg": 35.483798459613084,
+        "dry_stage_mass_kg": 14.838699789947238,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3682.3873380580817,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 239.55219668505612,
+        "wet_stage_mass_kg": 198.55219668505612,
+        "propellant_mass_kg": 152.7259330828494,
+        "dry_stage_mass_kg": 45.82626360220674,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 405.8746949346164,
+        "initial_mass_kg": 555.5629421551347,
+        "wet_stage_mass_kg": 149.68824722051826,
+        "propellant_mass_kg": 118.52565755405607,
+        "dry_stage_mass_kg": 31.162589666462193,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 555.5629421551347,
+        "initial_mass_kg": 1782.939472198113,
+        "wet_stage_mass_kg": 1227.3765300429784,
+        "propellant_mass_kg": 1062.491346437821,
+        "dry_stage_mass_kg": 164.8851836051574,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_63d9e8263669",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 18,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_staged_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": true,
+    "imleo_kg": 1792.7010171796578,
+    "complexity_score": 4,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.10307456494147,
+        "wet_stage_mass_kg": 49.103074564941465,
+        "propellant_mass_kg": 34.41070561714849,
+        "dry_stage_mass_kg": 14.692368947792975,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Lunar ascent stage",
+        "dv_m_s": 1962.3014033376874,
+        "payload_kg": 21.0,
+        "initial_mass_kg": 78.36074887706152,
+        "wet_stage_mass_kg": 57.36074887706152,
+        "propellant_mass_kg": 36.4302440342729,
+        "dry_stage_mass_kg": 20.930504842788615,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Lunar descent stage",
+        "dv_m_s": 1857.3014033376874,
+        "payload_kg": 98.36074887706152,
+        "initial_mass_kg": 246.28499249393116,
+        "wet_stage_mass_kg": 147.92424361686963,
+        "propellant_mass_kg": 110.01484951050789,
+        "dry_stage_mass_kg": 37.909394106361745,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 411.3880670588726,
+        "initial_mass_kg": 558.7141335652564,
+        "wet_stage_mass_kg": 147.3260665063838,
+        "propellant_mass_kg": 116.44693852561774,
+        "dry_stage_mass_kg": 30.879127980766057,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 558.7141335652564,
+        "initial_mass_kg": 1792.7010171796578,
+        "wet_stage_mass_kg": 1233.9868836144014,
+        "propellant_mass_kg": 1068.3084575806733,
+        "dry_stage_mass_kg": 165.67842603372816,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_4b81b8a2c9b8",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 11,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": true,
+    "imleo_kg": 1796.2099948914022,
+    "complexity_score": 3,
+    "failure_code": null,
+    "failure_detail": null,
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.89570213098457,
+        "wet_stage_mass_kg": 49.895702130984574,
+        "propellant_mass_kg": 35.108217875266426,
+        "dry_stage_mass_kg": 14.787484255718148,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3730.0195906018284,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 244.3154837593773,
+        "wet_stage_mass_kg": 203.3154837593773,
+        "propellant_mass_kg": 156.91762570825202,
+        "dry_stage_mass_kg": 46.39785805112527,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 410.2111858903619,
+        "initial_mass_kg": 559.8468907716681,
+        "wet_stage_mass_kg": 149.63570488130625,
+        "propellant_mass_kg": 118.4794202955495,
+        "dry_stage_mass_kg": 31.15628458575675,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 559.8468907716681,
+        "initial_mass_kg": 1796.2099948914022,
+        "wet_stage_mass_kg": 1236.363104119734,
+        "propellant_mass_kg": 1070.399531625366,
+        "dry_stage_mass_kg": 165.9635724943681,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_d4f40dd15d8b",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 19,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 1822.4851074125238,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "1822.5 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.10307456494147,
+        "wet_stage_mass_kg": 49.103074564941465,
+        "propellant_mass_kg": 34.41070561714849,
+        "dry_stage_mass_kg": 14.692368947792975,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3819.6028066753747,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 253.62262483663739,
+        "wet_stage_mass_kg": 212.62262483663739,
+        "propellant_mass_kg": 165.1079098562409,
+        "dry_stage_mass_kg": 47.514714980396484,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 418.7256994015788,
+        "initial_mass_kg": 568.328940389129,
+        "wet_stage_mass_kg": 149.60324098755018,
+        "propellant_mass_kg": 118.45085206904416,
+        "dry_stage_mass_kg": 31.15238891850602,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 568.328940389129,
+        "initial_mass_kg": 1822.4851074125238,
+        "wet_stage_mass_kg": 1254.1561670233948,
+        "propellant_mass_kg": 1086.0574269805875,
+        "dry_stage_mass_kg": 168.09874004280738,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_fb7c157e70a2",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 20,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 1968.4268765127626,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "1968.4 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 208.6584108113259,
+        "wet_stage_mass_kg": 142.6584108113259,
+        "propellant_mass_kg": 107.9394015139668,
+        "dry_stage_mass_kg": 34.71900929735911,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 228.6584108113259,
+        "initial_mass_kg": 615.4414056839269,
+        "wet_stage_mass_kg": 386.782994872601,
+        "propellant_mass_kg": 318.3690354878889,
+        "dry_stage_mass_kg": 68.41395938471211,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 615.4414056839269,
+        "initial_mass_kg": 1968.4268765127626,
+        "wet_stage_mass_kg": 1352.9854708288358,
+        "propellant_mass_kg": 1173.0272143293755,
+        "dry_stage_mass_kg": 179.95825649946028,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_33194234e10d",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 32,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 1968.4268765127626,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "1968.4 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 208.6584108113259,
+        "wet_stage_mass_kg": 142.6584108113259,
+        "propellant_mass_kg": 107.9394015139668,
+        "dry_stage_mass_kg": 34.71900929735911,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 228.6584108113259,
+        "initial_mass_kg": 615.4414056839269,
+        "wet_stage_mass_kg": 386.782994872601,
+        "propellant_mass_kg": 318.3690354878889,
+        "dry_stage_mass_kg": 68.41395938471211,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 615.4414056839269,
+        "initial_mass_kg": 1968.4268765127626,
+        "wet_stage_mass_kg": 1352.9854708288358,
+        "propellant_mass_kg": 1173.0272143293755,
+        "dry_stage_mass_kg": 179.95825649946028,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_7fa101f180c6",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 31,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 1968.4268765127626,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "1968.4 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 208.6584108113259,
+        "wet_stage_mass_kg": 142.6584108113259,
+        "propellant_mass_kg": 107.9394015139668,
+        "dry_stage_mass_kg": 34.71900929735911,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 228.6584108113259,
+        "initial_mass_kg": 615.4414056839269,
+        "wet_stage_mass_kg": 386.782994872601,
+        "propellant_mass_kg": 318.3690354878889,
+        "dry_stage_mass_kg": 68.41395938471211,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 615.4414056839269,
+        "initial_mass_kg": 1968.4268765127626,
+        "wet_stage_mass_kg": 1352.9854708288358,
+        "propellant_mass_kg": 1173.0272143293755,
+        "dry_stage_mass_kg": 179.95825649946028,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_f110e7537adb",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 30,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 2174.283690595245,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2174.3 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 166.3224982495603,
+        "wet_stage_mass_kg": 50.32249824956032,
+        "propellant_mass_kg": 35.483798459613084,
+        "dry_stage_mass_kg": 14.838699789947238,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3682.3873380580817,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 335.2572107834542,
+        "wet_stage_mass_kg": 294.2572107834542,
+        "propellant_mass_kg": 231.5612012737706,
+        "dry_stage_mass_kg": 62.69600950968359,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 870.6977145775772,
+        "payload_kg": 501.5797090330145,
+        "initial_mass_kg": 681.8954583444598,
+        "wet_stage_mass_kg": 180.3157493114453,
+        "propellant_mass_kg": 145.47785939407186,
+        "dry_stage_mass_kg": 34.83788991737343,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 681.8954583444598,
+        "initial_mass_kg": 2174.283690595245,
+        "wet_stage_mass_kg": 1492.3882322507852,
+        "propellant_mass_kg": 1295.701644380691,
+        "dry_stage_mass_kg": 196.68658787009423,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_6ffd7970c6ad",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 21,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 2174.595902680562,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2174.6 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 254.35529393928124,
+        "wet_stage_mass_kg": 188.35529393928124,
+        "propellant_mass_kg": 144.78555278778185,
+        "dry_stage_mass_kg": 43.56974115149937,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 274.35529393928124,
+        "initial_mass_kg": 885.3791137465794,
+        "wet_stage_mass_kg": 611.0238198072981,
+        "propellant_mass_kg": 503.98048503427634,
+        "dry_stage_mass_kg": 107.04333477302174,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 885.3791137465794,
+        "initial_mass_kg": 2174.595902680562,
+        "wet_stage_mass_kg": 1289.2167889339826,
+        "propellant_mass_kg": 1142.2951100405844,
+        "dry_stage_mass_kg": 146.92167889339828,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_47c9e6011985",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 29,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 2174.595902680562,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2174.6 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 254.35529393928124,
+        "wet_stage_mass_kg": 188.35529393928124,
+        "propellant_mass_kg": 144.78555278778185,
+        "dry_stage_mass_kg": 43.56974115149937,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 274.35529393928124,
+        "initial_mass_kg": 885.3791137465794,
+        "wet_stage_mass_kg": 611.0238198072981,
+        "propellant_mass_kg": 503.98048503427634,
+        "dry_stage_mass_kg": 107.04333477302174,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 885.3791137465794,
+        "initial_mass_kg": 2174.595902680562,
+        "wet_stage_mass_kg": 1289.2167889339826,
+        "propellant_mass_kg": 1142.2951100405844,
+        "dry_stage_mass_kg": 146.92167889339828,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_5e411d713ff6",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 27,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 2174.595902680562,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2174.6 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 254.35529393928124,
+        "wet_stage_mass_kg": 188.35529393928124,
+        "propellant_mass_kg": 144.78555278778185,
+        "dry_stage_mass_kg": 43.56974115149937,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 274.35529393928124,
+        "initial_mass_kg": 885.3791137465794,
+        "wet_stage_mass_kg": 611.0238198072981,
+        "propellant_mass_kg": 503.98048503427634,
+        "dry_stage_mass_kg": 107.04333477302174,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 885.3791137465794,
+        "initial_mass_kg": 2174.595902680562,
+        "wet_stage_mass_kg": 1289.2167889339826,
+        "propellant_mass_kg": 1142.2951100405844,
+        "dry_stage_mass_kg": 146.92167889339828,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_c4c79901c668",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 28,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 2205.8184259815393,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2205.8 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.89570213098457,
+        "wet_stage_mass_kg": 49.895702130984574,
+        "propellant_mass_kg": 35.108217875266426,
+        "dry_stage_mass_kg": 14.787484255718148,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3730.0195906018284,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 344.74480363722023,
+        "wet_stage_mass_kg": 303.74480363722023,
+        "propellant_mass_kg": 239.72053112800938,
+        "dry_stage_mass_kg": 64.02427250921085,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 862.7954471654054,
+        "payload_kg": 510.6405057682048,
+        "initial_mass_kg": 692.0754029595411,
+        "wet_stage_mass_kg": 181.43489719133632,
+        "propellant_mass_kg": 146.46270952837597,
+        "dry_stage_mass_kg": 34.97218766296036,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 692.0754029595411,
+        "initial_mass_kg": 2205.8184259815393,
+        "wet_stage_mass_kg": 1513.7430230219982,
+        "propellant_mass_kg": 1314.4938602593584,
+        "dry_stage_mass_kg": 199.24916276263977,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_dc8a7e4ae97a",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 22,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "lor_single_lander",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 2269.230447472006,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2269.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "TEI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 116.0,
+        "initial_mass_kg": 165.10307456494147,
+        "wet_stage_mass_kg": 49.103074564941465,
+        "propellant_mass_kg": 34.41070561714849,
+        "dry_stage_mass_kg": 14.692368947792975,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "Single lunar lander",
+        "dv_m_s": 3819.6028066753747,
+        "payload_kg": 41.0,
+        "initial_mass_kg": 363.6831648949169,
+        "wet_stage_mass_kg": 322.6831648949169,
+        "propellant_mass_kg": 256.00752180962854,
+        "dry_stage_mass_kg": 66.67564308528837,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "LOI stage",
+        "dv_m_s": 848.0573595290758,
+        "payload_kg": 528.7862394598584,
+        "initial_mass_kg": 712.5458733407152,
+        "wet_stage_mass_kg": 183.75963388085682,
+        "propellant_mass_kg": 148.508477815154,
+        "dry_stage_mass_kg": 35.251156065702816,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 712.5458733407152,
+        "initial_mass_kg": 2269.230447472006,
+        "wet_stage_mass_kg": 1556.6845741312907,
+        "propellant_mass_kg": 1352.2824252355358,
+        "dry_stage_mass_kg": 204.40214889575486,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_0089d418ac56",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 23,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 2311.365963393239,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2311.4 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 942.3224548990523,
+        "wet_stage_mass_kg": 856.3224548990523,
+        "propellant_mass_kg": 722.763760311166,
+        "dry_stage_mass_kg": 133.5586945878863,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 942.3224548990523,
+        "initial_mass_kg": 2311.365963393239,
+        "wet_stage_mass_kg": 1369.0435084941864,
+        "propellant_mass_kg": 1214.139157644768,
+        "dry_stage_mass_kg": 154.90435084941865,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_081f38424d10",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 38,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 2311.365963393239,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2311.4 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 942.3224548990523,
+        "wet_stage_mass_kg": 856.3224548990523,
+        "propellant_mass_kg": 722.763760311166,
+        "dry_stage_mass_kg": 133.5586945878863,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 942.3224548990523,
+        "initial_mass_kg": 2311.365963393239,
+        "wet_stage_mass_kg": 1369.0435084941864,
+        "propellant_mass_kg": 1214.139157644768,
+        "dry_stage_mass_kg": 154.90435084941865,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_104474c1d2bc",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 37,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 2311.365963393239,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2311.4 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 942.3224548990523,
+        "wet_stage_mass_kg": 856.3224548990523,
+        "propellant_mass_kg": 722.763760311166,
+        "dry_stage_mass_kg": 133.5586945878863,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 942.3224548990523,
+        "initial_mass_kg": 2311.365963393239,
+        "wet_stage_mass_kg": 1369.0435084941864,
+        "propellant_mass_kg": 1214.139157644768,
+        "dry_stage_mass_kg": 154.90435084941865,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_b9aa847c14c0",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 36,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 2804.6214253443504,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2804.6 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 254.35529393928124,
+        "wet_stage_mass_kg": 188.35529393928124,
+        "propellant_mass_kg": 144.78555278778185,
+        "dry_stage_mass_kg": 43.56974115149937,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 274.35529393928124,
+        "initial_mass_kg": 885.3791137465794,
+        "wet_stage_mass_kg": 611.0238198072981,
+        "propellant_mass_kg": 503.98048503427634,
+        "dry_stage_mass_kg": 107.04333477302174,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 885.3791137465794,
+        "initial_mass_kg": 2804.6214253443504,
+        "wet_stage_mass_kg": 1919.242311597771,
+        "propellant_mass_kg": 1671.3332342060385,
+        "dry_stage_mass_kg": 247.90907739173252,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_15c276c5dab2",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 35,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 2804.6214253443504,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2804.6 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 254.35529393928124,
+        "wet_stage_mass_kg": 188.35529393928124,
+        "propellant_mass_kg": 144.78555278778185,
+        "dry_stage_mass_kg": 43.56974115149937,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 274.35529393928124,
+        "initial_mass_kg": 885.3791137465794,
+        "wet_stage_mass_kg": 611.0238198072981,
+        "propellant_mass_kg": 503.98048503427634,
+        "dry_stage_mass_kg": 107.04333477302174,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 885.3791137465794,
+        "initial_mass_kg": 2804.6214253443504,
+        "wet_stage_mass_kg": 1919.242311597771,
+        "propellant_mass_kg": 1671.3332342060385,
+        "dry_stage_mass_kg": 247.90907739173252,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_7112af6e4fc7",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 33,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_staged_return",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 2804.6214253443504,
+    "complexity_score": 3,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2804.6 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Surface-to-Earth return stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 66.0,
+        "initial_mass_kg": 254.35529393928124,
+        "wet_stage_mass_kg": 188.35529393928124,
+        "propellant_mass_kg": 144.78555278778185,
+        "dry_stage_mass_kg": 43.56974115149937,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "Direct lunar descent stage",
+        "dv_m_s": 2642.839870694585,
+        "payload_kg": 274.35529393928124,
+        "initial_mass_kg": 885.3791137465794,
+        "wet_stage_mass_kg": 611.0238198072981,
+        "propellant_mass_kg": 503.98048503427634,
+        "dry_stage_mass_kg": 107.04333477302174,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 885.3791137465794,
+        "initial_mass_kg": 2804.6214253443504,
+        "wet_stage_mass_kg": 1919.242311597771,
+        "propellant_mass_kg": 1671.3332342060385,
+        "dry_stage_mass_kg": 247.90907739173252,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_c2c9c836cb8b",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 34,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 2981.0166085356655,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2981.0 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 942.3224548990523,
+        "wet_stage_mass_kg": 856.3224548990523,
+        "propellant_mass_kg": 722.763760311166,
+        "dry_stage_mass_kg": 133.5586945878863,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 942.3224548990523,
+        "initial_mass_kg": 2981.0166085356655,
+        "wet_stage_mass_kg": 2038.694153636613,
+        "propellant_mass_kg": 1776.4508552002194,
+        "dry_stage_mass_kg": 262.24329843639356,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_c3f3bc41b70d",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 42,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 2981.0166085356655,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2981.0 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 942.3224548990523,
+        "wet_stage_mass_kg": 856.3224548990523,
+        "propellant_mass_kg": 722.763760311166,
+        "dry_stage_mass_kg": 133.5586945878863,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 942.3224548990523,
+        "initial_mass_kg": 2981.0166085356655,
+        "wet_stage_mass_kg": 2038.694153636613,
+        "propellant_mass_kg": 1776.4508552002194,
+        "dry_stage_mass_kg": 262.24329843639356,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_cf91bae72cda",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 43,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "methalox",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 2981.0166085356655,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "2981.0 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 942.3224548990523,
+        "wet_stage_mass_kg": 856.3224548990523,
+        "propellant_mass_kg": 722.763760311166,
+        "dry_stage_mass_kg": 133.5586945878863,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 942.3224548990523,
+        "initial_mass_kg": 2981.0166085356655,
+        "wet_stage_mass_kg": 2038.694153636613,
+        "propellant_mass_kg": 1776.4508552002194,
+        "dry_stage_mass_kg": 262.24329843639356,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_d6d892d313a4",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 44,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 5533.151824750721,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "5533.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 2283.692418965237,
+        "wet_stage_mass_kg": 2197.692418965237,
+        "propellant_mass_kg": 1859.9154803101037,
+        "dry_stage_mass_kg": 337.77693865513316,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 2283.692418965237,
+        "initial_mass_kg": 5533.151824750721,
+        "wet_stage_mass_kg": 3249.4594057854843,
+        "propellant_mass_kg": 2906.513465206936,
+        "dry_stage_mass_kg": 342.94594057854846,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_75c64ced3609",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 40,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 5533.151824750721,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "5533.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 2283.692418965237,
+        "wet_stage_mass_kg": 2197.692418965237,
+        "propellant_mass_kg": 1859.9154803101037,
+        "dry_stage_mass_kg": 337.77693865513316,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 2283.692418965237,
+        "initial_mass_kg": 5533.151824750721,
+        "wet_stage_mass_kg": 3249.4594057854843,
+        "propellant_mass_kg": 2906.513465206936,
+        "dry_stage_mass_kg": 342.94594057854846,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_846087b9511e",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 41,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "cryogenic",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 5533.151824750721,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "5533.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 2283.692418965237,
+        "wet_stage_mass_kg": 2197.692418965237,
+        "propellant_mass_kg": 1859.9154803101037,
+        "dry_stage_mass_kg": 337.77693865513316,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 2283.692418965237,
+        "initial_mass_kg": 5533.151824750721,
+        "wet_stage_mass_kg": 3249.4594057854843,
+        "propellant_mass_kg": 2906.513465206936,
+        "dry_stage_mass_kg": 342.94594057854846,
+        "isp_s": 450.0,
+        "inert_fraction": 0.1
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_ec837dee128d",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 39,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 200.0
+    },
+    "feasible": false,
+    "imleo_kg": 7136.220636785887,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "7136.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 848.0573595290758,
+      "lunar_descent_from_llo": 1857.3014033376874,
+      "lunar_ascent_to_llo": 1857.3014033376874,
+      "tei_from_llo": 848.0573595290758,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 2283.692418965237,
+        "wet_stage_mass_kg": 2197.692418965237,
+        "propellant_mass_kg": 1859.9154803101037,
+        "dry_stage_mass_kg": 337.77693865513316,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 2283.692418965237,
+        "initial_mass_kg": 7136.220636785887,
+        "wet_stage_mass_kg": 4852.528217820651,
+        "propellant_mass_kg": 4252.624831682173,
+        "dry_stage_mass_kg": 599.903386138478,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_98a0f8c8a509",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 47,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 50.0
+    },
+    "feasible": false,
+    "imleo_kg": 7136.220636785887,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "7136.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 870.6977145775772,
+      "lunar_descent_from_llo": 1788.6936690290408,
+      "lunar_ascent_to_llo": 1788.6936690290408,
+      "tei_from_llo": 870.6977145775772,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 2283.692418965237,
+        "wet_stage_mass_kg": 2197.692418965237,
+        "propellant_mass_kg": 1859.9154803101037,
+        "dry_stage_mass_kg": 337.77693865513316,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 2283.692418965237,
+        "initial_mass_kg": 7136.220636785887,
+        "wet_stage_mass_kg": 4852.528217820651,
+        "propellant_mass_kg": 4252.624831682173,
+        "dry_stage_mass_kg": 599.903386138478,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_aeb4d8ea1005",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 45,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  },
+  {
+    "candidate": {
+      "architecture": "direct_single_vehicle",
+      "deep_space_propulsion": "methalox",
+      "lunar_propulsion": "hypergolic",
+      "lunar_orbit_altitude_km": 100.0
+    },
+    "feasible": false,
+    "imleo_kg": 7136.220636785887,
+    "complexity_score": 2,
+    "failure_code": "IMLEO_LIMIT_EXCEEDED",
+    "failure_detail": "7136.2 kg > 1800.0 kg",
+    "dv_budget_m_s": {
+      "tli": 3287.912264403609,
+      "loi": 862.7954471654054,
+      "lunar_descent_from_llo": 1812.5097953009142,
+      "lunar_ascent_to_llo": 1812.5097953009142,
+      "tei_from_llo": 862.7954471654054,
+      "direct_lunar_descent": 2642.839870694585,
+      "direct_surface_to_earth": 2642.839870694585,
+      "rendezvous": 105.0
+    },
+    "stages": [
+      {
+        "name": "Single lunar surface vehicle",
+        "dv_m_s": 5285.67974138917,
+        "payload_kg": 86.0,
+        "initial_mass_kg": 2283.692418965237,
+        "wet_stage_mass_kg": 2197.692418965237,
+        "propellant_mass_kg": 1859.9154803101037,
+        "dry_stage_mass_kg": 337.77693865513316,
+        "isp_s": 320.0,
+        "inert_fraction": 0.14
+      },
+      {
+        "name": "TLI stage",
+        "dv_m_s": 3287.912264403609,
+        "payload_kg": 2283.692418965237,
+        "initial_mass_kg": 7136.220636785887,
+        "wet_stage_mass_kg": 4852.528217820651,
+        "propellant_mass_kg": 4252.624831682173,
+        "dry_stage_mass_kg": 599.903386138478,
+        "isp_s": 370.0,
+        "inert_fraction": 0.12
+      }
+    ],
+    "notes": [
+      "F0 uses ideal impulsive burns and a mean Earth-Moon distance.",
+      "Generic propulsion-family values are placeholders; replace with scenario-specific values."
+    ],
+    "candidate_id": "c_b048c542c73d",
+    "parent_id": null,
+    "mutation": "grid_seed",
+    "hypothesis": "在当前 F0 假设与约束下评估这个种子任务架构。",
+    "evaluation_index": 46,
+    "search_strategy": "grid",
+    "fidelity": "F0",
+    "validation_status": "SCREENED_F0"
+  }
+]

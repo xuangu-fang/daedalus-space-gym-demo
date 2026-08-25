@@ -1,0 +1,32 @@
+# Daedalus SpaceGym · 中文可视化 Demo
+
+这个公开仓库只用于展示 Daedalus SpaceGym 的交互式工程探索观测站，不包含核心仿真与搜索源码。
+
+[打开在线 Observatory](https://xuangu-fang.github.io/daedalus-space-gym-demo/)
+
+## 当前展示内容
+
+- 48 个候选月球采样返回任务架构；
+- 质量与架构复杂度搜索分布；
+- F0 成功/失败筛选与失败图谱；
+- 所选候选方案的任务拓扑和阶段质量账本；
+- 按实际评估顺序进行的探索过程回放；
+- 可复现的运行配置、行动轨迹和 provenance。
+
+当前结果中共有 23 个候选方案通过 F0 筛选。最佳候选为 `lor_staged_lander + cryogenic + methalox`，IMLEO 约为 1139.4 kg。
+
+## 证据边界
+
+F0 使用解析近似和理想火箭方程进行架构级筛选。页面中的轨道图是任务结构示意，不是基于真实历元的准确轨迹，也不代表工程认证。
+
+后续版本将加入 SPICE + PyKEP 的 F1 轨迹、跨保真度偏差和真实候选 mutation 谱系。
+
+## 可复现文件
+
+`observatory-v1/` 中保留：
+
+- `results.json`
+- `actions.jsonl`
+- `run_manifest.json`
+- `mission.yaml`
+- `report.html`
