@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "run_2d9c7cbc144d",
+  "created_at_utc": "2026-08-25T11:59:45.739310+00:00",
+  "project": "daedalus_spacegym_v0",
+  "fidelity": "F0",
+  "validation_status": "SCREENED_F1_OUTBOUND",
+  "strategy": "f1_promotion",
+  "seed": 0,
+  "budget": 27,
+  "search": {
+    "strategy": "f1_promotion",
+    "seed": 0,
+    "budget": 27
+  },
+  "config_path": "configs/lunar_sample_return_v0.yaml",
+  "config_sha256": "a7fb16fea9ed22bf3063313a91aa60574ff741e8dacc57a35da203caf6182534",
+  "git": {
+    "commit": "b46a427e11f8aee74a82c7031379590c532d2cde",
+    "branch": "main",
+    "dirty": false
+  },
+  "host": {
+    "python": "3.11.16 | packaged by conda-forge | (main, Aug 21 2026, 22:44:51) [GCC 14.4.0]",
+    "platform": "Linux-6.14.0-1011-gcp-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 12
+  },
+  "packages": {
+    "daedalus-spacegym": "0.0.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.13.4",
+    "PyYAML": "6.0.3",
+    "pandas": "2.3.3",
+    "plotly": "6.9.0",
+    "networkx": "3.6.1",
+    "gymnasium": "1.3.0",
+    "pykep": "3.0.1",
+    "spiceypy": "7.0.0"
+  },
+  "summary": {
+    "evaluated": 48,
+    "feasible_f0": 23,
+    "failed_f0": 25
+  },
+  "artifacts": {
+    "f0_results": "f0_results.json",
+    "f1_promotions": "f1_promotions.json",
+    "report": "f1_report.html",
+    "mission": "mission.yaml"
+  },
+  "f1_promotion": {
+    "promoted_candidates": 3,
+    "successful_candidates": 3,
+    "simulator_calls": 27,
+    "cache_hits": 27
+  }
+}

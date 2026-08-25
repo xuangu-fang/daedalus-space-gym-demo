@@ -1,0 +1,50 @@
+project: daedalus_spacegym_v0
+mission:
+  objective: Return at least 1 kg of lunar sample to Earth entry interface
+  start_state: 200 km circular LEO; launch from ground is abstracted into IMLEO
+  end_state: Earth entry capsule on return trajectory
+  sample_mass_kg: 1.0
+  leo_altitude_km: 200.0
+  dv_margin_fraction: 0.05
+  max_imleo_kg: 1800.0
+search_space:
+  architectures:
+  - lor_staged_lander
+  - lor_single_lander
+  - direct_staged_return
+  - direct_single_vehicle
+  deep_space_propulsion:
+  - cryogenic
+  - methalox
+  lunar_propulsion:
+  - methalox
+  - hypergolic
+  lunar_orbit_altitude_km:
+  - 50
+  - 100
+  - 200
+technology_policy:
+  lunar_cryogenic_enabled: false
+  note: F0 intentionally uses generic technology families, not named engines.
+fidelity_policy:
+  F0: analytical patched-conic + ideal rocket-equation closure
+  F1: SPICE ephemerides + PyKEP Lambert/CR3BP where appropriate
+  F2: TudatPy n-body propagation, events, perturbations, Monte Carlo
+  F3: GMAT independent cross-validation for promoted trajectories
+  F4_future: Basilisk/BSK-RL for 6DOF GNC/autonomy; OpenMDAO/Dymos for coupled optimal
+    control
+f1_promotion:
+  scope: Earth-to-Moon outbound vertical slice
+  top_k: 3
+  departure_epoch_utc: '2030-01-01T00:00:00Z'
+  departure_day_offsets:
+  - 0
+  - 7
+  - 14
+  time_of_flight_days:
+  - 4.0
+  - 4.5
+  - 5.0
+  trajectory_sample_count: 96
+  note: Searches parking-orbit phase in the instantaneous lunar orbital plane; F1
+    is epoch-aware screening, not full-mission validation.
