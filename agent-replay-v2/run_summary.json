@@ -32,10 +32,11 @@
       "id": "episode-01",
       "title": "建立种子任务架构",
       "phase": "proposal",
-      "phase_label": "PROPOSAL",
+      "phase_label": "方案提案",
       "status": "proposal",
       "action_type": "PROPOSE_ARCHITECTURE",
       "actor": "human-seed",
+      "actor_label": "人工种子方案",
       "candidate_id": "rev_76aa802a04fdb8c8",
       "parent_candidate_id": null,
       "produced_revision_ids": [
@@ -43,7 +44,8 @@
       ],
       "hypothesis": "用一个明确的种子架构建立可重放基线。",
       "expected_failure_mode": "UNKNOWN_UNTIL_EVALUATED",
-      "summary": "创建候选 direct_single_vehicle；下一步必须由仿真证据检验该假设。",
+      "expected_failure_label": "尚待首次仿真评估",
+      "summary": "创建候选“直接往返 · 单飞行器”；下一步必须由仿真证据检验该假设。",
       "metrics": [],
       "visual": "architecture",
       "gate": null,
@@ -52,11 +54,15 @@
         {
           "id": "act_9b665d8ce83fb5f8",
           "type": "PROPOSE_ARCHITECTURE",
+          "type_label": "提出任务架构",
           "actor": "human-seed",
+          "actor_label": "人工种子方案",
           "tool": null,
+          "tool_label": null,
           "fidelity": null,
           "cost": 0.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [],
           "result": null
         }
@@ -69,15 +75,17 @@
       "id": "episode-02",
       "title": "F0 质量闭合筛选",
       "phase": "f0",
-      "phase_label": "F0 · MASS",
+      "phase_label": "F0 · 质量筛选",
       "status": "fail",
       "action_type": "EVALUATE",
       "actor": "closed-loop-harness",
+      "actor_label": "闭环调度器",
       "candidate_id": "rev_76aa802a04fdb8c8",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
+      "expected_failure_label": null,
       "summary": "IMLEO 2311.4 kg 超过任务上限，返回 IMLEO_LIMIT_EXCEEDED。",
       "metrics": [
         {
@@ -98,6 +106,7 @@
           "id": "ev_31be7f061e756de1",
           "candidate_id": "rev_76aa802a04fdb8c8",
           "intended_use": "architecture_screening",
+          "intended_use_label": "任务架构质量筛选",
           "claims": [
             "mass closure fails with IMLEO_LIMIT_EXCEEDED under stated F0 assumptions"
           ],
@@ -106,7 +115,9 @@
           "success": false,
           "fidelity": 0,
           "tool": "daedalus_f0",
+          "tool_label": "Daedalus F0 解析模型",
           "failure_code": "IMLEO_LIMIT_EXCEEDED",
+          "failure_label": "近地轨道初始质量超过上限",
           "objectives": {
             "imleo_mass_kg": 2311.365963393239,
             "complexity_score": 2.0
@@ -119,11 +130,15 @@
         {
           "id": "act_1de579e886b8348e",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "closed-loop-harness",
+          "actor_label": "闭环调度器",
           "tool": "daedalus_f0",
+          "tool_label": "Daedalus F0 解析模型",
           "fidelity": 0,
           "cost": 1.0,
           "failure_code": "IMLEO_LIMIT_EXCEEDED",
+          "failure_label": "近地轨道初始质量超过上限",
           "evidence_ids": [
             "ev_31be7f061e756de1"
           ],
@@ -131,6 +146,7 @@
             "id": "ev_31be7f061e756de1",
             "candidate_id": "rev_76aa802a04fdb8c8",
             "intended_use": "architecture_screening",
+            "intended_use_label": "任务架构质量筛选",
             "claims": [
               "mass closure fails with IMLEO_LIMIT_EXCEEDED under stated F0 assumptions"
             ],
@@ -139,7 +155,9 @@
             "success": false,
             "fidelity": 0,
             "tool": "daedalus_f0",
+            "tool_label": "Daedalus F0 解析模型",
             "failure_code": "IMLEO_LIMIT_EXCEEDED",
+            "failure_label": "近地轨道初始质量超过上限",
             "objectives": {
               "imleo_mass_kg": 2311.365963393239,
               "complexity_score": 2.0
@@ -157,10 +175,11 @@
       "id": "episode-03",
       "title": "DeepSeek 改写任务拓扑",
       "phase": "proposal",
-      "phase_label": "PROPOSAL",
+      "phase_label": "方案提案",
       "status": "proposal",
       "action_type": "MUTATE_TOPOLOGY",
       "actor": "deepseek-agents-sdk-v1",
+      "actor_label": "DeepSeek 提案智能体",
       "candidate_id": "rev_220b4a9a13c072d0",
       "parent_candidate_id": "rev_76aa802a04fdb8c8",
       "produced_revision_ids": [
@@ -168,7 +187,8 @@
       ],
       "hypothesis": "直接单级方案因单级承担全部月面到地球的ΔV导致质量过大；采用LOR分段着陆器可将月面起飞的干质量与推进剂需求分散，降低IMLEO。",
       "expected_failure_mode": "IMLEO_LIMIT_EXCEEDED",
-      "summary": "创建候选 lor_staged_lander；下一步必须由仿真证据检验该假设。",
+      "expected_failure_label": "近地轨道初始质量超过上限",
+      "summary": "创建候选“月轨交会 · 分级着陆器”；下一步必须由仿真证据检验该假设。",
       "metrics": [],
       "visual": "architecture",
       "gate": null,
@@ -177,11 +197,15 @@
         {
           "id": "act_9192beaa0cf80815",
           "type": "MUTATE_TOPOLOGY",
+          "type_label": "改变任务拓扑",
           "actor": "deepseek-agents-sdk-v1",
+          "actor_label": "DeepSeek 提案智能体",
           "tool": null,
+          "tool_label": null,
           "fidelity": null,
           "cost": 0.1,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [],
           "result": null
         }
@@ -194,15 +218,17 @@
       "id": "episode-04",
       "title": "F0 质量闭合筛选",
       "phase": "f0",
-      "phase_label": "F0 · MASS",
+      "phase_label": "F0 · 质量筛选",
       "status": "pass",
       "action_type": "EVALUATE",
       "actor": "closed-loop-harness",
+      "actor_label": "闭环调度器",
       "candidate_id": "rev_220b4a9a13c072d0",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
+      "expected_failure_label": null,
       "summary": "质量闭合通过，IMLEO 1144.0 kg。",
       "metrics": [
         {
@@ -219,6 +245,7 @@
       "visual": "mass",
       "gate": {
         "id": "GATE_F0_MASS_CLOSURE",
+        "label": "F0 质量闭合证据门",
         "decision": "pass",
         "matched_evidence_ids": [
           "ev_ed4eb40360c54266"
@@ -230,6 +257,7 @@
           "id": "ev_ed4eb40360c54266",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "architecture_screening",
+          "intended_use_label": "任务架构质量筛选",
           "claims": [
             "mass closure passes under stated F0 assumptions"
           ],
@@ -238,7 +266,9 @@
           "success": true,
           "fidelity": 0,
           "tool": "daedalus_f0",
+          "tool_label": "Daedalus F0 解析模型",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "imleo_mass_kg": 1143.9699801812142,
             "complexity_score": 4.0
@@ -251,11 +281,15 @@
         {
           "id": "act_0d38dd69991facb9",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "closed-loop-harness",
+          "actor_label": "闭环调度器",
           "tool": "daedalus_f0",
+          "tool_label": "Daedalus F0 解析模型",
           "fidelity": 0,
           "cost": 1.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_ed4eb40360c54266"
           ],
@@ -263,6 +297,7 @@
             "id": "ev_ed4eb40360c54266",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "architecture_screening",
+            "intended_use_label": "任务架构质量筛选",
             "claims": [
               "mass closure passes under stated F0 assumptions"
             ],
@@ -271,7 +306,9 @@
             "success": true,
             "fidelity": 0,
             "tool": "daedalus_f0",
+            "tool_label": "Daedalus F0 解析模型",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "imleo_mass_kg": 1143.9699801812142,
               "complexity_score": 4.0
@@ -289,15 +326,17 @@
       "id": "episode-05",
       "title": "F0 证据满足停止条件",
       "phase": "decision",
-      "phase_label": "DECISION",
+      "phase_label": "工程决策",
       "status": "pass",
       "action_type": "STOP_WITH_EVIDENCE",
       "actor": "deepseek-agents-sdk-v1",
+      "actor_label": "DeepSeek 提案智能体",
       "candidate_id": "rev_220b4a9a13c072d0",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": "当前候选配置在F0仿真下满足质量闭合，且无约束违反。",
       "expected_failure_mode": "无",
+      "expected_failure_label": "无",
       "summary": "Agent 在当前 F0 证据域内停止继续变异，并请求进入更高保真度。",
       "metrics": [],
       "visual": "decision",
@@ -307,11 +346,15 @@
         {
           "id": "act_2563fb65e59c104c",
           "type": "STOP_WITH_EVIDENCE",
+          "type_label": "依据证据停止当前搜索",
           "actor": "deepseek-agents-sdk-v1",
+          "actor_label": "DeepSeek 提案智能体",
           "tool": null,
+          "tool_label": null,
           "fidelity": null,
           "cost": 0.1,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [],
           "result": null
         }
@@ -324,15 +367,17 @@
       "id": "episode-06",
       "title": "F1 出发窗口扫描",
       "phase": "f1",
-      "phase_label": "F1 · TRAJECTORY",
+      "phase_label": "F1 · 轨迹筛选",
       "status": "pass",
       "action_type": "EVALUATE",
       "actor": "f1-promotion-campaign-v1",
+      "actor_label": "F1 轨迹提升流程",
       "candidate_id": "rev_220b4a9a13c072d0",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
+      "expected_failure_label": null,
       "summary": "SPICE + PyKEP 扫描 9 个出发窗口；最佳出站 Δv 为 4.142 km/s。",
       "metrics": [
         {
@@ -354,6 +399,7 @@
       "visual": "trajectory",
       "gate": {
         "id": "GATE_F1_OUTBOUND_LAMBERT",
+        "label": "F1 地月转移证据门",
         "decision": "pass",
         "matched_evidence_ids": [
           "ev_68cdc1666d1c8377",
@@ -373,6 +419,7 @@
           "id": "ev_68cdc1666d1c8377",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -381,7 +428,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3287.762481245981,
             "arrival_dv_m_s": 880.9059246172025,
@@ -395,6 +444,7 @@
           "id": "ev_3b6bc1764ecc3b46",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -403,7 +453,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3285.776377812486,
             "arrival_dv_m_s": 873.5193272174663,
@@ -417,6 +469,7 @@
           "id": "ev_7fbc1dca26111584",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -425,7 +478,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3286.7518595250626,
             "arrival_dv_m_s": 873.1718833364852,
@@ -439,6 +494,7 @@
           "id": "ev_c9aa5f67c40538a1",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -447,7 +503,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3298.722365182037,
             "arrival_dv_m_s": 873.0378558476046,
@@ -461,6 +519,7 @@
           "id": "ev_20e0cb2870c029b4",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -469,7 +528,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3295.626319546754,
             "arrival_dv_m_s": 855.9669966054059,
@@ -483,6 +544,7 @@
           "id": "ev_7d04fac1fff64e2a",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -491,7 +553,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3293.1925609219024,
             "arrival_dv_m_s": 849.0288840382943,
@@ -505,6 +569,7 @@
           "id": "ev_e6c19ff7b94389bf",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -513,7 +578,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3293.987245798877,
             "arrival_dv_m_s": 886.3210972470511,
@@ -527,6 +594,7 @@
           "id": "ev_26cac0d8691faebc",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -535,7 +603,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3289.8492396810143,
             "arrival_dv_m_s": 869.8190635916445,
@@ -549,6 +619,7 @@
           "id": "ev_72a5936a09d4a681",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "outbound_trajectory_screening",
+          "intended_use_label": "地月出站轨迹筛选",
           "claims": [
             "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
           ],
@@ -557,7 +628,9 @@
           "success": true,
           "fidelity": 1,
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "tli_dv_m_s": 3289.9722343110834,
             "arrival_dv_m_s": 864.796935655365,
@@ -572,11 +645,15 @@
         {
           "id": "act_de6364646581a7e5",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_68cdc1666d1c8377"
           ],
@@ -584,6 +661,7 @@
             "id": "ev_68cdc1666d1c8377",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -592,7 +670,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3287.762481245981,
               "arrival_dv_m_s": 880.9059246172025,
@@ -606,11 +686,15 @@
         {
           "id": "act_cc162b7580d95a50",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_3b6bc1764ecc3b46"
           ],
@@ -618,6 +702,7 @@
             "id": "ev_3b6bc1764ecc3b46",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -626,7 +711,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3285.776377812486,
               "arrival_dv_m_s": 873.5193272174663,
@@ -640,11 +727,15 @@
         {
           "id": "act_69464788263463e5",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_7fbc1dca26111584"
           ],
@@ -652,6 +743,7 @@
             "id": "ev_7fbc1dca26111584",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -660,7 +752,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3286.7518595250626,
               "arrival_dv_m_s": 873.1718833364852,
@@ -674,11 +768,15 @@
         {
           "id": "act_8133952d950ebbc9",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_c9aa5f67c40538a1"
           ],
@@ -686,6 +784,7 @@
             "id": "ev_c9aa5f67c40538a1",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -694,7 +793,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3298.722365182037,
               "arrival_dv_m_s": 873.0378558476046,
@@ -708,11 +809,15 @@
         {
           "id": "act_3fb2912001800b7a",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_20e0cb2870c029b4"
           ],
@@ -720,6 +825,7 @@
             "id": "ev_20e0cb2870c029b4",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -728,7 +834,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3295.626319546754,
               "arrival_dv_m_s": 855.9669966054059,
@@ -742,11 +850,15 @@
         {
           "id": "act_d46a75dd0b0ecd09",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_7d04fac1fff64e2a"
           ],
@@ -754,6 +866,7 @@
             "id": "ev_7d04fac1fff64e2a",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -762,7 +875,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3293.1925609219024,
               "arrival_dv_m_s": 849.0288840382943,
@@ -776,11 +891,15 @@
         {
           "id": "act_3c25eb7f268643ef",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_e6c19ff7b94389bf"
           ],
@@ -788,6 +907,7 @@
             "id": "ev_e6c19ff7b94389bf",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -796,7 +916,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3293.987245798877,
               "arrival_dv_m_s": 886.3210972470511,
@@ -810,11 +932,15 @@
         {
           "id": "act_20ed51c40d81af84",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_26cac0d8691faebc"
           ],
@@ -822,6 +948,7 @@
             "id": "ev_26cac0d8691faebc",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -830,7 +957,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3289.8492396810143,
               "arrival_dv_m_s": 869.8190635916445,
@@ -844,11 +973,15 @@
         {
           "id": "act_90aee1f79a319e31",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f1-promotion-campaign-v1",
+          "actor_label": "F1 轨迹提升流程",
           "tool": "SPICE + PyKEP",
+          "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
           "fidelity": 1,
           "cost": 5.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_72a5936a09d4a681"
           ],
@@ -856,6 +989,7 @@
             "id": "ev_72a5936a09d4a681",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "outbound_trajectory_screening",
+            "intended_use_label": "地月出站轨迹筛选",
             "claims": [
               "F1 Lambert outbound trajectory reaches the nominal Moon ephemeris endpoint"
             ],
@@ -864,7 +998,9 @@
             "success": true,
             "fidelity": 1,
             "tool": "SPICE + PyKEP",
+            "tool_label": "SPICE 星历 + PyKEP 轨迹求解",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "tli_dv_m_s": 3289.9722343110834,
               "arrival_dv_m_s": 864.796935655365,
@@ -882,18 +1018,20 @@
     {
       "index": 6,
       "id": "episode-07",
-      "title": "F2 N 体生存测试",
+      "title": "F2 多体动力学到达测试",
       "phase": "f2",
-      "phase_label": "F2 · N-BODY",
+      "phase_label": "F2 · 多体传播",
       "status": "fail",
       "action_type": "EVALUATE",
       "actor": "f2-nbody-campaign-v1",
+      "actor_label": "F2 多体传播流程",
       "candidate_id": "rev_220b4a9a13c072d0",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
-      "summary": "F1 名义弧段在 N 体传播下偏离目标 2527.7 km，被 F2 反驳。",
+      "expected_failure_label": null,
+      "summary": "F1 名义轨迹在多体传播下偏离目标 2527.7 km，被 F2 反驳。",
       "metrics": [
         {
           "label": "径向 miss",
@@ -909,10 +1047,11 @@
       "visual": "arrival",
       "gate": {
         "id": "GATE_F2_NBODY_ARRIVAL",
+        "label": "F2 多体到达证据门",
         "decision": "fail",
         "matched_evidence_ids": [],
         "unmet_criteria": [
-          "evidence exists but does not satisfy all gate criteria"
+          "已有仿真证据，但未满足该证据门的全部定量条件"
         ]
       },
       "evidence": [
@@ -920,6 +1059,7 @@
           "id": "ev_e7167bed38e29502",
           "candidate_id": "rev_220b4a9a13c072d0",
           "intended_use": "n_body_arrival_validation",
+          "intended_use_label": "多体动力学到达验证",
           "claims": [
             "F2 n-body propagation fails the lunar arrival interface with LUNAR_ARRIVAL_MISS"
           ],
@@ -928,7 +1068,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 4365.128040041177,
             "target_arrival_radius_km": 1837.4,
@@ -943,11 +1085,15 @@
         {
           "id": "act_ec593a807e53a8ec",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "f2-nbody-campaign-v1",
+          "actor_label": "F2 多体传播流程",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_e7167bed38e29502"
           ],
@@ -955,6 +1101,7 @@
             "id": "ev_e7167bed38e29502",
             "candidate_id": "rev_220b4a9a13c072d0",
             "intended_use": "n_body_arrival_validation",
+            "intended_use_label": "多体动力学到达验证",
             "claims": [
               "F2 n-body propagation fails the lunar arrival interface with LUNAR_ARRIVAL_MISS"
             ],
@@ -963,7 +1110,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 4365.128040041177,
               "target_arrival_radius_km": 1837.4,
@@ -983,10 +1132,11 @@
       "id": "episode-08",
       "title": "失败驱动的注入速度修正",
       "phase": "proposal",
-      "phase_label": "PROPOSAL",
+      "phase_label": "方案提案",
       "status": "proposal",
       "action_type": "TUNE_PARAMETER",
       "actor": "failure-driven-f2-targeter-v1",
+      "actor_label": "失败驱动的到达修正器",
       "candidate_id": "rev_60ccd26adf142ba3",
       "parent_candidate_id": "rev_220b4a9a13c072d0",
       "produced_revision_ids": [
@@ -994,7 +1144,8 @@
       ],
       "hypothesis": "F1 初始速度经过受限的沿迹 N 体差分修正后，最近月球距离可进入 100 km 到达界面。",
       "expected_failure_mode": "LUNAR_ARRIVAL_MISS",
-      "summary": "创建候选 lor_staged_lander；下一步必须由仿真证据检验该假设。",
+      "expected_failure_label": "月球到达脱靶",
+      "summary": "创建候选“月轨交会 · 分级着陆器”；下一步必须由仿真证据检验该假设。",
       "metrics": [],
       "visual": "architecture",
       "gate": null,
@@ -1003,11 +1154,15 @@
         {
           "id": "act_2daa526c76fe2a2f",
           "type": "TUNE_PARAMETER",
+          "type_label": "调整设计参数",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": null,
+          "tool_label": null,
           "fidelity": null,
           "cost": 0.2,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [],
           "result": null
         }
@@ -1020,16 +1175,18 @@
       "id": "episode-09",
       "title": "F2 注入修正搜索",
       "phase": "f2",
-      "phase_label": "F2 · N-BODY",
+      "phase_label": "F2 · 多体传播",
       "status": "pass",
       "action_type": "EVALUATE",
       "actor": "failure-driven-f2-targeter-v1",
+      "actor_label": "失败驱动的到达修正器",
       "candidate_id": "rev_60ccd26adf142ba3",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
-      "summary": "受限二分搜索执行 11 次 TudatPy 传播，将径向 miss 从 2527.7 km 压到 3.31 km。",
+      "expected_failure_label": null,
+      "summary": "受限二分搜索执行 11 次 TudatPy 传播，将径向到达误差从 2527.7 km 压到 3.31 km。",
       "metrics": [
         {
           "label": "试算",
@@ -1037,19 +1194,20 @@
           "unit": "次"
         },
         {
-          "label": "最终 miss",
+          "label": "最终到达误差",
           "value": 3.3132409551157616,
           "unit": "km"
         },
         {
-          "label": "Gate",
-          "value": 1,
-          "unit": "pass"
+          "label": "证据门",
+          "value": "通过",
+          "unit": ""
         }
       ],
       "visual": "targeting",
       "gate": {
         "id": "GATE_F2_TARGETED_ARRIVAL",
+        "label": "F2 修正后到达证据门",
         "decision": "pass",
         "matched_evidence_ids": [
           "ev_d8c6ecb2415ac333"
@@ -1061,6 +1219,7 @@
           "id": "ev_1033c5853ee7ec69",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1069,7 +1228,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 4365.128040041177,
             "target_arrival_radius_km": 1837.4,
@@ -1083,6 +1244,7 @@
           "id": "ev_5e9496ec1793bd5d",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1091,7 +1253,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_COLLISION",
+          "failure_label": "与月球表面碰撞",
           "objectives": {
             "closest_moon_distance_km": 309.10519832687385,
             "target_arrival_radius_km": 1837.4,
@@ -1105,6 +1269,7 @@
           "id": "ev_f4faeab6b2b03e47",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1113,7 +1278,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_COLLISION",
+          "failure_label": "与月球表面碰撞",
           "objectives": {
             "closest_moon_distance_km": 1136.0956931572239,
             "target_arrival_radius_km": 1837.4,
@@ -1127,6 +1294,7 @@
           "id": "ev_d3b8ecb272534c4a",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1135,7 +1303,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 2554.7345031645723,
             "target_arrival_radius_km": 1837.4,
@@ -1149,6 +1319,7 @@
           "id": "ev_1face88d3582a0c8",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1157,7 +1328,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 1780.9720068397587,
             "target_arrival_radius_km": 1837.4,
@@ -1171,6 +1344,7 @@
           "id": "ev_3a58c82703d58e1c",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1179,7 +1353,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 2153.256328417499,
             "target_arrival_radius_km": 1837.4,
@@ -1193,6 +1369,7 @@
           "id": "ev_f9532f6c0fa02861",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1201,7 +1378,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 1963.2247176221076,
             "target_arrival_radius_km": 1837.4,
@@ -1215,6 +1394,7 @@
           "id": "ev_4883560cc1dae9e4",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1223,7 +1403,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 1884.945137942856,
             "target_arrival_radius_km": 1837.4,
@@ -1237,6 +1419,7 @@
           "id": "ev_c0178a31adc0f859",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1245,7 +1428,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 1827.3013572243826,
             "target_arrival_radius_km": 1837.4,
@@ -1259,6 +1444,7 @@
           "id": "ev_1a3e0a4304b56e7c",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival remains outside the lunar arrival radial interface"
           ],
@@ -1267,7 +1453,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "objectives": {
             "closest_moon_distance_km": 1854.8076738518798,
             "target_arrival_radius_km": 1837.4,
@@ -1281,6 +1469,7 @@
           "id": "ev_d8c6ecb2415ac333",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "n_body_targeting_search",
+          "intended_use_label": "月球到达修正搜索",
           "claims": [
             "F2 targeted arrival satisfies the lunar arrival radial interface"
           ],
@@ -1289,7 +1478,9 @@
           "success": true,
           "fidelity": 2,
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "closest_moon_distance_km": 1840.7132409551157,
             "target_arrival_radius_km": 1837.4,
@@ -1304,11 +1495,15 @@
         {
           "id": "act_8a8e3aba069ef829",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_1033c5853ee7ec69"
           ],
@@ -1316,6 +1511,7 @@
             "id": "ev_1033c5853ee7ec69",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1324,7 +1520,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 4365.128040041177,
               "target_arrival_radius_km": 1837.4,
@@ -1338,11 +1536,15 @@
         {
           "id": "act_cacdafccd334ee18",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_COLLISION",
+          "failure_label": "与月球表面碰撞",
           "evidence_ids": [
             "ev_5e9496ec1793bd5d"
           ],
@@ -1350,6 +1552,7 @@
             "id": "ev_5e9496ec1793bd5d",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1358,7 +1561,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_COLLISION",
+            "failure_label": "与月球表面碰撞",
             "objectives": {
               "closest_moon_distance_km": 309.10519832687385,
               "target_arrival_radius_km": 1837.4,
@@ -1372,11 +1577,15 @@
         {
           "id": "act_67a5dcfee0915caf",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_COLLISION",
+          "failure_label": "与月球表面碰撞",
           "evidence_ids": [
             "ev_f4faeab6b2b03e47"
           ],
@@ -1384,6 +1593,7 @@
             "id": "ev_f4faeab6b2b03e47",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1392,7 +1602,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_COLLISION",
+            "failure_label": "与月球表面碰撞",
             "objectives": {
               "closest_moon_distance_km": 1136.0956931572239,
               "target_arrival_radius_km": 1837.4,
@@ -1406,11 +1618,15 @@
         {
           "id": "act_67065e6dbe3abe38",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_d3b8ecb272534c4a"
           ],
@@ -1418,6 +1634,7 @@
             "id": "ev_d3b8ecb272534c4a",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1426,7 +1643,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 2554.7345031645723,
               "target_arrival_radius_km": 1837.4,
@@ -1440,11 +1659,15 @@
         {
           "id": "act_999e97b222f5f104",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_1face88d3582a0c8"
           ],
@@ -1452,6 +1675,7 @@
             "id": "ev_1face88d3582a0c8",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1460,7 +1684,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 1780.9720068397587,
               "target_arrival_radius_km": 1837.4,
@@ -1474,11 +1700,15 @@
         {
           "id": "act_8d2b19f3a3bc5663",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_3a58c82703d58e1c"
           ],
@@ -1486,6 +1716,7 @@
             "id": "ev_3a58c82703d58e1c",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1494,7 +1725,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 2153.256328417499,
               "target_arrival_radius_km": 1837.4,
@@ -1508,11 +1741,15 @@
         {
           "id": "act_ddb9953cb92c3c8a",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_f9532f6c0fa02861"
           ],
@@ -1520,6 +1757,7 @@
             "id": "ev_f9532f6c0fa02861",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1528,7 +1766,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 1963.2247176221076,
               "target_arrival_radius_km": 1837.4,
@@ -1542,11 +1782,15 @@
         {
           "id": "act_193aa298ff128018",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_4883560cc1dae9e4"
           ],
@@ -1554,6 +1798,7 @@
             "id": "ev_4883560cc1dae9e4",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1562,7 +1807,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 1884.945137942856,
               "target_arrival_radius_km": 1837.4,
@@ -1576,11 +1823,15 @@
         {
           "id": "act_abdedb487aa9051d",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_c0178a31adc0f859"
           ],
@@ -1588,6 +1839,7 @@
             "id": "ev_c0178a31adc0f859",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1596,7 +1848,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 1827.3013572243826,
               "target_arrival_radius_km": 1837.4,
@@ -1610,11 +1864,15 @@
         {
           "id": "act_bb8f3f5805c3d31c",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": "LUNAR_ARRIVAL_MISS",
+          "failure_label": "月球到达脱靶",
           "evidence_ids": [
             "ev_1a3e0a4304b56e7c"
           ],
@@ -1622,6 +1880,7 @@
             "id": "ev_1a3e0a4304b56e7c",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival remains outside the lunar arrival radial interface"
             ],
@@ -1630,7 +1889,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": "LUNAR_ARRIVAL_MISS",
+            "failure_label": "月球到达脱靶",
             "objectives": {
               "closest_moon_distance_km": 1854.8076738518798,
               "target_arrival_radius_km": 1837.4,
@@ -1644,11 +1905,15 @@
         {
           "id": "act_dcfc766194c3a18a",
           "type": "EVALUATE",
+          "type_label": "调用仿真器评估",
           "actor": "failure-driven-f2-targeter-v1",
+          "actor_label": "失败驱动的到达修正器",
           "tool": "TudatPy",
+          "tool_label": "TudatPy 多体传播",
           "fidelity": 2,
           "cost": 25.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_d8c6ecb2415ac333"
           ],
@@ -1656,6 +1921,7 @@
             "id": "ev_d8c6ecb2415ac333",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "n_body_targeting_search",
+            "intended_use_label": "月球到达修正搜索",
             "claims": [
               "F2 targeted arrival satisfies the lunar arrival radial interface"
             ],
@@ -1664,7 +1930,9 @@
             "success": true,
             "fidelity": 2,
             "tool": "TudatPy",
+            "tool_label": "TudatPy 多体传播",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "closest_moon_distance_km": 1840.7132409551157,
               "target_arrival_radius_km": 1837.4,
@@ -1682,26 +1950,29 @@
     {
       "index": 9,
       "id": "episode-10",
-      "title": "F2 Monte Carlo 鲁棒性验证 · 证据失效",
+      "title": "F2 蒙特卡洛鲁棒性验证 · 证据失效",
       "phase": "robustness",
-      "phase_label": "F2 · ROBUSTNESS",
+      "phase_label": "F2 · 鲁棒性",
       "status": "invalid",
       "action_type": "RUN_ROBUSTNESS",
       "actor": "f2-robustness-loop-v1",
+      "actor_label": "F2 鲁棒性验证流程",
       "candidate_id": "rev_60ccd26adf142ba3",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
+      "expected_failure_label": null,
       "summary": "该批次因基础设施问题失效：SPICE kernels were reloaded for every Monte Carlo sample, exhausting the kernel pool and contaminating the campaign with KERVARTOOBIG infrastructure failures.",
       "metrics": [],
       "visual": "invalid",
       "gate": {
         "id": "GATE_F2_ROBUST_LUNAR_ARRIVAL_BASELINE",
+        "label": "F2 基线鲁棒性证据门",
         "decision": "invalidated",
         "matched_evidence_ids": [],
         "unmet_criteria": [
-          "evidence exists but does not satisfy all gate criteria"
+          "已有仿真证据，但未满足该证据门的全部定量条件"
         ],
         "archived_decision": "fail"
       },
@@ -1710,6 +1981,7 @@
           "id": "ev_907cc57da6eb22a1",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "f2_lunar_arrival_robustness",
+          "intended_use_label": "月球到达鲁棒性验证",
           "claims": [
             "F2 lunar arrival robustness gate failed under the declared uncertainty model",
             "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -1719,7 +1991,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "failure_code": "ROBUSTNESS_FAIL",
+          "failure_label": "随机扰动鲁棒性未通过",
           "objectives": {
             "success_probability": 0.03,
             "success_wilson_lower_95": 0.013820314340111346,
@@ -1736,11 +2010,15 @@
         {
           "id": "act_c13fedc3ccc1d97f",
           "type": "RUN_ROBUSTNESS",
+          "type_label": "运行随机扰动验证",
           "actor": "f2-robustness-loop-v1",
+          "actor_label": "F2 鲁棒性验证流程",
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "fidelity": 2,
           "cost": 5000.0,
           "failure_code": "ROBUSTNESS_FAIL",
+          "failure_label": "随机扰动鲁棒性未通过",
           "evidence_ids": [
             "ev_907cc57da6eb22a1"
           ],
@@ -1748,6 +2026,7 @@
             "id": "ev_907cc57da6eb22a1",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "f2_lunar_arrival_robustness",
+            "intended_use_label": "月球到达鲁棒性验证",
             "claims": [
               "F2 lunar arrival robustness gate failed under the declared uncertainty model",
               "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -1757,7 +2036,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy Monte Carlo",
+            "tool_label": "TudatPy 蒙特卡洛仿真",
             "failure_code": "ROBUSTNESS_FAIL",
+            "failure_label": "随机扰动鲁棒性未通过",
             "objectives": {
               "success_probability": 0.03,
               "success_wilson_lower_95": 0.013820314340111346,
@@ -1779,10 +2060,11 @@
       "id": "episode-11",
       "title": "加入导航与中途修正要求",
       "phase": "proposal",
-      "phase_label": "PROPOSAL",
+      "phase_label": "方案提案",
       "status": "proposal",
       "action_type": "MUTATE_COMPONENT",
       "actor": "failure-driven-robustness-repair-v1",
+      "actor_label": "失败驱动的鲁棒性修正器",
       "candidate_id": "rev_270ce3a6f63a9b73",
       "parent_candidate_id": "rev_60ccd26adf142ba3",
       "produced_revision_ids": [
@@ -1790,7 +2072,8 @@
       ],
       "hypothesis": "增加测轨与中途修正能力，把等效位置、速度和执行残差压低到声明预算，可把月球到达成功概率推过鲁棒性门禁。",
       "expected_failure_mode": "ROBUSTNESS_FAIL",
-      "summary": "创建候选 lor_staged_lander；下一步必须由仿真证据检验该假设。",
+      "expected_failure_label": "随机扰动鲁棒性未通过",
+      "summary": "创建候选“月轨交会 · 分级着陆器”；下一步必须由仿真证据检验该假设。",
       "metrics": [],
       "visual": "architecture",
       "gate": null,
@@ -1799,11 +2082,15 @@
         {
           "id": "act_5ac91cc24da1493e",
           "type": "MUTATE_COMPONENT",
+          "type_label": "修改系统组成",
           "actor": "failure-driven-robustness-repair-v1",
+          "actor_label": "失败驱动的鲁棒性修正器",
           "tool": null,
+          "tool_label": null,
           "fidelity": null,
           "cost": 0.5,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [],
           "result": null
         }
@@ -1814,26 +2101,29 @@
     {
       "index": 11,
       "id": "episode-12",
-      "title": "F2 Monte Carlo 鲁棒性验证 · 证据失效",
+      "title": "F2 蒙特卡洛鲁棒性验证 · 证据失效",
       "phase": "robustness",
-      "phase_label": "F2 · ROBUSTNESS",
+      "phase_label": "F2 · 鲁棒性",
       "status": "invalid",
       "action_type": "RUN_ROBUSTNESS",
       "actor": "f2-robustness-loop-v1",
+      "actor_label": "F2 鲁棒性验证流程",
       "candidate_id": "rev_270ce3a6f63a9b73",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
+      "expected_failure_label": null,
       "summary": "该批次因基础设施问题失效：SPICE kernels were reloaded for every Monte Carlo sample, exhausting the kernel pool and contaminating the campaign with KERVARTOOBIG infrastructure failures.",
       "metrics": [],
       "visual": "invalid",
       "gate": {
         "id": "GATE_F2_ROBUST_LUNAR_ARRIVAL_REPAIR",
+        "label": "F2 修正方案鲁棒性证据门",
         "decision": "invalidated",
         "matched_evidence_ids": [],
         "unmet_criteria": [
-          "evidence exists but does not satisfy all gate criteria"
+          "已有仿真证据，但未满足该证据门的全部定量条件"
         ],
         "archived_decision": "fail"
       },
@@ -1842,6 +2132,7 @@
           "id": "ev_4e3376fa508377e2",
           "candidate_id": "rev_270ce3a6f63a9b73",
           "intended_use": "f2_lunar_arrival_robustness",
+          "intended_use_label": "月球到达鲁棒性验证",
           "claims": [
             "F2 lunar arrival robustness gate failed under the declared uncertainty model",
             "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -1851,7 +2142,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "failure_code": "ROBUSTNESS_FAIL",
+          "failure_label": "随机扰动鲁棒性未通过",
           "objectives": {
             "success_probability": 0.0,
             "success_wilson_lower_95": 1.734723475976807e-18,
@@ -1868,11 +2161,15 @@
         {
           "id": "act_fc5f436c5a4b18dd",
           "type": "RUN_ROBUSTNESS",
+          "type_label": "运行随机扰动验证",
           "actor": "f2-robustness-loop-v1",
+          "actor_label": "F2 鲁棒性验证流程",
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "fidelity": 2,
           "cost": 5000.0,
           "failure_code": "ROBUSTNESS_FAIL",
+          "failure_label": "随机扰动鲁棒性未通过",
           "evidence_ids": [
             "ev_4e3376fa508377e2"
           ],
@@ -1880,6 +2177,7 @@
             "id": "ev_4e3376fa508377e2",
             "candidate_id": "rev_270ce3a6f63a9b73",
             "intended_use": "f2_lunar_arrival_robustness",
+            "intended_use_label": "月球到达鲁棒性验证",
             "claims": [
               "F2 lunar arrival robustness gate failed under the declared uncertainty model",
               "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -1889,7 +2187,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy Monte Carlo",
+            "tool_label": "TudatPy 蒙特卡洛仿真",
             "failure_code": "ROBUSTNESS_FAIL",
+            "failure_label": "随机扰动鲁棒性未通过",
             "objectives": {
               "success_probability": 0.0,
               "success_wilson_lower_95": 1.734723475976807e-18,
@@ -1909,18 +2209,20 @@
     {
       "index": 12,
       "id": "episode-13",
-      "title": "F2 Monte Carlo 鲁棒性验证",
+      "title": "F2 蒙特卡洛鲁棒性验证",
       "phase": "robustness",
-      "phase_label": "F2 · ROBUSTNESS",
+      "phase_label": "F2 · 鲁棒性",
       "status": "fail",
       "action_type": "RUN_ROBUSTNESS",
       "actor": "f2-robustness-loop-v1",
+      "actor_label": "F2 鲁棒性验证流程",
       "candidate_id": "rev_60ccd26adf142ba3",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
-      "summary": "200 样本 Monte Carlo 失败：成功率 3.5%，撞月率 50.5%。",
+      "expected_failure_label": null,
+      "summary": "200 样本蒙特卡洛仿真失败：成功率 3.5%，撞月率 50.5%。",
       "metrics": [
         {
           "label": "成功率",
@@ -1933,7 +2235,7 @@
           "unit": "%"
         },
         {
-          "label": "P95 miss",
+          "label": "P95 到达误差",
           "value": 4318.3331548191345,
           "unit": "km"
         }
@@ -1941,10 +2243,11 @@
       "visual": "robustness",
       "gate": {
         "id": "GATE_F2_ROBUST_LUNAR_ARRIVAL_BASELINE",
+        "label": "F2 基线鲁棒性证据门",
         "decision": "fail",
         "matched_evidence_ids": [],
         "unmet_criteria": [
-          "evidence exists but does not satisfy all gate criteria"
+          "已有仿真证据，但未满足该证据门的全部定量条件"
         ]
       },
       "evidence": [
@@ -1952,6 +2255,7 @@
           "id": "ev_84b662af112a4c59",
           "candidate_id": "rev_60ccd26adf142ba3",
           "intended_use": "f2_lunar_arrival_robustness",
+          "intended_use_label": "月球到达鲁棒性验证",
           "claims": [
             "F2 lunar arrival robustness gate failed under the declared uncertainty model",
             "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -1961,7 +2265,9 @@
           "success": false,
           "fidelity": 2,
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "failure_code": "ROBUSTNESS_FAIL",
+          "failure_label": "随机扰动鲁棒性未通过",
           "objectives": {
             "success_probability": 0.035,
             "success_wilson_lower_95": 0.017055542008567192,
@@ -1978,11 +2284,15 @@
         {
           "id": "act_f697f1ac77ec6ce4",
           "type": "RUN_ROBUSTNESS",
+          "type_label": "运行随机扰动验证",
           "actor": "f2-robustness-loop-v1",
+          "actor_label": "F2 鲁棒性验证流程",
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "fidelity": 2,
           "cost": 5000.0,
           "failure_code": "ROBUSTNESS_FAIL",
+          "failure_label": "随机扰动鲁棒性未通过",
           "evidence_ids": [
             "ev_84b662af112a4c59"
           ],
@@ -1990,6 +2300,7 @@
             "id": "ev_84b662af112a4c59",
             "candidate_id": "rev_60ccd26adf142ba3",
             "intended_use": "f2_lunar_arrival_robustness",
+            "intended_use_label": "月球到达鲁棒性验证",
             "claims": [
               "F2 lunar arrival robustness gate failed under the declared uncertainty model",
               "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -1999,7 +2310,9 @@
             "success": false,
             "fidelity": 2,
             "tool": "TudatPy Monte Carlo",
+            "tool_label": "TudatPy 蒙特卡洛仿真",
             "failure_code": "ROBUSTNESS_FAIL",
+            "failure_label": "随机扰动鲁棒性未通过",
             "objectives": {
               "success_probability": 0.035,
               "success_wilson_lower_95": 0.017055542008567192,
@@ -2021,10 +2334,11 @@
       "id": "episode-14",
       "title": "加入导航与中途修正要求",
       "phase": "proposal",
-      "phase_label": "PROPOSAL",
+      "phase_label": "方案提案",
       "status": "proposal",
       "action_type": "MUTATE_COMPONENT",
       "actor": "failure-driven-robustness-repair-v1",
+      "actor_label": "失败驱动的鲁棒性修正器",
       "candidate_id": "rev_928898a1b41c7387",
       "parent_candidate_id": "rev_60ccd26adf142ba3",
       "produced_revision_ids": [
@@ -2032,7 +2346,8 @@
       ],
       "hypothesis": "增加测轨与中途修正能力，把等效位置、速度和执行残差压低到声明预算，可把月球到达成功概率推过鲁棒性门禁。",
       "expected_failure_mode": "ROBUSTNESS_FAIL",
-      "summary": "创建候选 lor_staged_lander；下一步必须由仿真证据检验该假设。",
+      "expected_failure_label": "随机扰动鲁棒性未通过",
+      "summary": "创建候选“月轨交会 · 分级着陆器”；下一步必须由仿真证据检验该假设。",
       "metrics": [],
       "visual": "architecture",
       "gate": null,
@@ -2041,11 +2356,15 @@
         {
           "id": "act_ad22ade44cfd57f2",
           "type": "MUTATE_COMPONENT",
+          "type_label": "修改系统组成",
           "actor": "failure-driven-robustness-repair-v1",
+          "actor_label": "失败驱动的鲁棒性修正器",
           "tool": null,
+          "tool_label": null,
           "fidelity": null,
           "cost": 0.5,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [],
           "result": null
         }
@@ -2056,18 +2375,20 @@
     {
       "index": 14,
       "id": "episode-15",
-      "title": "F2 Monte Carlo 鲁棒性验证",
+      "title": "F2 蒙特卡洛鲁棒性验证",
       "phase": "robustness",
-      "phase_label": "F2 · ROBUSTNESS",
+      "phase_label": "F2 · 鲁棒性",
       "status": "pass",
       "action_type": "RUN_ROBUSTNESS",
       "actor": "f2-robustness-loop-v1",
+      "actor_label": "F2 鲁棒性验证流程",
       "candidate_id": "rev_928898a1b41c7387",
       "parent_candidate_id": null,
       "produced_revision_ids": [],
       "hypothesis": null,
       "expected_failure_mode": null,
-      "summary": "200 样本 Monte Carlo 通过：成功率 100.0%，撞月率 0.0%。",
+      "expected_failure_label": null,
+      "summary": "200 样本蒙特卡洛仿真通过：成功率 100.0%，撞月率 0.0%。",
       "metrics": [
         {
           "label": "成功率",
@@ -2080,7 +2401,7 @@
           "unit": "%"
         },
         {
-          "label": "P95 miss",
+          "label": "P95 到达误差",
           "value": 45.12036706959876,
           "unit": "km"
         }
@@ -2088,6 +2409,7 @@
       "visual": "robustness",
       "gate": {
         "id": "GATE_F2_ROBUST_LUNAR_ARRIVAL_REPAIR",
+        "label": "F2 修正方案鲁棒性证据门",
         "decision": "pass",
         "matched_evidence_ids": [
           "ev_e92feea279805064"
@@ -2099,6 +2421,7 @@
           "id": "ev_e92feea279805064",
           "candidate_id": "rev_928898a1b41c7387",
           "intended_use": "f2_lunar_arrival_robustness",
+          "intended_use_label": "月球到达鲁棒性验证",
           "claims": [
             "F2 lunar arrival robustness gate passed under the declared uncertainty model",
             "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -2108,7 +2431,9 @@
           "success": true,
           "fidelity": 2,
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "failure_code": null,
+          "failure_label": null,
           "objectives": {
             "success_probability": 1.0,
             "success_wilson_lower_95": 0.9811546736227335,
@@ -2125,11 +2450,15 @@
         {
           "id": "act_db3bdbe6dff2e911",
           "type": "RUN_ROBUSTNESS",
+          "type_label": "运行随机扰动验证",
           "actor": "f2-robustness-loop-v1",
+          "actor_label": "F2 鲁棒性验证流程",
           "tool": "TudatPy Monte Carlo",
+          "tool_label": "TudatPy 蒙特卡洛仿真",
           "fidelity": 2,
           "cost": 5000.0,
           "failure_code": null,
+          "failure_label": null,
           "evidence_ids": [
             "ev_e92feea279805064"
           ],
@@ -2137,6 +2466,7 @@
             "id": "ev_e92feea279805064",
             "candidate_id": "rev_928898a1b41c7387",
             "intended_use": "f2_lunar_arrival_robustness",
+            "intended_use_label": "月球到达鲁棒性验证",
             "claims": [
               "F2 lunar arrival robustness gate passed under the declared uncertainty model",
               "Monte Carlo quantifies arrival miss and collision outcomes for the declared residual-error envelope"
@@ -2146,7 +2476,9 @@
             "success": true,
             "fidelity": 2,
             "tool": "TudatPy Monte Carlo",
+            "tool_label": "TudatPy 蒙特卡洛仿真",
             "failure_code": null,
+            "failure_label": null,
             "objectives": {
               "success_probability": 1.0,
               "success_wilson_lower_95": 0.9811546736227335,
@@ -2170,8 +2502,11 @@
       "short_id": "76aa80",
       "parent_id": null,
       "mutation": "seed",
+      "mutation_label": "种子方案",
       "architecture": "direct_single_vehicle",
+      "architecture_label": "直接往返 · 单飞行器",
       "created_by": "human-seed",
+      "created_by_label": "人工种子方案",
       "hypothesis": "用一个明确的种子架构建立可重放基线。",
       "status": "candidate",
       "first_episode": 0
@@ -2181,8 +2516,11 @@
       "short_id": "220b4a",
       "parent_id": "rev_76aa802a04fdb8c8",
       "mutation": "MUTATE_TOPOLOGY",
+      "mutation_label": "改变任务拓扑",
       "architecture": "lor_staged_lander",
+      "architecture_label": "月轨交会 · 分级着陆器",
       "created_by": "deepseek-agents-sdk-v1",
+      "created_by_label": "DeepSeek 提案智能体",
       "hypothesis": "直接单级方案因单级承担全部月面到地球的ΔV导致质量过大；采用LOR分段着陆器可将月面起飞的干质量与推进剂需求分散，降低IMLEO。",
       "status": "candidate",
       "first_episode": 2
@@ -2192,8 +2530,11 @@
       "short_id": "60ccd2",
       "parent_id": "rev_220b4a9a13c072d0",
       "mutation": "TUNE_PARAMETER:F2_INJECTION_VELOCITY",
+      "mutation_label": "调整 F2 注入速度",
       "architecture": "lor_staged_lander",
+      "architecture_label": "月轨交会 · 分级着陆器",
       "created_by": "failure-driven-f2-targeter-v1",
+      "created_by_label": "失败驱动的到达修正器",
       "hypothesis": "F1 初始速度经过受限的沿迹 N 体差分修正后，最近月球距离可进入 100 km 到达界面。",
       "status": "candidate",
       "first_episode": 7
@@ -2203,8 +2544,11 @@
       "short_id": "270ce3",
       "parent_id": "rev_60ccd26adf142ba3",
       "mutation": "MUTATE_COMPONENT:NAVIGATION_AND_MIDCOURSE_CORRECTION",
+      "mutation_label": "加入导航与中途轨道修正",
       "architecture": "lor_staged_lander",
+      "architecture_label": "月轨交会 · 分级着陆器",
       "created_by": "failure-driven-robustness-repair-v1",
+      "created_by_label": "失败驱动的鲁棒性修正器",
       "hypothesis": "增加测轨与中途修正能力，把等效位置、速度和执行残差压低到声明预算，可把月球到达成功概率推过鲁棒性门禁。",
       "status": "invalid",
       "first_episode": 10
@@ -2214,14 +2558,20 @@
       "short_id": "928898",
       "parent_id": "rev_60ccd26adf142ba3",
       "mutation": "MUTATE_COMPONENT:NAVIGATION_AND_MIDCOURSE_CORRECTION",
+      "mutation_label": "加入导航与中途轨道修正",
       "architecture": "lor_staged_lander",
+      "architecture_label": "月轨交会 · 分级着陆器",
       "created_by": "failure-driven-robustness-repair-v1",
+      "created_by_label": "失败驱动的鲁棒性修正器",
       "hypothesis": "增加测轨与中途修正能力，把等效位置、速度和执行残差压低到声明预算，可把月球到达成功概率推过鲁棒性门禁。",
       "status": "selected",
       "first_episode": 13
     }
   ],
   "trajectory": {
+    "frame": "地心 J2000 惯性坐标系",
+    "earth_radius_km": 6378.137,
+    "moon_radius_km": 1737.4,
     "f1": [
       {
         "elapsed_s": 0.0,
@@ -2247,6 +2597,19 @@
           5.055543810373864,
           0.7992671106399609,
           0.8405383416016156
+        ]
+      },
+      {
+        "elapsed_s": 9094.736842105263,
+        "position_km": [
+          45528.58896972821,
+          -4361.088182230102,
+          2672.591699935898
+        ],
+        "velocity_km_s": [
+          3.6856222958871703,
+          1.0937501634969247,
+          0.8292882075413677
         ]
       },
       {
@@ -2289,6 +2652,19 @@
         ]
       },
       {
+        "elapsed_s": 27284.21052631579,
+        "position_km": [
+          95277.17920573786,
+          15540.847454623592,
+          16043.272247720068
+        ],
+        "velocity_km_s": [
+          2.165669082438875,
+          1.0446001775582072,
+          0.6575612081698866
+        ]
+      },
+      {
         "elapsed_s": 31831.57894736842,
         "position_km": [
           104735.3352389828,
@@ -2325,6 +2701,19 @@
           1.7486900866122963,
           0.9607307257843627,
           0.5806309844900335
+        ]
+      },
+      {
+        "elapsed_s": 45473.68421052632,
+        "position_km": [
+          129438.79424928367,
+          33515.261672581655,
+          27049.8408606667
+        ],
+        "velocity_km_s": [
+          1.6496009553512616,
+          0.9360179368542766,
+          0.5603235268684794
         ]
       },
       {
@@ -2367,6 +2756,19 @@
         ]
       },
       {
+        "elapsed_s": 63663.15789473684,
+        "position_km": [
+          156564.04882975118,
+          49737.60779208728,
+          36615.5535533012
+        ],
+        "velocity_km_s": [
+          1.3545155446499764,
+          0.8510292712291494,
+          0.495021018073529
+        ]
+      },
+      {
         "elapsed_s": 68210.52631578948,
         "position_km": [
           162592.16819367371,
@@ -2403,6 +2805,19 @@
           1.1970013938210213,
           0.7984123579758547,
           0.4570913080869881
+        ]
+      },
+      {
+        "elapsed_s": 81852.63157894737,
+        "position_km": [
+          179263.8766710385,
+          64573.8189809609,
+          45154.65870134991
+        ],
+        "velocity_km_s": [
+          1.1521550150821658,
+          0.7824737334421681,
+          0.44588640133712026
         ]
       },
       {
@@ -2445,6 +2860,19 @@
         ]
       },
       {
+        "elapsed_s": 100042.1052631579,
+        "position_km": [
+          198775.55751446084,
+          78269.61837265367,
+          52894.09775777039
+        ],
+        "velocity_km_s": [
+          0.9995095336243046,
+          0.7249455467596986,
+          0.4063593852930223
+        ]
+      },
+      {
         "elapsed_s": 104589.47368421053,
         "position_km": [
           203245.22087986008,
@@ -2481,6 +2909,19 @@
           0.9056829448944365,
           0.6870044766146962,
           0.38097019592333115
+        ]
+      },
+      {
+        "elapsed_s": 118231.57894736843,
+        "position_km": [
+          215808.19082848768,
+          90993.24398954134,
+          59975.546383715984
+        ],
+        "velocity_km_s": [
+          0.8773552506961285,
+          0.6751533632756164,
+          0.37313699079488005
         ]
       },
       {
@@ -2523,6 +2964,19 @@
         ]
       },
       {
+        "elapsed_s": 136421.05263157896,
+        "position_km": [
+          230815.54387180958,
+          102865.171691111,
+          66495.09566226572
+        ],
+        "velocity_km_s": [
+          0.7755723456289725,
+          0.6310216613534262,
+          0.34433519668525336
+        ]
+      },
+      {
         "elapsed_s": 140968.42105263157,
         "position_km": [
           234289.7028670393,
@@ -2559,6 +3013,19 @@
           0.7089430621629995,
           0.6007916428963391,
           0.32491303280860023
+        ]
+      },
+      {
+        "elapsed_s": 154610.52631578947,
+        "position_km": [
+          244109.8325578237,
+          113975.03677380079,
+          72521.71741958265
+        ],
+        "velocity_km_s": [
+          0.6882298048158835,
+          0.5911734126756808,
+          0.3187817753619803
         ]
       },
       {
@@ -2601,6 +3068,19 @@
         ]
       },
       {
+        "elapsed_s": 172800.0,
+        "position_km": [
+          255917.18363187887,
+          124391.55874593816,
+          78106.97530336253
+        ],
+        "velocity_km_s": [
+          0.6115754692889278,
+          0.5546522877806811,
+          0.295699051480078
+        ]
+      },
+      {
         "elapsed_s": 177347.36842105264,
         "position_km": [
           258657.56814922218,
@@ -2637,6 +3117,19 @@
           0.5595550696808589,
           0.5290223113742439,
           0.2796761153899719
+        ]
+      },
+      {
+        "elapsed_s": 190989.47368421053,
+        "position_km": [
+          266407.7172742391,
+          134168.65500638337,
+          83290.6015344342
+        ],
+        "velocity_km_s": [
+          0.5430951095255384,
+          0.5207678188652218,
+          0.27454488741032834
         ]
       },
       {
@@ -2679,6 +3172,19 @@
         ]
       },
       {
+        "elapsed_s": 209178.94736842107,
+        "position_km": [
+          275713.1919676208,
+          143349.382457754,
+          88103.91860820321
+        ],
+        "velocity_km_s": [
+          0.4810263740720546,
+          0.48900474502191055,
+          0.25492602073028336
+        ]
+      },
+      {
         "elapsed_s": 213726.31578947368,
         "position_km": [
           277867.11550546787,
@@ -2702,6 +3208,19 @@
           0.4519820703730473,
           0.4737914863612117,
           0.24559728399100667
+        ]
+      },
+      {
+        "elapsed_s": 222821.05263157896,
+        "position_km": [
+          281978.2089660818,
+          149864.77249130665,
+          91486.19228784347
+        ],
+        "velocity_km_s": [
+          0.437898577674083,
+          0.46633318463765266,
+          0.24103930623003048
         ]
       },
       {
@@ -2744,6 +3263,19 @@
         ]
       },
       {
+        "elapsed_s": 241010.52631578947,
+        "position_km": [
+          289448.66058941773,
+          158081.7889116327,
+          95709.04442404606
+        ],
+        "velocity_km_s": [
+          0.3841646395056661,
+          0.43738208585946925,
+          0.22343924065291182
+        ]
+      },
+      {
         "elapsed_s": 245557.8947368421,
         "position_km": [
           291166.31153090735,
@@ -2780,6 +3312,19 @@
           0.3462626561669234,
           0.41648274471271224,
           0.21082216388919886
+        ]
+      },
+      {
+        "elapsed_s": 259200.0,
+        "position_km": [
+          295975.50655102247,
+          165783.6675622342,
+          99619.97325997155
+        ],
+        "velocity_km_s": [
+          0.3340305484214021,
+          0.40965225898651947,
+          0.2067139723695794
         ]
       },
       {
@@ -2822,6 +3367,19 @@
         ]
       },
       {
+        "elapsed_s": 277389.4736842105,
+        "position_km": [
+          301618.411027212,
+          172990.5925401581,
+          103233.45345692598
+        ],
+        "velocity_km_s": [
+          0.2868809409117665,
+          0.38292731876558683,
+          0.1907107342913874
+        ]
+      },
+      {
         "elapsed_s": 281936.84210526315,
         "position_km": [
           302897.03024129616,
@@ -2858,6 +3416,19 @@
           0.25317798578603745,
           0.36343328004176867,
           0.17910590808606092
+        ]
+      },
+      {
+        "elapsed_s": 295578.94736842107,
+        "position_km": [
+          306427.030613292,
+          179719.15202577633,
+          106561.44267763101
+        ],
+        "velocity_km_s": [
+          0.24222437186962512,
+          0.35702654547676504,
+          0.17530417206375104
         ]
       },
       {
@@ -2900,6 +3471,19 @@
         ]
       },
       {
+        "elapsed_s": 313768.4210526316,
+        "position_km": [
+          310442.9558783398,
+          185982.90232219576,
+          109613.81330555111
+        ],
+        "velocity_km_s": [
+          0.19966092361388438,
+          0.33179604037331906,
+          0.16038938118617205
+        ]
+      },
+      {
         "elapsed_s": 318315.7894736842,
         "position_km": [
           311327.305465759,
@@ -2936,6 +3520,19 @@
           0.16891063736064132,
           0.31323204410502437,
           0.14947171853606242
+        ]
+      },
+      {
+        "elapsed_s": 331957.89473684214,
+        "position_km": [
+          313701.1573814774,
+          191792.79358995042,
+          112398.67637273227
+        ],
+        "velocity_km_s": [
+          0.15885943072702363,
+          0.30710221243549357,
+          0.1458768864818093
         ]
       },
       {
@@ -2978,6 +3575,19 @@
         ]
       },
       {
+        "elapsed_s": 350147.36842105264,
+        "position_km": [
+          316231.07914054836,
+          197157.49250059627,
+          114922.62681523059
+        ],
+        "velocity_km_s": [
+          0.11954106858757835,
+          0.2828268589059172,
+          0.1316889285805524
+        ]
+      },
+      {
         "elapsed_s": 354694.7368421053,
         "position_km": [
           316752.7599086946,
@@ -3014,6 +3624,19 @@
           0.09088083728122531,
           0.26483047782813995,
           0.1212192435857633
+        ]
+      },
+      {
+        "elapsed_s": 368336.84210526315,
+        "position_km": [
+          318057.47527901124,
+          202083.62606175547,
+          117190.92983468788
+        ],
+        "velocity_km_s": [
+          0.08146725536965974,
+          0.2588633509284929,
+          0.11775664683404026
         ]
       },
       {
@@ -3056,6 +3679,19 @@
         ]
       },
       {
+        "elapsed_s": 386526.3157894737,
+        "position_km": [
+          319201.0553665231,
+          206575.963498645,
+          119207.66202398537
+        ],
+        "velocity_km_s": [
+          0.04443053664253506,
+          0.23511359101774054,
+          0.10401788533878667
+        ]
+      },
+      {
         "elapsed_s": 391073.68421052635,
         "position_km": [
           319382.3438345454,
@@ -3095,6 +3731,19 @@
         ]
       },
       {
+        "elapsed_s": 404715.7894736842,
+        "position_km": [
+          319678.98410789005,
+          210637.547980975,
+          120975.81678408055
+        ],
+        "velocity_km_s": [
+          0.008247565053333544,
+          0.2114855079901411,
+          0.09041543466166267
+        ]
+      },
+      {
         "elapsed_s": 409263.15789473685,
         "position_km": [
           319696.1644596358,
@@ -3131,6 +3780,19 @@
           -0.01842908064261789,
           0.19379115684793635,
           0.08027064065271539
+        ]
+      },
+      {
+        "elapsed_s": 422905.2631578947,
+        "position_km": [
+          319505.26762861776,
+          214269.78634199087,
+          122497.38068511542
+        ],
+        "velocity_km_s": [
+          -0.027246432312604554,
+          0.1878909186178377,
+          0.07689557662866577
         ]
       },
       {
@@ -3174,7 +3836,32 @@
           -8.09487830186201,
           -2.7548865759665886
         ],
-        "moon_relative_distance_km": 390728.1964963008
+        "moon_relative_distance_km": 390728.1964963008,
+        "moon_position_km": [
+          354167.58362829825,
+          -154592.66490892094,
+          -30340.123579418934
+        ]
+      },
+      {
+        "elapsed_s": 3600.0,
+        "epoch_tdb_s_since_j2000": 947336469.1841216,
+        "position_km": [
+          21114.170009724934,
+          -9549.595345959686,
+          -1933.8589579684474
+        ],
+        "velocity_km_s": [
+          5.597083095095333,
+          0.5885214886998761,
+          0.8088111017381544
+        ],
+        "moon_relative_distance_km": 364606.6574777856,
+        "moon_position_km": [
+          355802.68868022657,
+          -151650.8683696325,
+          -28930.866955183967
+        ]
       },
       {
         "elapsed_s": 7200.0,
@@ -3189,7 +3876,12 @@
           1.0422623659899186,
           0.8516076238344625
         ],
-        "moon_relative_distance_km": 350711.9099806406
+        "moon_relative_distance_km": 350711.9099806406,
+        "moon_position_km": [
+          357405.83173591417,
+          -148695.75276437562,
+          -27519.155683933997
+        ]
       },
       {
         "elapsed_s": 10800.0,
@@ -3204,7 +3896,32 @@
           1.1176074024792775,
           0.8129279699140334
         ],
-        "moon_relative_distance_km": 340538.26177576487
+        "moon_relative_distance_km": 340538.26177576487,
+        "moon_position_km": [
+          358976.92352235265,
+          -145727.60438045888,
+          -26105.11984706098
+        ]
+      },
+      {
+        "elapsed_s": 14400.0,
+        "epoch_tdb_s_since_j2000": 947347269.1841216,
+        "position_km": [
+          62928.576476238915,
+          1604.4783961775088,
+          6970.666878508859
+        ],
+        "velocity_km_s": [
+          2.96256397623773,
+          1.122326693059012,
+          0.7715266985390682
+        ],
+        "moon_relative_distance_km": 332261.6363553653,
+        "moon_position_km": [
+          360515.8778626692,
+          -142746.70961173117,
+          -24688.88926050157
+        ]
       },
       {
         "elapsed_s": 18000.0,
@@ -3219,7 +3936,32 @@
           1.1067686308226634,
           0.7346094793935848
         ],
-        "moon_relative_distance_km": 325180.0962602077
+        "moon_relative_distance_km": 325180.0962602077,
+        "moon_position_km": [
+          362022.61165914865,
+          -139753.3549314747,
+          -23270.59346496147
+        ]
+      },
+      {
+        "elapsed_s": 21600.0,
+        "epoch_tdb_s_since_j2000": 947354469.1841216,
+        "position_km": [
+          82163.62265228297,
+          9565.616603244656,
+          12265.505199211988
+        ],
+        "velocity_km_s": [
+          2.430626323094281,
+          1.0846340086049777,
+          0.7023809929989027
+        ],
+        "moon_relative_distance_km": 318935.74702818017,
+        "moon_position_km": [
+          363497.0448760758,
+          -136747.82686577112,
+          -21850.361716358508
+        ]
       },
       {
         "elapsed_s": 25200.0,
@@ -3234,7 +3976,12 @@
           1.0606341416652931,
           0.6741170900444721
         ],
-        "moon_relative_distance_km": 313316.4834936616
+        "moon_relative_distance_km": 313316.4834936616,
+        "moon_position_km": [
+          364939.10052240867,
+          -133730.4119673395,
+          -20428.322976482686
+        ]
       },
       {
         "elapsed_s": 28800.0,
@@ -3249,7 +3996,32 @@
           1.036592244742186,
           0.6490872392306658
         ],
-        "moon_relative_distance_km": 308184.10919837625
+        "moon_relative_distance_km": 308184.10919837625,
+        "moon_position_km": [
+          366348.7046342951,
+          -130701.39678984348,
+          -19004.605903870837
+        ]
+      },
+      {
+        "elapsed_s": 32400.0,
+        "epoch_tdb_s_since_j2000": 947365269.1841216,
+        "position_km": [
+          105732.28154412357,
+          20891.608864421785,
+          19418.71595305952
+        ],
+        "velocity_km_s": [
+          1.9760246498906429,
+          1.0132429194161827,
+          0.62669462322426
+        ],
+        "moon_relative_distance_km": 303442.49965355825,
+        "moon_position_km": [
+          367725.7862574447,
+          -127661.067862665,
+          -17579.338844893733
+        ]
       },
       {
         "elapsed_s": 36300.0,
@@ -3264,7 +4036,32 @@
           0.9890501264874462,
           0.6048732641635283
         ],
-        "moon_relative_distance_km": 298665.8157425031
+        "moon_relative_distance_km": 298665.8157425031,
+        "moon_position_km": [
+          369180.8452051577,
+          -124354.94320288871,
+          -16033.698892890328
+        ]
+      },
+      {
+        "elapsed_s": 39900.0,
+        "epoch_tdb_s_since_j2000": 947372769.1841216,
+        "position_km": [
+          119733.40501222035,
+          28317.727932752867,
+          23963.680933049614
+        ],
+        "velocity_km_s": [
+          1.7673725660764572,
+          0.967817739911364,
+          0.5865950872475114
+        ],
+        "moon_relative_distance_km": 294532.67897996545,
+        "moon_position_km": [
+          370489.95680989826,
+          -121291.96399736826,
+          -14605.613506467642
+        ]
       },
       {
         "elapsed_s": 43500.0,
@@ -3279,7 +4076,12 @@
           0.9476277526156257,
           0.5698183117455808
         ],
-        "moon_relative_distance_km": 290622.7241349695
+        "moon_relative_distance_km": 290622.7241349695,
+        "moon_position_km": [
+          371766.3459056454,
+          -118218.55409332883,
+          -13176.371811516321
+        ]
       },
       {
         "elapsed_s": 47100.0,
@@ -3294,7 +4096,32 @@
           0.9284287566818551,
           0.5543212032838497
         ],
-        "moon_relative_distance_km": 286903.59117715224
+        "moon_relative_distance_km": 286903.59117715224,
+        "moon_position_km": [
+          373009.9536415571,
+          -115134.99966890947,
+          -11746.100791611743
+        ]
+      },
+      {
+        "elapsed_s": 50700.0,
+        "epoch_tdb_s_since_j2000": 947383569.1841216,
+        "position_km": [
+          137555.75442214662,
+          38451.02074259912,
+          30037.24375413634
+        ],
+        "velocity_km_s": [
+          1.544847786712318,
+          0.9101547684004571,
+          0.5399255834599807
+        ],
+        "moon_relative_distance_km": 283348.9560072689,
+        "moon_position_km": [
+          374220.7240849026,
+          -112041.58675684444,
+          -10314.927076055372
+        ]
       },
       {
         "elapsed_s": 54300.0,
@@ -3309,7 +4136,32 @@
           0.8927362272623355,
           0.5264865616199508
         ],
-        "moon_relative_distance_km": 279937.06790383265
+        "moon_relative_distance_km": 279937.06790383265,
+        "moon_position_km": [
+          375398.6042027882,
+          -108938.60122201047,
+          -8882.976932202911
+        ]
+      },
+      {
+        "elapsed_s": 57900.0,
+        "epoch_tdb_s_since_j2000": 947390769.1841216,
+        "position_km": [
+          148248.15344161293,
+          44879.66651278216,
+          33828.95113972077
+        ],
+        "velocity_km_s": [
+          1.42862494301845,
+          0.8761052730486868,
+          0.513884990937813
+        ],
+        "moon_relative_distance_km": 276649.71643143776,
+        "moon_position_km": [
+          376543.5438438123,
+          -105826.32873941802,
+          -7450.376257987435
+        ]
       },
       {
         "elapsed_s": 61500.0,
@@ -3324,7 +4176,12 @@
           0.860198142632806,
           0.5020218749698941
         ],
-        "moon_relative_distance_km": 273471.4825242002
+        "moon_relative_distance_km": 273471.4825242002,
+        "moon_position_km": [
+          377655.4957196623,
+          -102705.05477264135,
+          -6017.250574634837
+        ]
       },
       {
         "elapsed_s": 65100.0,
@@ -3339,7 +4196,32 @@
           0.8449560986699425,
           0.49081417371952496
         ],
-        "moon_relative_distance_km": 270389.1832879872
+        "moon_relative_distance_km": 270389.1832879872,
+        "moon_position_km": [
+          378734.41538666096,
+          -99575.06455268434,
+          -4583.725019568938
+        ]
+      },
+      {
+        "elapsed_s": 68700.0,
+        "epoch_tdb_s_since_j2000": 947401569.1841216,
+        "position_km": [
+          162876.32221643036,
+          54089.222190202025,
+          39191.939017654455
+        ],
+        "velocity_km_s": [
+          1.2855474318142093,
+          0.8303256128939006,
+          0.4801916218799392
+        ],
+        "moon_relative_distance_km": 267391.4523055036,
+        "moon_position_km": [
+          379780.261227273,
+          -96436.64305727731,
+          -3149.9243395034055
+        ]
       },
       {
         "elapsed_s": 72600.0,
@@ -3354,7 +4236,32 @@
           0.8151099055389938,
           0.46927488212246127
         ],
-        "moon_relative_distance_km": 264227.9237467279
+        "moon_relative_distance_km": 264227.9237467279,
+        "moon_position_km": [
+          380875.8930485822,
+          -93027.50217533133,
+          -1596.4740113962528
+        ]
+      },
+      {
+        "elapsed_s": 76200.0,
+        "epoch_tdb_s_since_j2000": 947409069.1841216,
+        "position_km": [
+          172198.31231886774,
+          60207.55087532594,
+          42715.20989511324
+        ],
+        "velocity_km_s": [
+          1.202144783681578,
+          0.8016031229519305,
+          0.4596886475917901
+        ],
+        "moon_relative_distance_km": 261376.10260384856,
+        "moon_position_km": [
+          381852.7136686781,
+          -89872.42959643646,
+          -162.49907126052608
+        ]
       },
       {
         "elapsed_s": 79800.0,
@@ -3369,7 +4276,12 @@
           0.7885728667784081,
           0.4505281520308202
         ],
-        "moon_relative_distance_km": 258582.16671933705
+        "moon_relative_distance_km": 258582.16671933705,
+        "moon_position_km": [
+          382796.3497348974,
+          -86709.80261508795,
+          1271.3688884686956
+        ]
       },
       {
         "elapsed_s": 83400.0,
@@ -3384,7 +4296,32 @@
           0.7759836926443503,
           0.44175505854637026
         ],
-        "moon_relative_distance_km": 255839.4771545128
+        "moon_relative_distance_km": 255839.4771545128,
+        "moon_position_km": [
+          383706.7709773388,
+          -83539.90496885181,
+          2705.006784344912
+        ]
+      },
+      {
+        "elapsed_s": 87000.0,
+        "epoch_tdb_s_since_j2000": 947419869.1841216,
+        "position_km": [
+          184607.32498490193,
+          68657.30351757276,
+          47534.53930122161
+        ],
+        "velocity_km_s": [
+          1.098680500022109,
+          0.763803550443411,
+          0.43333579116941845
+        ],
+        "moon_relative_distance_km": 253142.13833484752,
+        "moon_position_km": [
+          384583.94985793886,
+          -80363.02004327804,
+          4138.291955961728
+        ]
       },
       {
         "elapsed_s": 90600.0,
@@ -3399,7 +4336,32 @@
           0.7520034141249189,
           0.42524078823406025
         ],
-        "moon_relative_distance_km": 250484.8938553019
+        "moon_relative_distance_km": 250484.8938553019,
+        "moon_position_km": [
+          385427.861551925,
+          -77179.4308537198,
+          5571.102171785532
+        ]
+      },
+      {
+        "elapsed_s": 94200.0,
+        "epoch_tdb_s_since_j2000": 947427069.1841216,
+        "position_km": [
+          192296.5342679478,
+          74072.15240766256,
+          50596.63059196541
+        ],
+        "velocity_km_s": [
+          1.0382000851412156,
+          0.7405569477397403,
+          0.4174438947901836
+        ],
+        "moon_relative_distance_km": 247863.04039238358,
+        "moon_position_km": [
+          386238.4839292877,
+          -73989.42002754999,
+          7003.315634821765
+        ]
       },
       {
         "elapsed_s": 97800.0,
@@ -3414,7 +4376,12 @@
           0.729440207647848,
           0.40992186440721473
         ],
-        "moon_relative_distance_km": 245272.35598754202
+        "moon_relative_distance_km": 245272.35598754202,
+        "moon_position_km": [
+          387015.79753628164,
+          -70793.26978676973,
+          8434.81098811775
+        ]
       },
       {
         "elapsed_s": 101400.0,
@@ -3429,7 +4396,32 @@
           0.7186313787857651,
           0.4026539477748715
         ],
-        "moon_relative_distance_km": 242709.03984890974
+        "moon_relative_distance_km": 242709.03984890974,
+        "moon_position_km": [
+          387759.78557696275,
+          -67591.2619310032,
+          9865.467320105094
+        ]
+      },
+      {
+        "elapsed_s": 105000.0,
+        "epoch_tdb_s_since_j2000": 947437869.1841216,
+        "position_km": [
+          203063.0081713831,
+          81892.54320230307,
+          54985.2007121566
+        ],
+        "velocity_km_s": [
+          0.9573712334666968,
+          0.7081105420078778,
+          0.3956215507215285
+        ],
+        "moon_relative_distance_km": 240169.66146813342,
+        "moon_position_km": [
+          388470.43389476766,
+          -64383.67782087406,
+          11295.164169784686
+        ]
       },
       {
         "elapsed_s": 108900.0,
@@ -3444,7 +4436,32 @@
           0.69701685588027,
           0.38824954011778773
         ],
-        "moon_relative_distance_km": 237442.08896008562
+        "moon_relative_distance_km": 237442.08896008562,
+        "moon_position_km": [
+          389202.66663838096,
+          -60902.82817473322,
+          12842.780501074752
+        ]
+      },
+      {
+        "elapsed_s": 112500.0,
+        "epoch_tdb_s_since_j2000": 947445369.1841216,
+        "position_km": [
+          210051.57050457675,
+          87123.67003925423,
+          57899.44038937279
+        ],
+        "velocity_km_s": [
+          0.9069415611395393,
+          0.6870392059800988,
+          0.3816559747654612
+        ],
+        "moon_relative_distance_km": 234942.9485332955,
+        "moon_position_km": [
+          389843.8231684582,
+          -57684.528534661484,
+          14270.093529459382
+        ]
       },
       {
         "elapsed_s": 116100.0,
@@ -3459,7 +4476,32 @@
           0.6772980139932399,
           0.37525135482315997
         ],
-        "moon_relative_distance_km": 232459.07110672139
+        "moon_relative_distance_km": 232459.07110672139,
+        "moon_position_km": [
+          390451.6127459006,
+          -54461.51723398271,
+          15696.078543342019
+        ]
+      },
+      {
+        "elapsed_s": 119700.0,
+        "epoch_tdb_s_since_j2000": 947452569.1841216,
+        "position_km": [
+          216418.3963405997,
+          92000.48257774574,
+          60601.46204766196
+        ],
+        "velocity_km_s": [
+          0.862170806091865,
+          0.667779222724464,
+          0.3690233575169889
+        ],
+        "moon_relative_distance_km": 229988.14977509415,
+        "moon_position_km": [
+          391026.0318016089,
+          -51234.07367602214,
+          17120.616972161126
+        ]
       },
       {
         "elapsed_s": 123300.0,
@@ -3474,7 +4516,12 @@
           0.6584698547033954,
           0.36296075253851334
         ],
-        "moon_relative_distance_km": 227528.0823145959
+        "moon_relative_distance_km": 227528.0823145959,
+        "moon_position_km": [
+          391567.07931314595,
+          -48002.476746291664,
+          18543.590719958826
+        ]
       },
       {
         "elapsed_s": 126900.0,
@@ -3489,7 +4536,32 @@
           0.6493579044549969,
           0.35705327664368985
         ],
-        "moon_relative_distance_km": 225076.95049176476
+        "moon_relative_distance_km": 225076.95049176476,
+        "moon_position_km": [
+          392074.75678672356,
+          -44767.00479806436,
+          19964.882169674056
+        ]
+      },
+      {
+        "elapsed_s": 130500.0,
+        "epoch_tdb_s_since_j2000": 947463369.1841216,
+        "position_km": [
+          225392.0298035737,
+          99063.270368831,
+          64489.94384856839
+        ],
+        "velocity_km_s": [
+          0.8006509134151455,
+          0.64043224314295,
+          0.35129152549914633
+        ],
+        "moon_relative_distance_km": 222633.0019168706,
+        "moon_position_km": [
+          392549.06823927845,
+          -41527.93563828998,
+          21384.374187299945
+        ]
       },
       {
         "elapsed_s": 134100.0,
@@ -3504,7 +4576,32 @@
           0.6316825339920952,
           0.3456668600182966
         ],
-        "moon_relative_distance_km": 220194.63406689386
+        "moon_relative_distance_km": 220194.63406689386,
+        "moon_position_km": [
+          392990.02018064354,
+          -38285.54651384548,
+          22801.95012590849
+        ]
+      },
+      {
+        "elapsed_s": 137700.0,
+        "epoch_tdb_s_since_j2000": 947470569.1841216,
+        "position_km": [
+          231019.20200514834,
+          103611.58418633281,
+          66978.90017269895
+        ],
+        "velocity_km_s": [
+          0.7628437623070035,
+          0.6230991571086142,
+          0.3401713249263461
+        ],
+        "moon_relative_distance_km": 217760.38016618785,
+        "moon_position_km": [
+          393397.6215958175,
+          -35040.11409811446,
+          24217.493829545685
+        ]
       },
       {
         "elapsed_s": 141300.0,
@@ -3519,7 +4616,12 @@
           0.6146731425030945,
           0.3347975776906888
         ],
-        "moon_relative_distance_km": 215328.89666542233
+        "moon_relative_distance_km": 215328.89666542233,
+        "moon_position_km": [
+          393771.88392734143,
+          -31791.9144778898,
+          25630.88963700008
+        ]
       },
       {
         "elapsed_s": 145200.0,
@@ -3534,7 +4636,32 @@
           0.6057128330034464,
           0.3291055870674768
         ],
-        "moon_relative_distance_km": 212696.4900936309
+        "moon_relative_distance_km": 212696.4900936309,
+        "moon_position_km": [
+          394139.7287165569,
+          -28270.228343301842,
+          27159.51103134941
+        ]
+      },
+      {
+        "elapsed_s": 148800.0,
+        "epoch_tdb_s_since_j2000": 947481669.1841216,
+        "position_km": [
+          239182.37566589046,
+          110385.12701010784,
+          70663.8716262264
+        ],
+        "velocity_km_s": [
+          0.7087953020102797,
+          0.5975883630343481,
+          0.32396432365690364
+        ],
+        "moon_relative_distance_km": 210266.94128661972,
+        "moon_position_km": [
+          394444.58202131774,
+          -25017.14781582768,
+          28568.062756702435
+        ]
       },
       {
         "elapsed_s": 152400.0,
@@ -3549,7 +4676,32 @@
           0.5895970851203705,
           0.3189254425362533
         ],
-        "moon_relative_distance_km": 207836.6836300778
+        "moon_relative_distance_km": 207836.6836300778,
+        "moon_position_km": [
+          394716.146807998,
+          -21762.14752419569,
+          29974.113116493074
+        ]
+      },
+      {
+        "elapsed_s": 156000.0,
+        "epoch_tdb_s_since_j2000": 947488869.1841216,
+        "position_km": [
+          244167.05519716576,
+          114630.37758838382,
+          72960.25116243948
+        ],
+        "velocity_km_s": [
+          0.6761277623682104,
+          0.581732125144732,
+          0.31398353182720556
+        ],
+        "moon_relative_distance_km": 205404.77306676787,
+        "moon_position_km": [
+          394954.4443735927,
+          -18505.50103059513,
+          31377.548506271578
+        ]
       },
       {
         "elapsed_s": 159600.0,
@@ -3564,7 +4716,12 @@
           0.5739870123488198,
           0.30913354368686835
         ],
-        "moon_relative_distance_km": 202970.34303185277
+        "moon_relative_distance_km": 202970.34303185277,
+        "moon_position_km": [
+          395159.49838485627,
+          -15247.481248819482,
+          32778.25583364271
+        ]
       },
       {
         "elapsed_s": 163200.0,
@@ -3579,7 +4736,32 @@
           0.566355644438487,
           0.304370760926475
         ],
-        "moon_relative_distance_km": 200532.59801565506
+        "moon_relative_distance_km": 200532.59801565506,
+        "moon_position_km": [
+          395331.3348614219,
+          -11988.360433003323,
+          34176.12252133025
+        ]
+      },
+      {
+        "elapsed_s": 166800.0,
+        "epoch_tdb_s_since_j2000": 947499669.1841216,
+        "position_km": [
+          251217.95409469277,
+          120788.52721938606,
+          76273.40386107046
+        ],
+        "velocity_km_s": [
+          0.6301650483337565,
+          0.5588322559593132,
+          0.29969076721000215
+        ],
+        "moon_relative_distance_km": 198090.8077380622,
+        "moon_position_km": [
+          395469.9821590575,
+          -8728.410166639076,
+          35571.03651013656
+        ]
       },
       {
         "elapsed_s": 170400.0,
@@ -3594,7 +4776,32 @@
           0.5514113895558205,
           0.2950894203733616
         ],
-        "moon_relative_distance_km": 195644.30186344867
+        "moon_relative_distance_km": 195644.30186344867,
+        "moon_position_km": [
+          395575.47095306317,
+          -5467.901351867091,
+          36962.886261800006
+        ]
+      },
+      {
+        "elapsed_s": 174000.0,
+        "epoch_tdb_s_since_j2000": 947506869.1841216,
+        "position_km": [
+          255650.4870450088,
+          124758.80602982765,
+          78398.1373845428
+        ],
+        "velocity_km_s": [
+          0.6013176808499028,
+          0.5440878697760311,
+          0.2905628284702777
+        ],
+        "moon_relative_distance_km": 193192.4651945575,
+        "moon_position_km": [
+          395647.83422181295,
+          -2207.1041990333997,
+          38351.56076175342
+        ]
       },
       {
         "elapsed_s": 177600.0,
@@ -3609,7 +4816,12 @@
           0.5368567791227843,
           0.28610732820575574
         ],
-        "moon_relative_distance_km": 190734.73329162513
+        "moon_relative_distance_km": 190734.73329162513,
+        "moon_position_km": [
+          395687.10723044485,
+          1053.7117834911983,
+          39736.94952178647
+        ]
       },
       {
         "elapsed_s": 181500.0,
@@ -3624,7 +4836,32 @@
           0.5291219768813042,
           0.28135675974545354
         ],
-        "moon_relative_distance_km": 188064.93842471467
+        "moon_relative_distance_km": 188064.93842471467,
+        "moon_position_km": [
+          395692.35513963114,
+          4585.971942238076,
+          41233.95195892438
+        ]
+      },
+      {
+        "elapsed_s": 185100.0,
+        "epoch_tdb_s_since_j2000": 947517969.1841216,
+        "position_km": [
+          262089.35580165024,
+          130675.22434559853,
+          81547.74542272679
+        ],
+        "velocity_km_s": [
+          0.5593101680419692,
+          0.5220686606124312,
+          0.27703849488085835
+        ],
+        "moon_relative_distance_km": 185593.31197428703,
+        "moon_position_km": [
+          395662.8132784045,
+          7845.964668420146,
+          42612.14287600799
+        ]
       },
       {
         "elapsed_s": 188700.0,
@@ -3639,7 +4876,32 @@
           0.5150940102073078,
           0.2727812681439761
         ],
-        "moon_relative_distance_km": 183114.32859401783
+        "moon_relative_distance_km": 183114.32859401783,
+        "moon_position_km": [
+          395600.30411523255,
+          11105.149763683903,
+          43986.71072158591
+        ]
+      },
+      {
+        "elapsed_s": 192300.0,
+        "epoch_tdb_s_since_j2000": 947525169.1841216,
+        "position_km": [
+          266022.82354836795,
+          134383.99072207845,
+          83511.84029731568
+        ],
+        "velocity_km_s": [
+          0.5334967608966779,
+          0.5081939510321675,
+          0.26858216624840653
+        ],
+        "moon_relative_distance_km": 180627.59296317157,
+        "moon_position_km": [
+          395504.8720868334,
+          14363.260686452617,
+          45357.54718245627
+        ]
       },
       {
         "elapsed_s": 195900.0,
@@ -3654,7 +4916,12 @@
           0.5013645707916801,
           0.26443842247164034
         ],
-        "moon_relative_distance_km": 178132.74330734194
+        "moon_relative_distance_km": 178132.74330734194,
+        "moon_position_km": [
+          395376.5638361818,
+          17620.031645063922,
+          46724.54448392867
+        ]
       },
       {
         "elapsed_s": 199500.0,
@@ -3669,7 +4936,32 @@
           0.4946021045071496,
           0.26034740452221
         ],
-        "moon_relative_distance_km": 175629.4487754685
+        "moon_relative_distance_km": 175629.4487754685,
+        "moon_position_km": [
+          395215.42819716415,
+          20875.1976064942,
+          48087.5953919647
+        ]
+      },
+      {
+        "elapsed_s": 203100.0,
+        "epoch_tdb_s_since_j2000": 947535969.1841216,
+        "position_km": [
+          271583.73538373073,
+          139762.38651638405,
+          86345.82271970344
+        ],
+        "velocity_km_s": [
+          0.4966605469111622,
+          0.4879029203806666,
+          0.25630660337436034
+        ],
+        "moon_relative_distance_km": 173117.40700768254,
+        "moon_position_km": [
+          395021.51617940114,
+          24128.49430486539,
+          49446.5932152428
+        ]
       },
       {
         "elapsed_s": 206700.0,
@@ -3684,7 +4976,32 @@
           0.48126350641861837,
           0.2523136229550493
         ],
-        "moon_relative_distance_km": 170596.34187400463
+        "moon_relative_distance_km": 170596.34187400463,
+        "moon_position_km": [
+          394794.88095324027,
+          27379.658249740078,
+          50801.43180715027
+        ]
+      },
+      {
+        "elapsed_s": 210300.0,
+        "epoch_tdb_s_since_j2000": 947543169.1841216,
+        "position_km": [
+          275074.87730269966,
+          143227.55139709314,
+          88162.53543485678
+        ],
+        "velocity_km_s": [
+          0.47324564390777046,
+          0.4746804576961733,
+          0.24836617058035795
+        ],
+        "moon_relative_distance_km": 168066.00136558467,
+        "moon_position_km": [
+          394535.57783491974,
+          30628.42673421124,
+          52152.0055677052
+        ]
       },
       {
         "elapsed_s": 213900.0,
@@ -3699,7 +5016,12 @@
           0.46815046415044503,
           0.24446204804855387
         ],
-        "moon_relative_distance_km": 165526.15562220817
+        "moon_relative_distance_km": 165526.15562220817,
+        "moon_position_km": [
+          394243.6642719064,
+          33874.5378427923,
+          53498.20944541099
+        ]
       },
       {
         "elapsed_s": 217800.0,
@@ -3714,7 +5036,32 @@
           0.46113243482938465,
           0.24027903082204516
         ],
-        "moon_relative_distance_km": 162763.68707401163
+        "moon_relative_distance_km": 162763.68707401163,
+        "moon_position_km": [
+          393890.69373219664,
+          37387.85660736257,
+          54951.544499045376
+        ]
+      },
+      {
+        "elapsed_s": 221400.0,
+        "epoch_tdb_s_since_j2000": 947554269.1841216,
+        "position_km": [
+          280134.79733864317,
+          148385.20470151442,
+          90852.95948040855
+        ],
+        "velocity_km_s": [
+          0.4387649155100087,
+          0.4547026912223089,
+          0.23645848592966817
+        ],
+        "moon_relative_distance_km": 160203.3871607534,
+        "moon_position_km": [
+          393531.0354894927,
+          40627.59379688528,
+          56288.30945680997
+        ]
       },
       {
         "elapsed_s": 225000.0,
@@ -3729,7 +5076,32 @@
           0.4483162698386535,
           0.2326750016247771
         ],
-        "moon_relative_distance_km": 157632.99353902746
+        "moon_relative_distance_km": 157632.99353902746,
+        "moon_position_km": [
+          393138.95719462074,
+          43863.87110093457,
+          57620.38409448771
+        ]
+      },
+      {
+        "elapsed_s": 228600.0,
+        "epoch_tdb_s_since_j2000": 947561469.1841216,
+        "position_km": [
+          283216.42863288947,
+          151613.1301788359,
+          92528.26168972287
+        ],
+        "velocity_km_s": [
+          0.41736476694337254,
+          0.44197012842833144,
+          0.2289266838820876
+        ],
+        "moon_relative_distance_km": 155052.3486504246,
+        "moon_position_km": [
+          392714.5248491063,
+          47096.42991357153,
+          58947.66561816159
+        ]
       },
       {
         "elapsed_s": 232200.0,
@@ -3744,7 +5116,12 @@
           0.4356612618467272,
           0.22521169517054357
         ],
-        "moon_relative_distance_km": 152461.30865718663
+        "moon_relative_distance_km": 152461.30865718663,
+        "moon_position_km": [
+          392257.80651391123,
+          50325.01245752085,
+          60270.05179088441
+        ]
       },
       {
         "elapsed_s": 235800.0,
@@ -3759,7 +5136,32 @@
           0.4293866907788564,
           0.22152824791926914
         ],
-        "moon_relative_distance_km": 149859.7420125888
+        "moon_relative_distance_km": 149859.7420125888,
+        "moon_position_km": [
+          391768.87229585886,
+          53549.36179097621,
+          61587.44093418138
+        ]
+      },
+      {
+        "elapsed_s": 239400.0,
+        "epoch_tdb_s_since_j2000": 947572269.1841216,
+        "position_km": [
+          287556.32169304864,
+          156284.47771701714,
+          94940.74018451171
+        ],
+        "velocity_km_s": [
+          0.38657149862687423,
+          0.4231434502299691,
+          0.21787459814324664
+        ],
+        "moon_relative_distance_km": 147247.52808118693,
+        "moon_position_km": [
+          391247.7943342423,
+          56769.22181424843,
+          62899.73192950399
+        ]
       },
       {
         "elapsed_s": 243000.0,
@@ -3774,7 +5176,32 @@
           0.4169285776588908,
           0.21424903916792704
         ],
-        "moon_relative_distance_km": 144624.5557987142
+        "moon_relative_distance_km": 144624.5557987142,
+        "moon_position_km": [
+          390694.6467876149,
+          59984.33727626169,
+          64206.82421963793
+        ]
+      },
+      {
+        "elapsed_s": 246600.0,
+        "epoch_tdb_s_since_j2000": 947579469.1841216,
+        "position_km": [
+          290268.28855701257,
+          159286.39395171113,
+          96483.36496376622
+        ],
+        "velocity_km_s": [
+          0.36685746192541385,
+          0.4107391006191465,
+          0.21064989539109324
+        ],
+        "moon_relative_distance_km": 141990.72236206636,
+        "moon_position_km": [
+          390109.50582076615,
+          63194.45378090397,
+          65508.61781006709
+        ]
       },
       {
         "elapsed_s": 250200.0,
@@ -3789,7 +5216,12 @@
           0.4045720237582797,
           0.20707551601804605
         ],
-        "moon_relative_distance_km": 139345.931939164
+        "moon_relative_distance_km": 139345.931939164,
+        "moon_position_km": [
+          389492.44959188043,
+          66399.31779323725,
+          66805.0132702967
+        ]
       },
       {
         "elapsed_s": 254100.0,
@@ -3804,7 +5236,32 @@
           0.3979127839791201,
           0.20322932473084762
         ],
-        "moon_relative_distance_km": 136468.27322466648
+        "moon_relative_distance_km": 136468.27322466648,
+        "moon_position_km": [
+          388788.0495181481,
+          69865.0334873,
+          68203.23539355498
+        ]
+      },
+      {
+        "elapsed_s": 257700.0,
+        "epoch_tdb_s_since_j2000": 947590569.1841216,
+        "position_km": [
+          294177.05019804736,
+          163740.23363779346,
+          98760.61844190283
+        ],
+        "velocity_km_s": [
+          0.337659080085283,
+          0.39178257559738205,
+          0.19970130875099182
+        ],
+        "moon_relative_distance_km": 133800.37131518076,
+        "moon_position_km": [
+          388104.7628331973,
+          73058.14430072777,
+          69488.0678705672
+        ]
       },
       {
         "elapsed_s": 261300.0,
@@ -3819,7 +5276,32 @@
           0.38566523439007444,
           0.19619305453126976
         ],
-        "moon_relative_distance_km": 131121.24714972443
+        "moon_relative_distance_km": 131121.24714972443,
+        "moon_position_km": [
+          387389.8142886778,
+          76245.22637442879,
+          70767.19920411408
+        ]
+      },
+      {
+        "elapsed_s": 264900.0,
+        "epoch_tdb_s_since_j2000": 947597769.1841216,
+        "position_km": [
+          296542.3296833775,
+          166517.03487726103,
+          100173.23020775366
+        ],
+        "velocity_km_s": [
+          0.3194574842584721,
+          0.37955751620606076,
+          0.19270294432946897
+        ],
+        "moon_relative_distance_km": 128430.8200074448,
+        "moon_position_km": [
+          386643.2900531035,
+          79426.02975164211,
+          72040.5322797454
+        ]
       },
       {
         "elapsed_s": 268500.0,
@@ -3834,7 +5316,12 @@
           0.37345607086148974,
           0.189229350231551
         ],
-        "moon_relative_distance_km": 125729.00950353775
+        "moon_relative_distance_km": 125729.00950353775,
+        "moon_position_km": [
+          385865.2782259722,
+          82600.30536638715,
+          73307.97055320957
+        ]
       },
       {
         "elapsed_s": 272100.0,
@@ -3849,7 +5336,32 @@
           0.3673574205575603,
           0.18577062598970118
         ],
-        "moon_relative_distance_km": 123015.73418250222
+        "moon_relative_distance_km": 123015.73418250222,
+        "moon_position_km": [
+          385055.8688260519,
+          85767.80504894312,
+          74569.41805157844
+        ]
+      },
+      {
+        "elapsed_s": 275700.0,
+        "epoch_tdb_s_since_j2000": 947608569.1841216,
+        "position_km": [
+          299849.5662893664,
+          170517.43039988313,
+          102198.2679731138
+        ],
+        "velocity_km_s": [
+          0.293200001914425,
+          0.3612579357351589,
+          0.18232509815574124
+        ],
+        "moon_relative_distance_km": 120290.91004425865,
+        "moon_position_km": [
+          384215.1537798512,
+          88928.28153122672,
+          75824.77937434737
+        ]
       },
       {
         "elapsed_s": 279300.0,
@@ -3864,7 +5376,32 @@
           0.3551538078707355,
           0.17889105634907446
         ],
-        "moon_relative_distance_km": 117554.44898542075
+        "moon_relative_distance_km": 117554.44898542075,
+        "moon_position_km": [
+          383343.226910274,
+          92081.48845207371,
+          77073.95969451292
+        ]
+      },
+      {
+        "elapsed_s": 282900.0,
+        "epoch_tdb_s_since_j2000": 947615769.1841216,
+        "position_km": [
+          301899.719263017,
+          173074.52743266503,
+          103486.29525472326
+        ],
+        "velocity_km_s": [
+          0.27637737899942205,
+          0.3490410186191709,
+          0.17546674246897817
+        ],
+        "moon_relative_distance_km": 114806.2571349518,
+        "moon_position_km": [
+          382440.18392545707,
+          95227.1803624308,
+          78316.86475963036
+        ]
       },
       {
         "elapsed_s": 286500.0,
@@ -3879,7 +5416,12 @@
           0.3429153045865517,
           0.1720503386243868
         ],
-        "moon_relative_distance_km": 112046.23306120872
+        "moon_relative_distance_km": 112046.23306120872,
+        "moon_position_km": [
+          381506.1224077917,
+          98365.112730462,
+          79553.40089285349
+        ]
       },
       {
         "elapsed_s": 290400.0,
@@ -3894,7 +5436,32 @@
           0.33625924541620655,
           0.168355965068107
         ],
-        "moon_relative_distance_km": 109042.72570272113
+        "moon_relative_distance_km": 109042.72570272113,
+        "moon_position_km": [
+          380459.3342615965,
+          101755.50051395227,
+          80885.68657569197
+        ]
+      },
+      {
+        "elapsed_s": 294000.0,
+        "epoch_tdb_s_since_j2000": 947626869.1841216,
+        "position_km": [
+          304828.2854373501,
+          176843.8905203985,
+          105375.56394271167
+        ],
+        "velocity_km_s": [
+          0.2515091151891617,
+          0.3300916078667203,
+          0.1649498623954431
+        ],
+        "moon_relative_distance_km": 106257.68127668377,
+        "moon_position_km": [
+          379460.97234993614,
+          104876.48581766132,
+          82108.65575095899
+        ]
       },
       {
         "elapsed_s": 297600.0,
@@ -3909,7 +5476,32 @@
           0.32389588918065343,
           0.16154553189852186
         ],
-        "moon_relative_distance_km": 103460.42240129414
+        "moon_relative_distance_km": 103460.42240129414,
+        "moon_position_km": [
+          378431.9044690018,
+          107988.96343310397,
+          83324.97079170977
+        ]
+      },
+      {
+        "elapsed_s": 301200.0,
+        "epoch_tdb_s_since_j2000": 947634069.1841216,
+        "position_km": [
+          306583.28127763973,
+          179175.90033565278,
+          106538.69123400241
+        ],
+        "velocity_km_s": [
+          0.23608421291840934,
+          0.31766633044439246,
+          0.15814074765318173
+        ],
+        "moon_relative_distance_km": 100650.79431458235,
+        "moon_position_km": [
+          377372.23574426974,
+          111092.69262514959,
+          84534.5403819508
+        ]
       },
       {
         "elapsed_s": 304800.0,
@@ -3924,7 +5516,12 @@
           0.3113966407434075,
           0.15473313024583488
         ],
-        "moon_relative_distance_km": 97828.62238313083
+        "moon_relative_distance_km": 97828.62238313083,
+        "moon_position_km": [
+          376282.07312246173,
+          114187.43360071631,
+          85737.27378637198
+        ]
       },
       {
         "elapsed_s": 308400.0,
@@ -3939,7 +5536,32 @@
           0.3050799072146296,
           0.1513201182153708
         ],
-        "moon_relative_distance_km": 94993.70871197764
+        "moon_relative_distance_km": 94993.70871197764,
+        "moon_position_km": [
+          375161.52536166116,
+          117272.94751347048,
+          86933.080851322
+        ]
+      },
+      {
+        "elapsed_s": 312000.0,
+        "epoch_tdb_s_since_j2000": 947644869.1841216,
+        "position_km": [
+          309012.7582289282,
+          182504.73646615108,
+          108191.3604925581
+        ],
+        "velocity_km_s": [
+          0.21404625281327716,
+          0.29870848780744336,
+          0.14789893425839176
+        ],
+        "moon_relative_distance_km": 92145.82827354394,
+        "moon_position_km": [
+          374010.7030216045,
+          120348.99646847675,
+          88121.8720057807
+        ]
       },
       {
         "elapsed_s": 315600.0,
@@ -3954,7 +5576,32 @@
           0.29227388259419856,
           0.14446654494306418
         ],
-        "moon_relative_distance_km": 89284.72445483046
+        "moon_relative_distance_km": 89284.72445483046,
+        "moon_position_km": [
+          372829.7184541477,
+          123415.34352680351,
+          89303.55826232923
+        ]
+      },
+      {
+        "elapsed_s": 319200.0,
+        "epoch_tdb_s_since_j2000": 947652069.1841216,
+        "position_km": [
+          310503.4527586404,
+          184609.02122981971,
+          109231.5021786489
+        ],
+        "velocity_km_s": [
+          0.20014748606580482,
+          0.2857665782892997,
+          0.14101961232691437
+        ],
+        "moon_relative_distance_km": 86410.10389660309,
+        "moon_position_km": [
+          371618.6857939052,
+          126471.75271008881,
+          90478.05121812108
+        ]
       },
       {
         "elapsed_s": 322800.0,
@@ -3969,7 +5616,32 @@
           0.27917585905903725,
           0.1375544354089361
         ],
-        "moon_relative_distance_km": 83521.63046804137
+        "moon_relative_distance_km": 83521.63046804137,
+        "moon_position_km": [
+          370377.7209490615,
+          129517.98900507104,
+          91645.2630558548
+        ]
+      },
+      {
+        "elapsed_s": 326700.0,
+        "epoch_tdb_s_since_j2000": 947659569.1841216,
+        "position_km": [
+          311952.59104264627,
+          186700.63540794776,
+          110262.04357974154
+        ],
+        "velocity_km_s": [
+          0.18642581415953377,
+          0.271927649506643,
+          0.13377509699711532
+        ],
+        "moon_relative_distance_km": 80376.36929511282,
+        "moon_position_km": [
+          368999.7012497713,
+          132806.32707807387,
+          92901.42484956219
+        ]
       },
       {
         "elapsed_s": 330300.0,
@@ -3984,7 +5656,12 @@
           0.26512212025131826,
           0.13025802054346797
         ],
-        "moon_relative_distance_km": 77457.72817978536
+        "moon_relative_distance_km": 77457.72817978536,
+        "moon_position_km": [
+          367696.75766503497,
+          135830.61928288598,
+          94053.18820446183
+        ]
       },
       {
         "elapsed_s": 333900.0,
@@ -3999,7 +5676,32 @@
           0.2581897682009864,
           0.12670814440280245
         ],
-        "moon_relative_distance_km": 74523.84522029174
+        "moon_relative_distance_km": 74523.84522029174,
+        "moon_position_km": [
+          366364.25034886156,
+          138844.02009847856,
+          95197.4033678319
+        ]
+      },
+      {
+        "elapsed_s": 337500.0,
+        "epoch_tdb_s_since_j2000": 947670369.1841216,
+        "position_km": [
+          313866.02483303356,
+          189526.15230610978,
+          111649.56415544004
+        ],
+        "velocity_km_s": [
+          0.16825670100117163,
+          0.2511118813145452,
+          0.12311934103309834
+        ],
+        "moon_relative_distance_km": 71574.12010801358,
+        "moon_position_km": [
+          365002.3023596923,
+          141846.298498873,
+          96333.98492355553
+        ]
       },
       {
         "elapsed_s": 341100.0,
@@ -4014,7 +5716,32 @@
           0.24386659474855005,
           0.11948452683350202
         ],
-        "moon_relative_distance_km": 68607.85602884191
+        "moon_relative_distance_km": 68607.85602884191,
+        "moon_position_km": [
+          363611.03848541825,
+          144837.22444584777,
+          97462.84804610434
+        ]
+      },
+      {
+        "elapsed_s": 344700.0,
+        "epoch_tdb_s_since_j2000": 947677569.1841216,
+        "position_km": [
+          315037.772564496,
+          191281.76018253664,
+          112509.78767689414
+        ],
+        "velocity_km_s": [
+          0.15742289444948873,
+          0.23642814207256183,
+          0.11579543748834845
+        ],
+        "moon_relative_distance_km": 65624.2412708605,
+        "moon_position_km": [
+          362190.58523519704,
+          147816.56889335427,
+          98583.90850156202
+        ]
       },
       {
         "elapsed_s": 348300.0,
@@ -4029,7 +5756,12 @@
           0.22876588151040855,
           0.1120423374909466
         ],
-        "moon_relative_distance_km": 62622.32639583893
+        "moon_relative_distance_km": 62622.32639583893,
+        "moon_position_km": [
+          360741.0708314291,
+          150784.10379192905,
+          99697.08264866241
+        ]
       },
       {
         "elapsed_s": 351900.0,
@@ -4044,7 +5776,32 @@
           0.2208430131565331,
           0.10821363987346252
         ],
-        "moon_relative_distance_km": 59600.99558814706
+        "moon_relative_distance_km": 59600.99558814706,
+        "moon_position_km": [
+          359262.62520188896,
+          153739.6020931067,
+          100802.28743984309
+        ]
+      },
+      {
+        "elapsed_s": 355500.0,
+        "epoch_tdb_s_since_j2000": 947688369.1841216,
+        "position_km": [
+          316660.9067714736,
+          193708.88546991613,
+          113698.94737758419
+        ],
+        "velocity_km_s": [
+          0.14375455635460935,
+          0.21261486487728978,
+          0.10429540157779556
+        ],
+        "moon_relative_distance_km": 56558.930257425534,
+        "moon_position_km": [
+          357755.3799720117,
+          156682.83775383816,
+          101899.44042231663
+        ]
       },
       {
         "elapsed_s": 359100.0,
@@ -4059,7 +5816,32 @@
           0.20402656545998243,
           0.1002706437126531
         ],
-        "moon_relative_distance_km": 53494.56217897335
+        "moon_relative_distance_km": 53494.56217897335,
+        "moon_position_km": [
+          356219.46845733083,
+          159613.58574091806,
+          102988.45973916065
+        ]
+      },
+      {
+        "elapsed_s": 363000.0,
+        "epoch_tdb_s_since_j2000": 947695869.1841216,
+        "position_km": [
+          317711.3966308883,
+          195235.75037271596,
+          114449.52593281578
+        ],
+        "velocity_km_s": [
+          0.13680101821366786,
+          0.19423654742656243,
+          0.09576587184562088
+        ],
+        "moon_relative_distance_km": 50147.47361982849,
+        "moon_position_km": [
+          354523.3718242816,
+          162774.2109373534,
+          104158.95781765708
+        ]
       },
       {
         "elapsed_s": 366600.0,
@@ -4074,7 +5856,12 @@
           0.18465765761061706,
           0.09144577667903091
         ],
-        "moon_relative_distance_km": 47030.14881480083
+        "moon_relative_distance_km": 47030.14881480083,
+        "moon_position_km": [
+          352928.17441396834,
+          165678.2246141077,
+          105230.7717003484
+        ]
       },
       {
         "elapsed_s": 370200.0,
@@ -4089,7 +5876,32 @@
           0.17444280068897747,
           0.08693550520243731
         ],
-        "moon_relative_distance_km": 43883.33901668062
+        "moon_relative_distance_km": 43883.33901668062,
+        "moon_position_km": [
+          351304.73233623,
+          168569.06316940003,
+          106294.20328825401
+        ]
+      },
+      {
+        "elapsed_s": 373800.0,
+        "epoch_tdb_s_since_j2000": 947706669.1841216,
+        "position_km": [
+          319158.68075813435,
+          197172.98124724888,
+          115412.21343602693
+        ],
+        "velocity_km_s": [
+          0.13266851805275098,
+          0.1634437403815654,
+          0.08219094635883481
+        ],
+        "moon_relative_distance_km": 40703.55271788443,
+        "moon_position_km": [
+          349653.1857324594,
+          171446.50573984502,
+          107349.17316933277
+        ]
       },
       {
         "elapsed_s": 377400.0,
@@ -4104,7 +5916,32 @@
           0.15146189507794094,
           0.07715372797679815
         ],
-        "moon_relative_distance_km": 37486.4060493087
+        "moon_relative_distance_km": 37486.4060493087,
+        "moon_position_km": [
+          347973.6763979673,
+          174310.33249469436,
+          108395.60253329521
+        ]
+      },
+      {
+        "elapsed_s": 381000.0,
+        "epoch_tdb_s_since_j2000": 947713869.1841216,
+        "position_km": [
+          320123.1458397527,
+          198262.00440229065,
+          115967.2753926178
+        ],
+        "velocity_km_s": [
+          0.13642690324192966,
+          0.13822428242295506,
+          0.07174476326610942
+        ],
+        "moon_relative_distance_km": 34226.297314847725,
+        "moon_position_km": [
+          346266.3477752911,
+          177160.32464040516,
+          109433.41317283937
+        ]
       },
       {
         "elapsed_s": 384600.0,
@@ -4119,7 +5956,12 @@
           0.12334395260861038,
           0.06585392957457371
         ],
-        "moon_relative_distance_km": 30915.91432015958
+        "moon_relative_distance_km": 30915.91432015958,
+        "moon_position_km": [
+          344531.344947638,
+          179996.26442524488,
+          110462.5274849156
+        ]
       },
       {
         "elapsed_s": 388200.0,
@@ -4134,7 +5976,32 @@
           0.10625169680140586,
           0.05932291621831857
         ],
-        "moon_relative_distance_km": 27545.45716710745
+        "moon_relative_distance_km": 27545.45716710745,
+        "moon_position_km": [
+          342768.81463245826,
+          182817.9351439368,
+          111482.86847202117
+        ]
+      },
+      {
+        "elapsed_s": 391800.0,
+        "epoch_tdb_s_since_j2000": 947724669.1841216,
+        "position_km": [
+          321709.4250978518,
+          199494.7200303955,
+          116641.19645681852
+        ],
+        "velocity_km_s": [
+          0.1635683658433001,
+          0.08607115047696239,
+          0.05191551990045147
+        ],
+        "moon_relative_distance_km": 24101.34878171985,
+        "moon_position_km": [
+          340978.90517514787,
+          185625.1211423489,
+          112494.35974352641
+        ]
       },
       {
         "elapsed_s": 395400.0,
@@ -4149,7 +6016,32 @@
           0.06137383014858409,
           0.04326421884300967
         ],
-        "moon_relative_distance_km": 20563.956882090642
+        "moon_relative_distance_km": 20563.956882090642,
+        "moon_position_km": [
+          339161.7665428761,
+          188417.60782223046,
+          113496.92551703299
+        ]
+      },
+      {
+        "elapsed_s": 399300.0,
+        "epoch_tdb_s_since_j2000": 947732169.1841216,
+        "position_km": [
+          323122.07044649957,
+          199936.7091800112,
+          116960.19164529406
+        ],
+        "velocity_km_s": [
+          0.2231941658964241,
+          0.02657302636769223,
+          0.03178928005027822
+        ],
+        "moon_relative_distance_km": 16591.260057384414,
+        "moon_position_km": [
+          337162.64817126247,
+          191425.96631363724,
+          114572.87908974104
+        ]
       },
       {
         "elapsed_s": 402900.0,
@@ -4164,7 +6056,12 @@
           -0.01827150801388935,
           0.018207500487112158
         ],
-        "moon_relative_distance_km": 12739.821068160396
+        "moon_relative_distance_km": 12739.821068160396,
+        "moon_position_km": [
+          335289.2708128566,
+          194187.1448079704,
+          115556.60934415691
+        ]
       },
       {
         "elapsed_s": 406500.0,
@@ -4179,7 +6076,32 @@
           -0.08559510720648378,
           0.0009578975141742218
         ],
-        "moon_relative_distance_km": 8613.448438479116
+        "moon_relative_distance_km": 8613.448438479116,
+        "moon_position_km": [
+          333389.1368236741,
+          196932.96900412175,
+          116531.1842821232
+        ]
+      },
+      {
+        "elapsed_s": 410100.0,
+        "epoch_tdb_s_since_j2000": 947742969.1841216,
+        "position_km": [
+          327458.14310793445,
+          199318.53610280002,
+          117074.92786790819
+        ],
+        "velocity_km_s": [
+          0.9107964402650667,
+          -0.15247871288650558,
+          0.00843373845101973
+        ],
+        "moon_relative_distance_km": 4041.12201865841,
+        "moon_position_km": [
+          331462.4027315917,
+          199663.228665636,
+          117496.53061967704
+        ]
       },
       {
         "elapsed_s": 413700.0,
@@ -4194,7 +6116,32 @@
           1.8637044214493208,
           0.8125249030765194
         ],
-        "moon_relative_distance_km": 3068.6382904731827
+        "moon_relative_distance_km": 3068.6382904731827,
+        "moon_position_km": [
+          329509.22665671207,
+          202377.71463687147,
+          118452.57568853535
+        ]
+      },
+      {
+        "elapsed_s": 417300.0,
+        "epoch_tdb_s_since_j2000": 947750169.1841216,
+        "position_km": [
+          334233.78696479567,
+          208443.55833486788,
+          121214.92463869453
+        ],
+        "velocity_km_s": [
+          0.22761010292556894,
+          1.757048516756916,
+          0.7187680038498578
+        ],
+        "moon_relative_distance_km": 7718.777161205842,
+        "moon_position_km": [
+          327529.76830588846,
+          205076.21884809653,
+          119399.24743767471
+        ]
       },
       {
         "elapsed_s": 420900.0,
@@ -4209,7 +6156,12 @@
           1.6565029414765027,
           0.6668650161025902
         ],
-        "moon_relative_distance_km": 11922.281239680202
+        "moon_relative_distance_km": 11922.281239680202,
+        "moon_position_km": [
+          325524.1889673531,
+          207758.53432065627,
+          120336.47443495119
+        ]
       },
       {
         "elapsed_s": 424500.0,
@@ -4224,7 +6176,32 @@
           1.5960463155683418,
           0.6371269556850866
         ],
-        "moon_relative_distance_km": 15823.910724157733
+        "moon_relative_distance_km": 15823.910724157733,
+        "moon_position_km": [
+          323492.6515054458,
+          210424.45517221288,
+          121264.18586876111
+        ]
+      },
+      {
+        "elapsed_s": 428100.0,
+        "epoch_tdb_s_since_j2000": 947760969.1841216,
+        "position_km": [
+          334661.98978466983,
+          226084.66632489575,
+          128297.62475120787
+        ],
+        "velocity_km_s": [
+          -0.058081131584261904,
+          1.5547381511557758,
+          0.6171301230742542
+        ],
+        "moon_relative_distance_km": 19535.22741210827,
+        "moon_position_km": [
+          321435.32035543927,
+          213073.7766220621,
+          122182.31154974391
+        ]
       },
       {
         "elapsed_s": 432000.0,
@@ -4239,7 +6216,12 @@
           1.521740261966772,
           0.6012474139740824
         ],
-        "moon_relative_distance_km": 23409.122751089726
+        "moon_relative_distance_km": 23409.122751089726,
+        "moon_position_km": [
+          319177.6300513431,
+          215924.9066979921,
+          123166.04978024251
+        ]
       }
     ],
     "targeting_trials": [
@@ -15152,5 +17134,5 @@
       }
     }
   },
-  "evidence_boundary": "最终选择只在当前 F0/F1/F2 与声明的 Monte Carlo 误差模型内成立；它不是有限推力 GNC、月球捕获、完整返回段或 flight qualification 结论。"
+  "evidence_boundary": "最终选择只在当前 F0/F1/F2 与声明的蒙特卡洛误差模型内成立；它不是有限推力，导航、制导与控制（GNC），月球捕获，完整返回段或飞行认证结论。"
 }

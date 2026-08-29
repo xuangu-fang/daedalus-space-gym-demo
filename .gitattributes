@@ -1,0 +1,2 @@
+agent-replay-v2/index.html -diff linguist-generated=true
+agent-replay-v2/run_summary.json -diff linguist-generated=true
