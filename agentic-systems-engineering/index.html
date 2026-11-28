@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>智能体系统工程 · Agentic Systems Engineering</title>
-<link rel="stylesheet" href="assets/deck.css?v=0c0070e6">
+<link rel="stylesheet" href="assets/deck.css?v=69c53604">
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -136,7 +136,23 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S06" data-title="今天的 Agent Harness，是为即时、短程任务设计的">
+<section class="slide" data-id="S06" data-title="当前的 Agent 系统：三个维度上的梳理">
+  <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
+  <div class="kicker">方法论 · 现状梳理</div>
+  <h1>当前的 Agent 系统：名词很多，归根到底是<em>三个维度</em></h1>
+  <div class="row mt24" style="gap:44px;align-items:center">
+    <div style="width:1010px;flex:none"><img class="light-shot" src="assets/existing/agentic-three-dimensions.png" alt="Agentic System 结构能力三个维度"></div>
+    <div class="col grow strands" style="gap:18px">
+      <div class="panel" style="border-left:6px solid var(--red)"><h3 class="red">模型 Model</h3><p>从“自动补全”到“推理与规划”</p></div>
+      <div class="panel" style="border-left:6px solid #2e9a4a"><h3 style="color:#2e9a4a">系统 / Harness</h3><p>提示工程、RAG、工具与技能、长期记忆</p></div>
+      <div class="panel" style="border-left:6px solid var(--blue)"><h3 class="blue">编排 Orchestration</h3><p>工作流、多智能体、自主运行、自我演化</p></div>
+      <div class="quote" style="font-size:25px;border-color:var(--amber)">对写代码、操作网页这类任务已经够用——因为它们<span class="amber">反馈清晰、评估短程</span>。<br>长周期、反馈复杂的工程任务呢？</div>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="S07" data-title="今天的 Agent Harness，是为即时、短程任务设计的">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
   <div class="kicker">方法论 · 现状诊断</div>
   <h1>今天的 Agent Harness，是为<em>即时、短程任务</em>设计的</h1>
@@ -158,7 +174,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide dark" data-id="S07" data-title="用系统工程的智慧，定义新一代 Agent Harness">
+<section class="slide dark" data-id="S08" data-title="用系统工程的智慧，定义新一代 Agent Harness">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
   <div class="kicker">方法论 · 我们的主张</div>
   <h1>到<em>真正困难的任务</em>里去，汲取系统工程的智慧，<br><span class="am">定义新一代 Agent Harness</span></h1>
@@ -185,7 +201,7 @@
 </section>
 
 
-<section class="slide" data-id="S08" data-title="统一框架：把已有工作放回设计—实现—运行—演化">
+<section class="slide" data-id="S09" data-title="统一框架：把已有工作放回设计—实现—运行—演化">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
   <div class="kicker">统一框架</div>
   <h1>把已有工作放回一个系统工程框架：<em>设计 · 实现 · 运行 · 受控演化</em></h1>
@@ -232,7 +248,7 @@
   <div class="pageno"></div>
 </section>
 <!-- ===================== ACT II · 证据：两个已有原型分别回答“设计”与“运行” ===================== -->
-<section class="slide dark" data-id="S09" data-title="Daedalus：让智能体参与航天任务的总体方案设计" data-act="ACT II · 证据：已有原型如何对应设计与运行">
+<section class="slide dark" data-id="S10" data-title="Daedalus：让智能体参与航天任务的总体方案设计" data-act="ACT II · 证据：已有原型如何对应设计与运行">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="on">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag proto">研究原型</span></div></div>
   <div class="kicker">已有工作 ③ · 任务设计 · DAEDALUS SPACEGYM</div>
   <h1>Daedalus：让智能体参与<em>航天任务的总体方案设计</em></h1>
@@ -262,7 +278,7 @@
 </section>
 
 
-<section class="slide dark" data-id="S10" data-title="验证驱动设计 · Daedalus：一次失败应在哪个层级被解决？">
+<section class="slide dark" data-id="S11" data-title="验证驱动设计 · Daedalus：一次失败应在哪个层级被解决？">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="on">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag replay">仿真回放</span></div></div>
   <div class="kicker">DAEDALUS · 一次真实的设计探索</div>
   <h1>四次失败，分别在<em>架构、参数、证据、需求</em>四个层级被修正</h1>
@@ -296,7 +312,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide dark" data-id="S11" data-title="Mission Studio：让卫星在轨“边看证据、边调整计划”">
+<section class="slide dark" data-id="S12" data-title="Mission Studio：让卫星在轨“边看证据、边调整计划”">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="on">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag proto">研究原型</span></div></div>
   <div class="kicker">已有工作 ④ · 任务运行 · MISSION STUDIO</div>
   <h1>Mission Studio：让卫星在轨<em>“边看证据、边调整计划”</em></h1>
@@ -326,7 +342,7 @@
 </section>
 
 
-<section class="slide dark" data-id="S12" data-title="运行智能 · Mission Studio：相同初始条件，不同决策">
+<section class="slide dark" data-id="S13" data-title="运行智能 · Mission Studio：相同初始条件，不同决策">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="on">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag replay">合成场景回放</span></div></div>
   <div class="kicker">MISSION STUDIO · 同一任务，两种做法</div>
   <h1>通信中断时：<em>按原计划硬做会违规，按证据调整则完成任务</em></h1>
@@ -351,7 +367,7 @@
 </section>
 
 <!-- ===================== ACT III · 落点：月球资源勘探与长期能力 ===================== -->
-<section class="slide" data-id="S13" data-title="月球任务的变化：从一次交付到持续演化的系统" data-act="ACT III · 落点：月球资源勘探、长期能力与共同问题">
+<section class="slide" data-id="S14" data-title="月球任务的变化：从一次交付到持续演化的系统" data-act="ACT III · 落点：月球资源勘探、长期能力与共同问题">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="on">演化</b></div><div class="tags"></div></div>
   <div class="kicker">为什么是现在 · 为什么是月球</div>
   <h1>当任务从“一次交付”变为“长期运行的科研设施”，<br>V 模型的右端<em>不再有终点</em></h1>
@@ -385,7 +401,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S14" data-title="月球资源：从“有没有”到“能不能用”">
+<section class="slide" data-id="S15" data-title="月球资源：从“有没有”到“能不能用”">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="on">演化</b></div><div class="tags"></div></div>
   <div class="kicker">需求分析 · 先定义功能，再谈实现</div>
   <h1>月球资源：从“有没有”到“<em>能不能用</em>”</h1>
@@ -426,7 +442,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S15" data-title="LunarProspector：面向资源利用目标的主动勘探（新建合成沙盒）">
+<section class="slide" data-id="S16" data-title="LunarProspector：面向资源利用目标的主动勘探（新建合成沙盒）">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="on">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag sandbox">概念沙盒 · 合成数据</span></div></div>
   <div class="kicker">设想 · 把“边看证据边决策”搬到月面勘探</div>
   <h1>LunarProspector：资源图不是终点，要回答<em>下一步去哪、测什么、何时停</em></h1>
@@ -455,7 +471,7 @@
   <div class="src">概念验证沙盒；规则策略对照，未使用大模型</div>
   <div class="pageno"></div>
 </section>
-<section class="slide" data-id="S16" data-title="EvoFleet：从完成任务到建设能力——地面 / 端侧 / 物理三层与快慢闭环">
+<section class="slide" data-id="S17" data-title="EvoFleet：从完成任务到建设能力——地面 / 端侧 / 物理三层与快慢闭环">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="on">演化</b></div><div class="tags"><span class="tag prop">研究构想</span></div></div>
   <div class="kicker">下一步 · EVOFLEET：能力的受控演化</div>
   <h1>EvoFleet：让系统<em>在任务中积累能力</em>，并知道哪个模型何时不再可信</h1>
@@ -520,7 +536,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S17" data-title="价值：从一次任务到可复用、可采购的服务">
+<section class="slide" data-id="S18" data-title="价值：从一次任务到可复用、可采购的服务">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="on">演化</b></div><div class="tags"></div></div>
   <div class="kicker">价值 · 从一次任务到长期服务</div>
   <h1>价值不押注在“采矿运回地球”：先把<em>勘探与任务组织</em>变成可复用的服务</h1>
@@ -542,7 +558,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide dark" data-id="S18" data-title="我们想和您共同定义什么？">
+<section class="slide dark" data-id="S19" data-title="我们想和您共同定义什么？">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
   <div class="kicker">讨论 · 不是把方案定死，而是把问题定义清楚</div>
   <h1>我们想和您共同定义什么？</h1>
@@ -621,7 +637,7 @@
         <tr><td><span class="teal">Evidence-driven<br>System Revision</span></td><td>Agent 能否依据失败证据识别应修订的系统层级，并正确处理连带影响？<strong class="ink">（优先）</strong></td><td>Daedalus</td></tr>
         <tr><td>Contract-aware<br>Capability Evolution</td><td>显式能力契约能否提高模型替换、组合与 OOD 适配的可靠性？</td><td>EvoFleet</td></tr>
       </table>
-      <div class="panel"><h3>月球勘探上的三个假说</h3><p style="font-size:19.5px"><strong class="ink">H1</strong> 同预算下，能识别证据冲突并选择独立补测的策略，是否较成熟 VoI 基线降低错误确认率？<span class="amber">（今天的沙盒结果：尚未。见 S15）</span><br><strong class="ink">H2</strong> 具备适用性管理与探针策略，能否用更少高保真计算维持精度与校准？<br><strong class="ink">H3</strong> 跨任务沉淀证据与模型失效记录，能否提高下一次任务效率而不引入负迁移？</p></div>
+      <div class="panel"><h3>月球勘探上的三个假说</h3><p style="font-size:19.5px"><strong class="ink">H1</strong> 同预算下，能识别证据冲突并选择独立补测的策略，是否较成熟 VoI 基线降低错误确认率？<span class="amber">（今天的沙盒结果：尚未。见 S16）</span><br><strong class="ink">H2</strong> 具备适用性管理与探针策略，能否用更少高保真计算维持精度与校准？<br><strong class="ink">H3</strong> 跨任务沉淀证据与模型失效记录，能否提高下一次任务效率而不引入负迁移？</p></div>
     </div>
     <div class="grow">
       <table class="t" style="font-size:19.5px">
@@ -646,11 +662,11 @@
     <div style="width:700px;flex:none" class="col">
       <table class="t" style="font-size:21px">
         <tr><th>标签</th><th>含义</th><th>本稿中的例子</th></tr>
-        <tr><td><span class="tag pub">已发表</span></td><td>论文或官方公开资料</td><td>S03–S05、S13、S14</td></tr>
-        <tr><td><span class="tag proto">已有原型</span></td><td>可检查的研究原型</td><td>S09–S12</td></tr>
-        <tr><td><span class="tag replay">合成回放</span></td><td>合成 / 仿真档案的回放，非实时、非实飞</td><td>S09–S12、A1</td></tr>
-        <tr><td><span class="tag sandbox">新建仿真实验</span></td><td>当天新建的合成沙盒，本机实算</td><td>S15</td></tr>
-        <tr><td><span class="tag prop">拟议设计</span></td><td>研究构想，尚未实现</td><td>S07（部分）、S16、S17</td></tr>
+        <tr><td><span class="tag pub">已发表</span></td><td>论文或官方公开资料</td><td>S03–S05、S14、S15</td></tr>
+        <tr><td><span class="tag proto">已有原型</span></td><td>可检查的研究原型</td><td>S10–S13</td></tr>
+        <tr><td><span class="tag replay">合成回放</span></td><td>合成 / 仿真档案的回放，非实时、非实飞</td><td>S10–S13、A1</td></tr>
+        <tr><td><span class="tag sandbox">新建仿真实验</span></td><td>当天新建的合成沙盒，本机实算</td><td>S16</td></tr>
+        <tr><td><span class="tag prop">拟议设计</span></td><td>研究构想，尚未实现</td><td>S08（部分）、S17、S18</td></tr>
         <tr><td><span class="tag verify">待核实</span></td><td>口径尚未经原始材料核对</td><td>本稿已无此类陈述</td></tr>
       </table>
       <p class="small">完整的逐条陈述—证据对照见离线包 evidence/claim-ledger.md；素材出处与权利见 evidence/asset-manifest.json。</p>
@@ -681,8 +697,8 @@
 <div id="demo"><div class="bar"><button class="back">← 返回 Slides（Esc）</button><span class="ttl"></span><span class="st"></span><span class="sp"></span><span>演示</span></div><iframe title="demo" src="about:blank"></iframe></div>
 <div id="help"><b>键盘</b><br><kbd>← →</kbd><kbd>PgUp PgDn</kbd><kbd>Space</kbd>翻页　<kbd>Home</kbd><kbd>End</kbd>首页 / 讨论页<br><kbd>G</kbd>目录　<kbd>N</kbd>讲稿　<kbd>F</kbd>全屏　<kbd>D</kbd>打开本页 Demo　<kbd>A</kbd>附录　<kbd>Esc</kbd>关闭<br>URL 加 <kbd>?calm=1</kbd> 关闭过渡动效；浏览器打印可导出 PDF</div>
 <script>window.DECK_NOTES = {};</script>
-<script src="demos/lunar-prospector/lp-metrics.js?v=0c0070e6"></script>
-<script src="assets/deck.js?v=0c0070e6"></script>
-<script src="assets/deck-data.js?v=0c0070e6"></script>
+<script src="demos/lunar-prospector/lp-metrics.js?v=69c53604"></script>
+<script src="assets/deck.js?v=69c53604"></script>
+<script src="assets/deck-data.js?v=69c53604"></script>
 </body>
 </html>
