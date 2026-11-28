@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>智能体系统工程 · Agentic Systems Engineering</title>
-<link rel="stylesheet" href="assets/deck.css?v=195f68e8">
+<link rel="stylesheet" href="assets/deck.css?v=6dbcf104">
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -512,7 +512,35 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S19" data-title="LunarProspector：面向资源利用目标的主动勘探（新建合成沙盒）">
+<section class="slide" data-id="S19" data-title="月球世界模型的另一面：月球原生硬件与基建的反向设计">
+  <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="on">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag prop">研究构想</span></div></div>
+  <div class="kicker">设想 · 月球世界模型 × 反向设计</div>
+  <h1>世界模型不只服务勘探：还能反过来<em>设计月球原生的硬件与基建</em></h1>
+  <div class="row mt24 spd3" style="gap:24px">
+    <div class="panel grow" style="min-height:0"><div class="mono small muted">今天的做法</div><p class="mt8">按地球经验设计，再去适应月球——<strong class="ink">留很大余量，靠任务试错</strong></p></div>
+    <div class="panel grow" style="min-height:0;border-color:var(--teal)"><div class="mono small teal">反向设计</div><p class="mt8">给定<strong class="ink">想要的性能</strong>和<strong class="ink">当地的月球环境</strong>，直接生成满足约束的设计</p></div>
+  </div>
+  <svg class="mt24" viewBox="0 0 1744 400" width="1744" height="400" role="img" aria-label="基于月球世界模型的反向设计闭环">
+    <defs><marker id="v1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15212c"/></marker><marker id="v2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9811a"/></marker></defs>
+    <g font-size="27" font-weight="700" text-anchor="middle">
+      <rect x="0" y="20" width="330" height="150" rx="8" fill="#fbfaf6" stroke="#15212c" stroke-width="1.5"/><text x="165" y="80" fill="#15212c">目标与约束</text><text x="165" y="118" font-size="20" font-weight="400" fill="#44525f">要多少功率、能承多大载荷</text><text x="165" y="146" font-size="20" font-weight="400" fill="#44525f">质量、能耗、可靠性上限</text>
+      <rect x="400" y="20" width="330" height="150" rx="8" fill="#e3f1ee" stroke="#0f8f83" stroke-width="2"/><text x="565" y="80" fill="#0f8f83">生成候选设计</text><text x="565" y="118" font-size="20" font-weight="400" fill="#44525f">结构、材料、工艺、布局</text><text x="565" y="146" font-size="20" font-weight="400" fill="#44525f">智能体提出并修订</text>
+      <rect x="800" y="20" width="400" height="150" rx="8" fill="#15212c"/><text x="1000" y="80" fill="#46d3c2">在月球世界模型里验证</text><text x="1000" y="118" font-size="20" font-weight="400" fill="#b9c7d3">当地的温度、光照、月壤物性</text><text x="1000" y="146" font-size="20" font-weight="400" fill="#b9c7d3">What-if：极端工况会怎样</text>
+      <rect x="1270" y="20" width="474" height="150" rx="8" fill="#fbfaf6" stroke="#15212c" stroke-width="1.5"/><text x="1507" y="80" fill="#15212c">月球原生的设计</text><text x="1507" y="118" font-size="20" font-weight="400" fill="#44525f">为这片月面量身定做</text><text x="1507" y="146" font-size="20" font-weight="400" fill="#44525f">余量有依据，而不是凭经验</text></g>
+    <g stroke="#15212c" stroke-width="3" fill="none" marker-end="url(#v1)"><path d="M330 95H394"/><path d="M730 95H794"/><path d="M1200 95H1264"/></g>
+    <path d="M1000 170V216H565V176" stroke="#c9811a" stroke-width="3" fill="none" stroke-dasharray="9 7" marker-end="url(#v2)"/><text x="782" y="246" text-anchor="middle" font-size="21" fill="#c9811a" font-weight="700">不满足就带着原因回去修订</text>
+    <g font-size="24" font-weight="700" fill="#15212c">
+      <rect x="0" y="290" width="418" height="100" rx="6" fill="#e8e5dc"/><text x="24" y="332">热控与能源系统</text><text x="24" y="364" font-size="19" font-weight="400" fill="#44525f">按当地昼夜温差与光照设计储能、散热</text>
+      <rect x="442" y="290" width="418" height="100" rx="6" fill="#e8e5dc"/><text x="466" y="332">着陆坪 · 道路 · 屏蔽</text><text x="466" y="364" font-size="19" font-weight="400" fill="#44525f">按月壤物性设计烧结工艺与结构</text>
+      <rect x="884" y="290" width="418" height="100" rx="6" fill="#e8e5dc"/><text x="908" y="332">钻探与采样机构</text><text x="908" y="364" font-size="19" font-weight="400" fill="#44525f">按月壤的力学与热学特性设计</text>
+      <rect x="1326" y="290" width="418" height="100" rx="6" fill="#e8e5dc"/><text x="1350" y="332">科研站选址与布局</text><text x="1350" y="364" font-size="19" font-weight="400" fill="#44525f">光照、通信、地形与资源一起权衡</text></g>
+  </svg>
+  <div class="quote mt24" style="font-size:27px">勘探让模型更准，模型让设计更准——<span class="teal">探测与建设，共用同一个月球世界模型。</span></div>
+  <div class="src">研究构想；逆问题与“提案—验证—修订”的做法分别来自前面的电池反演与 Daedalus 工作</div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="S20" data-title="LunarProspector：面向资源利用目标的主动勘探（新建合成沙盒）">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="on">运行</b><i>›</i><b class="">演化</b></div><div class="tags"><span class="tag sandbox">概念沙盒 · 合成数据</span></div></div>
   <div class="kicker">设想 · 把“边看证据边决策”搬到月面勘探</div>
   <h1>LunarProspector：资源图不是终点，要回答<em>下一步去哪、测什么、何时停</em></h1>
@@ -541,7 +569,7 @@
   <div class="src">概念验证沙盒；规则策略对照，未使用大模型</div>
   <div class="pageno"></div>
 </section>
-<section class="slide" data-id="S20" data-title="EvoFleet：从完成任务到建设能力——地面 / 端侧 / 物理三层与快慢闭环">
+<section class="slide" data-id="S21" data-title="EvoFleet：从完成任务到建设能力——地面 / 端侧 / 物理三层与快慢闭环">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="on">演化</b></div><div class="tags"><span class="tag prop">研究构想</span></div></div>
   <div class="kicker">下一步 · EVOFLEET：能力的受控演化</div>
   <h1>EvoFleet：让系统<em>在任务中积累能力</em>，并知道哪个模型何时不再可信</h1>
@@ -606,7 +634,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S21" data-title="价值：从一次任务到可复用、可采购的服务">
+<section class="slide" data-id="S22" data-title="价值：从一次任务到可复用、可采购的服务">
   <div class="rail"><div class="thread"><b class="">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="on">演化</b></div><div class="tags"></div></div>
   <div class="kicker">价值 · 从一次任务到长期服务</div>
   <h1>价值不押注在“采矿运回地球”：先把<em>勘探与任务组织</em>变成可复用的服务</h1>
@@ -628,7 +656,7 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide dark" data-id="S22" data-title="我们想和您共同定义什么？">
+<section class="slide dark" data-id="S23" data-title="我们想和您共同定义什么？">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
   <div class="kicker">讨论 · 不是把方案定死，而是把问题定义清楚</div>
   <h1>我们想和您共同定义什么？</h1>
@@ -707,7 +735,7 @@
         <tr><td><span class="teal">Evidence-driven<br>System Revision</span></td><td>Agent 能否依据失败证据识别应修订的系统层级，并正确处理连带影响？<strong class="ink">（优先）</strong></td><td>Daedalus</td></tr>
         <tr><td>Contract-aware<br>Capability Evolution</td><td>显式能力契约能否提高模型替换、组合与 OOD 适配的可靠性？</td><td>EvoFleet</td></tr>
       </table>
-      <div class="panel"><h3>月球勘探上的三个假说</h3><p style="font-size:19.5px"><strong class="ink">H1</strong> 同预算下，能识别证据冲突并选择独立补测的策略，是否较成熟 VoI 基线降低错误确认率？<span class="amber">（今天的沙盒结果：尚未。见 S19）</span><br><strong class="ink">H2</strong> 具备适用性管理与探针策略，能否用更少高保真计算维持精度与校准？<br><strong class="ink">H3</strong> 跨任务沉淀证据与模型失效记录，能否提高下一次任务效率而不引入负迁移？</p></div>
+      <div class="panel"><h3>月球勘探上的三个假说</h3><p style="font-size:19.5px"><strong class="ink">H1</strong> 同预算下，能识别证据冲突并选择独立补测的策略，是否较成熟 VoI 基线降低错误确认率？<span class="amber">（今天的沙盒结果：尚未。见 S20）</span><br><strong class="ink">H2</strong> 具备适用性管理与探针策略，能否用更少高保真计算维持精度与校准？<br><strong class="ink">H3</strong> 跨任务沉淀证据与模型失效记录，能否提高下一次任务效率而不引入负迁移？</p></div>
     </div>
     <div class="grow">
       <table class="t" style="font-size:19.5px">
@@ -735,8 +763,8 @@
         <tr><td><span class="tag pub">已发表</span></td><td>论文或官方公开资料</td><td>S02、S07、S08、S16、S17</td></tr>
         <tr><td><span class="tag proto">已有原型</span></td><td>可检查的研究原型</td><td>S12–S15</td></tr>
         <tr><td><span class="tag replay">合成回放</span></td><td>合成 / 仿真档案的回放，非实时、非实飞</td><td>S12–S15、A1</td></tr>
-        <tr><td><span class="tag sandbox">新建仿真实验</span></td><td>当天新建的合成沙盒，本机实算</td><td>S19</td></tr>
-        <tr><td><span class="tag prop">拟议设计</span></td><td>研究构想，尚未实现</td><td>S08（部分）、S20、S21</td></tr>
+        <tr><td><span class="tag sandbox">新建仿真实验</span></td><td>当天新建的合成沙盒，本机实算</td><td>S20</td></tr>
+        <tr><td><span class="tag prop">拟议设计</span></td><td>研究构想，尚未实现</td><td>S08（部分）、S21、S22</td></tr>
         <tr><td><span class="tag verify">待核实</span></td><td>口径尚未经原始材料核对</td><td>本稿已无此类陈述</td></tr>
       </table>
       <p class="small">完整的逐条陈述—证据对照见离线包 evidence/claim-ledger.md；素材出处与权利见 evidence/asset-manifest.json。</p>
@@ -767,8 +795,8 @@
 <div id="demo"><div class="bar"><button class="back">← 返回 Slides（Esc）</button><span class="ttl"></span><span class="st"></span><span class="sp"></span><span>演示</span></div><iframe title="demo" src="about:blank"></iframe></div>
 <div id="help"><b>键盘</b><br><kbd>← →</kbd><kbd>PgUp PgDn</kbd><kbd>Space</kbd>翻页　<kbd>Home</kbd><kbd>End</kbd>首页 / 讨论页<br><kbd>G</kbd>目录　<kbd>N</kbd>讲稿　<kbd>F</kbd>全屏　<kbd>D</kbd>打开本页 Demo　<kbd>A</kbd>附录　<kbd>Esc</kbd>关闭<br>URL 加 <kbd>?calm=1</kbd> 关闭过渡动效；浏览器打印可导出 PDF</div>
 <script>window.DECK_NOTES = {};</script>
-<script src="demos/lunar-prospector/lp-metrics.js?v=195f68e8"></script>
-<script src="assets/deck.js?v=195f68e8"></script>
-<script src="assets/deck-data.js?v=195f68e8"></script>
+<script src="demos/lunar-prospector/lp-metrics.js?v=6dbcf104"></script>
+<script src="assets/deck.js?v=6dbcf104"></script>
+<script src="assets/deck-data.js?v=6dbcf104"></script>
 </body>
 </html>
