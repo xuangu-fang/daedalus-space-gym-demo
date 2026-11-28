@@ -117,3 +117,7 @@ body.calm * { transition: none !important; animation: none !important; }
 table.t td.teal, table.t td .teal { color: var(--teal); } table.t td.red { color: var(--red); } table.t td.muted { color: var(--ink-3); } .dark table.t td.teal { color: var(--teal-l); } .dark table.t td.red { color: var(--red-l); }
 
 .roomy .panel { padding: 26px 30px; } .roomy .panel h3 { font-size: 29px; } .roomy .panel p { font-size: 24px; line-height: 1.5; } .roomy .panel .tiny { font-size: 18px; }
+
+.spd3 .panel { padding: 30px 34px; min-height: 236px; } .spd3 .panel .mono { font-size: 21px; letter-spacing: .12em; } .spd3 .panel p { font-size: 29px; line-height: 1.5; }
+.cells .panel { padding: 34px 36px; min-height: 250px; } .cells .panel h3 { font-size: 33px; margin-top: 12px; } .cells .panel p { font-size: 26px; line-height: 1.5; } .cells .panel .mono { font-size: 20px; }
+.strands .panel { padding: 26px 32px; } .strands .panel h3 { font-size: 31px; } .strands .panel p { font-size: 25px; line-height: 1.5; }
