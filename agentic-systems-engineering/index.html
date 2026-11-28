@@ -136,59 +136,54 @@
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S06" data-title="差距：Task Decomposition ≠ System Decomposition">
+<section class="slide" data-id="S06" data-title="今天的 Agent Harness，是为即时、短程任务设计的">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
-  <div class="kicker">方法论差距</div>
-  <h1>Task Decomposition <span class="am">≠</span> System Decomposition</h1>
-  <p class="lead">任务分解回答“要做哪些工作”；系统工程师要回答的是：为什么需要这些子系统、功能如何分配、谁与谁强耦合、集成后如何证明仍满足顶层需求。</p>
-  <div class="row mt24" style="gap:44px">
-    <div style="width:1020px;flex:none">
-      <table class="t">
-        <tr><th>维度</th><th>常见 LLM Agent</th><th>成熟系统工程</th></tr>
-        <tr><td>分解对象</td><td>Task（工作步骤）</td><td>Requirement、Function、Subsystem</td></tr>
-        <tr><td>组件关系</td><td>工具或子 Agent 调用</td><td>明确的功能、物理与逻辑<strong class="ink">接口</strong></td></tr>
-        <tr><td>验证</td><td>结果评价、反思</td><td>分层 Verification &amp; Validation</td></tr>
-        <tr><td>失败处理</td><td>重试、重新规划</td><td>根因分析、影响分析、<strong class="ink">架构修订</strong></td></tr>
-        <tr><td>知识沉淀</td><td>Memory、Trajectory、Skill</td><td>需求追溯、设计决策、<strong class="ink">验证证据</strong></td></tr>
-        <tr><td>优化目标</td><td>完成当前任务</td><td>系统<strong class="ink">全生命周期</strong>效能</td></tr>
-      </table>
-      
-    </div>
-    <div class="grow">
-      <svg viewBox="0 0 680 560" width="680" height="560" role="img" aria-label="系统分解的对象是系统本身">
-        <text x="0" y="22" font-size="18" class="m" fill="#74808b" letter-spacing="1.5">例：月球采样返回 · 分解的对象是系统本身</text>
-        <rect x="0" y="40" width="680" height="76" rx="5" fill="#15212c"/><text x="340" y="74" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">任务需求</text><text x="340" y="102" text-anchor="middle" font-size="19" fill="#b9c7d3">质量 / 风险 / 样品量 / 任务周期</text>
-        <g font-size="23" font-weight="700" text-anchor="middle" fill="#15212c">
-          <rect x="0" y="176" width="206" height="96" rx="5" fill="#fbfaf6" stroke="#15212c" stroke-width="1.5"/><text x="103" y="216">推进系统</text><text x="103" y="248" font-size="19" font-weight="400" fill="#44525f">质量模型</text>
-          <rect x="237" y="176" width="206" height="96" rx="5" fill="#fbfaf6" stroke="#15212c" stroke-width="1.5"/><text x="340" y="216">着陆系统</text><text x="340" y="248" font-size="19" font-weight="400" fill="#44525f">动力学模型</text>
-          <rect x="474" y="176" width="206" height="96" rx="5" fill="#fbfaf6" stroke="#15212c" stroke-width="1.5"/><text x="577" y="216">返回系统</text><text x="577" y="248" font-size="19" font-weight="400" fill="#44525f">可靠性模型</text></g>
-        <g stroke="#15212c" stroke-width="1.5" fill="none"><path d="M103 116V176M340 116V176M577 116V176"/></g>
-        <g stroke="#c9811a" stroke-width="2.5" fill="none"><path d="M206 224H237M443 224H474"/><path d="M103 272C103 330 577 330 577 272" stroke-dasharray="7 6"/></g>
-        <text x="340" y="352" text-anchor="middle" font-size="21" fill="#c9811a" font-weight="700">耦合关系 / 接口 / 资源预算</text>
-        <rect x="0" y="392" width="680" height="76" rx="5" fill="#e3f1ee" stroke="#0f8f83" stroke-width="1.5"/><text x="340" y="426" text-anchor="middle" font-size="24" font-weight="700" fill="#0f8f83">系统级验证</text><text x="340" y="454" text-anchor="middle" font-size="19" fill="#44525f">集成验证与需求追溯</text>
-        <text x="0" y="510" font-size="21" fill="#44525f">推进质量增加 → 着陆设计改变 → 返回可行性改变。</text>
-        <text x="0" y="542" font-size="21" fill="#15212c" font-weight="700">几个各自完成任务的独立 Agent 解决不了这类问题。</text>
-      </svg>
-    </div>
+  <div class="kicker">方法论 · 现状诊断</div>
+  <h1>今天的 Agent Harness，是为<em>即时、短程任务</em>设计的</h1>
+  <table class="t mt24 cmp">
+    <tr><th style="width:250px"></th><th style="width:700px">当前主流 Agent Harness<span class="thsub">主循环 · 工具调用 · 上下文与记忆 · 子 Agent</span></th><th>系统工程 / MBSE<span class="thsub">数十年复杂工程沉淀的方法论</span></th></tr>
+    <tr><td>时间尺度</td><td>一次会话：分钟到小时</td><td class="se">全生命周期：数年到数十年</td></tr>
+    <tr><td>工作对象</td><td>一个<strong class="ink">任务</strong>：给指令，出结果</td><td class="se">一个<strong>系统</strong>：需求、架构、接口、验证</td></tr>
+    <tr><td>组织方式</td><td>把任务拆成步骤，逐步调用工具</td><td class="se">把系统拆成功能与分系统，管住接口与耦合</td></tr>
+    <tr><td>状态与记忆</td><td>上下文窗口、对话摘要、技能库</td><td class="se">统一的系统模型：结论可追溯到需求、假设与证据</td></tr>
+    <tr><td>验证</td><td>跑通测试、自我反思、事后评测</td><td class="se">由粗到精的分层验证与评审门，独立把关</td></tr>
+    <tr><td>失败之后</td><td>重试，或重新规划</td><td class="se">根因与影响分析，回到正确的层级去修订</td></tr>
+    <tr><td>变更与演化</td><td>换模型、改提示词</td><td class="se">配置管理：受控变更、版本基线、可回滚</td></tr>
+  </table>
+  <div class="row mt24" style="gap:22px">
+    <div class="panel grow diag"><b>①</b><div><h3>只见任务，不见系统</h3><p>会拆步骤，不会处理分系统之间的耦合</p></div></div>
+    <div class="panel grow diag"><b>②</b><div><h3>证据不成体系</h3><p>结论说不清依据，前提变了也不会失效</p></div></div>
+    <div class="panel grow diag"><b>③</b><div><h3>能力不会积累</h3><p>第 100 次任务，和第 1 次没有本质区别</p></div></div>
   </div>
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="S07" data-title="升级：六个系统工程原理如何重塑 Agent">
+<section class="slide dark" data-id="S07" data-title="用系统工程的智慧，定义新一代 Agent Harness">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>
-  <div class="kicker">方法论升级</div>
-  <h1>把系统工程的六个原理，变成智能体的<em>六项能力</em></h1>
-  <div class="cells" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px">
-    <div class="panel"><div class="mono teal small">01 · 功能分解</div><h3 class="mt8">先问“需要什么能力”</h3><p>而不是“手头有什么工具”——缺的能力，可以去构建</p></div>
-    <div class="panel"><div class="mono teal small">02 · 能力契约</div><h3 class="mt8">知道怎么用，更要知道何时可靠</h3><p>每个模型都带着适用条件、精度保证和验证证据</p></div>
-    <div class="panel"><div class="mono teal small">03 · 设计空间探索</div><h3 class="mt8">不只调参数，还要改架构</h3><p>在整个方案空间里搜索，而不是在既定方案里优化</p></div>
-    <div class="panel"><div class="mono teal small">04 · 验证与确认</div><h3 class="mt8">失败该在哪一层解决？</h3><p>是参数、假设、接口、架构，还是需求本身不合理</p></div>
-    <div class="panel"><div class="mono teal small">05 · 需求追溯</div><h3 class="mt8">记忆要能追溯、能失效</h3><p>每个结论记着它依赖的假设；假设变了，结论跟着重审</p></div>
-    <div class="panel"><div class="mono teal small">06 · 全生命周期</div><h3 class="mt8">从完成任务到建设能力</h3><p>第 100 次执行任务的系统，应该比第 1 次更强</p></div>
+  <div class="kicker">方法论 · 我们的主张</div>
+  <h1>到<em>真正困难的任务</em>里去，汲取系统工程的智慧，<br><span class="am">定义新一代 Agent Harness</span></h1>
+  <div class="row mt24" style="gap:30px;align-items:stretch">
+    <div class="col" style="width:520px;flex:none;gap:16px">
+      <div class="panel" style="flex:1"><div class="mono small amber">为什么是月球与深空</div>
+        <ul class="clean mt8"><li style="font-size:25px">任务周期长，<strong class="ink">不可重来</strong></li><li style="font-size:25px">多学科强耦合，牵一发动全身</li><li style="font-size:25px">物理约束硬，容错空间小</li><li style="font-size:25px">环境未知，模型会过时</li></ul>
+        <p class="mt16" style="font-size:23px;color:#e8eef3">这样的任务，会把短程 Harness 的局限<strong class="amber">全部暴露出来</strong>——也正是系统工程诞生的地方。</p></div>
+    </div>
+    <div class="grow">
+      <table class="t map">
+        <tr><th style="width:300px">系统工程的原理</th><th style="width:40px"></th><th>新一代 Harness 应具备的构件</th></tr>
+        <tr><td>功能分解</td><td class="ar">→</td><td><strong class="teal">能力规划</strong>　先问需要什么能力，缺的可以去构建</td></tr>
+        <tr><td>接口与契约</td><td class="ar">→</td><td><strong class="teal">能力契约</strong>　每个工具与模型都带着适用条件和证据</td></tr>
+        <tr><td>设计空间探索</td><td class="ar">→</td><td><strong class="teal">架构级搜索</strong>　不只调参数，还能改方案结构</td></tr>
+        <tr><td>分层验证与确认</td><td class="ar">→</td><td><strong class="teal">证据门</strong>　由粗到精逐级放行，失败能定位到层级</td></tr>
+        <tr><td>需求追溯</td><td class="ar">→</td><td><strong class="teal">工程记忆</strong>　结论、假设、证据相互关联，可失效、可重审</td></tr>
+        <tr><td>全生命周期与配置管理</td><td class="ar">→</td><td><strong class="teal">受控演化</strong>　能力有版本、有审批、可回滚</td></tr>
+      </table>
+    </div>
   </div>
-  <p class="lead mt32" style="font-size:29px;max-width:1744px">这些思想在航天里早有先例（如 1999 年的 Remote Agent、火星车 AEGIS）。<strong class="ink">大模型带来的新变量是“开放式生成”</strong>——提出原本不在清单里的新方案。</p>
-    <div class="pageno"></div>
+  <div class="quote mt24" style="font-size:28px;border-color:var(--amber-l)">大模型提供了新的智能组件；系统工程，提供组织这些组件的原理。</div>
+  <div class="pageno"></div>
 </section>
+
 
 <section class="slide" data-id="S08" data-title="统一框架：把已有工作放回设计—实现—运行—演化">
   <div class="rail"><div class="thread"><b class="on">方法论</b><i>›</i><b class="">设计</b><i>›</i><b class="">实现</b><i>›</i><b class="">运行</b><i>›</i><b class="">演化</b></div><div class="tags"></div></div>

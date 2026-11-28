@@ -121,3 +121,8 @@ table.t td.teal, table.t td .teal { color: var(--teal); } table.t td.red { color
 .spd3 .panel { padding: 30px 34px; min-height: 236px; } .spd3 .panel .mono { font-size: 21px; letter-spacing: .12em; } .spd3 .panel p { font-size: 29px; line-height: 1.5; }
 .cells .panel { padding: 34px 36px; min-height: 250px; } .cells .panel h3 { font-size: 33px; margin-top: 12px; } .cells .panel p { font-size: 26px; line-height: 1.5; } .cells .panel .mono { font-size: 20px; }
 .strands .panel { padding: 26px 32px; } .strands .panel h3 { font-size: 31px; } .strands .panel p { font-size: 25px; line-height: 1.5; }
+
+table.cmp { font-size: 26px; } table.cmp th { font-size: 25px; color: var(--ink); letter-spacing: 0; padding: 10px 18px 12px; } table.cmp th .thsub { display: block; font-size: 17px; font-weight: 400; color: var(--ink-3); margin-top: 2px; }
+table.cmp td { padding: 13px 18px; } table.cmp td:first-child { color: var(--ink-3); font-size: 22px; } table.cmp td.se { color: var(--teal); font-weight: 700; background: #e3f1ee88; }
+.diag { display: flex; gap: 18px; align-items: center; padding: 20px 26px; border-color: var(--amber); } .diag b { font-size: 46px; color: var(--amber); line-height: 1; } .diag h3 { font-size: 27px; margin: 0 0 4px; } .diag p { font-size: 21px; margin: 0; }
+table.map { font-size: 25px; } .dark table.map th { font-size: 19px; } table.map td { padding: 17px 14px; } .dark table.map td:first-child { color: #dfe7ee; font-weight: 700; } table.map td.ar { color: var(--amber-l); font-weight: 700; padding: 17px 0; } .dark table.map td .teal { color: var(--teal-l); }
