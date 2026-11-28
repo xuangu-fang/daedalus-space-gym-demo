@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LunarProspector · 月球资源主动勘探概念验证（合成数据）</title>
+<style>
+@font-face { font-family: "Deck Sans"; src: url("../../fonts/deck-sans-regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Deck Sans"; src: url("../../fonts/deck-sans-bold.woff2") format("woff2"); font-weight: 700; }
+:root { --bg:#07121d; --p:#0d1d2c; --l:#27405a; --t:#e8eef3; --m:#8ea3b5; --teal:#46d3c2; --amber:#f0b451; --red:#ff7a70; --sans:"Deck Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; --mono:"JetBrains Mono","SF Mono",Consolas,monospace; }
+* { box-sizing: border-box; } html, body { margin: 0; height: 100%; background: var(--bg); color: var(--t); font-family: var(--sans); }
+body { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+header { display: flex; align-items: center; gap: 18px; padding: 10px 18px; border-bottom: 1px solid var(--l); flex-wrap: wrap; }
+header h1 { font-size: 19px; margin: 0; } header .syn { font: 700 13px var(--mono); color: #1b1200; background: var(--amber); padding: 3px 9px; border-radius: 3px; letter-spacing: .06em; }
+header .kv { font-size: 14px; color: var(--m); } header .kv b { color: var(--t); font-family: var(--mono); font-weight: 400; }
+main { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 400px; gap: 12px; padding: 12px 18px; min-height: 0; }
+.card { background: var(--p); border: 1px solid var(--l); border-radius: 5px; padding: 12px 14px; min-width: 0; }
+.card h2 { margin: 0 0 2px; font-size: 16px; } .card .sub { font-size: 12.5px; color: var(--m); margin-bottom: 8px; line-height: 1.4; }
+canvas { width: min(100%, calc(100vh - 452px)); min-width: 260px; aspect-ratio: 1; display: block; margin: 0 auto; border-radius: 3px; background: #000; }
+.legend { display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--m); margin-top: 7px; } .legend i { flex: 1; height: 9px; border-radius: 2px; }
+.dec { overflow: auto; max-height: calc(100vh - 262px); } .dec h3 { font-size: 13px; color: var(--teal); font-family: var(--mono); letter-spacing: .08em; margin: 12px 0 4px; font-weight: 400; } .dec h3:first-child { margin-top: 0; }
+.dec p { margin: 0; font-size: 14.5px; line-height: 1.5; } .dec .bigact { font-size: 18px; font-weight: 700; }
+.gate { font: 12.5px var(--mono); line-height: 1.6; } .gate .ok { color: var(--teal); } .gate .no { color: var(--red); }
+.hyp { display: flex; gap: 6px; margin-top: 4px; } .hyp span { font-size: 13px; padding: 3px 8px; border: 1px solid var(--l); border-radius: 3px; color: var(--m); } .hyp span.y { border-color: var(--amber); color: var(--amber); }
+footer { border-top: 1px solid var(--l); padding: 10px 18px 12px; display: grid; grid-template-columns: minmax(0,1fr) 640px; gap: 16px; }
+.ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+button, select { font: 700 14px var(--sans); background: #12283b; color: var(--t); border: 1px solid var(--l); border-radius: 3px; padding: 7px 12px; cursor: pointer; }
+button.on { background: var(--teal); color: #04211d; border-color: var(--teal); } button:disabled { opacity: .4; cursor: default; }
+#timeline { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; } #timeline b { flex: none; min-width: 26px; height: 26px; font: 11px var(--mono); display: grid; place-items: center; border-radius: 3px; background: #12283b; color: var(--m); cursor: pointer; border: 1px solid transparent; font-weight: 400; }
+#timeline b.cur { border-color: #fff; color: #fff; } #timeline b.alarm { background: #4a3410; color: var(--amber); } #timeline b.rej { background: #4a1c1a; color: var(--red); } #timeline b.recal { background: #0f3d38; color: var(--teal); }
+#evt { font-size: 13.5px; color: var(--m); margin-top: 6px; min-height: 20px; line-height: 1.45; } #evt b { color: var(--t); font-family: var(--mono); font-weight: 400; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; } th, td { padding: 4px 7px; text-align: right; border-bottom: 1px solid var(--l); font-family: var(--mono); } th:first-child, td:first-child { text-align: left; font-family: var(--sans); } th { color: var(--m); font-weight: 400; font-size: 11.5px; } tr.sel td { color: var(--teal); }
+.note { font-size: 12px; color: var(--m); line-height: 1.5; margin-top: 6px; } .back { margin-left: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LunarProspector｜月球资源主动勘探概念验证</h1><span class="syn">SYNTHETIC OBSERVATIONS · 合成观测</span>
+  <span class="kv">目标 <b>原位利用候选区筛选（适用性代理指标）</b></span>
+  <span class="kv">预算 <b id="budget">–</b></span><span class="kv">状态 <b id="status">计算中…</b></span>
+  <span class="kv">种子 <select id="seed"></select></span>
+</header>
+<main>
+  <section class="card"><h2>后验均值：工艺适用性代理指标（归一化）</h2><div class="sub">底图：NASA LOLA Site20 真实地形（非任务确定工作区）；彩色覆盖：由合成观测计算的后验均值；● 已测点 ○ 候选点 ✕ 坡度不可达</div>
+    <canvas id="cMean" width="720" height="720"></canvas><div class="legend">0.1<i style="background:linear-gradient(90deg,#2b3a67,#3f7f93,#9fbf8f,#e9c46a,#e76f51)"></i>0.9　阈值 τ=0.6</div></section>
+  <section class="card"><h2>后验不确定性（标准差）</h2><div class="sub">同坐标、同色标（跨策略一致）；亮处为证据不足区域。“复盘”可叠加隐藏真值误差（仅评测器可见）。</div>
+    <canvas id="cVar" width="720" height="720"></canvas><div class="legend">0<i style="background:linear-gradient(90deg,#0b1026,#3b2f7a,#7b4fb5,#c58be0,#f3e3ff)"></i>0.2</div></section>
+  <section class="card dec" id="dec"></section>
+</main>
+<footer>
+  <div>
+    <div class="ctrl">
+      <button data-p="fixed">Fixed 固定路线</button><button data-p="voi">VoI 信息价值</button><button data-p="adaptive">Adaptive 自适应原型</button>
+      <span style="width:10px"></span><button id="play">▶ 播放</button><button id="step">单步 ›</button><button id="reset">↺ 重置</button>
+      <button id="truth">复盘：显示真值误差</button><button id="export">导出 trace / metrics</button>
+      <button class="back" id="back">← 返回 Slides</button>
+    </div>
+    <div id="timeline"></div><div id="evt"></div>
+  </div>
+  <div>
+    <table id="mt"></table>
+    <div class="note">同一场景、同一初始信念、同一预算与工具集。三种策略均为<b style="color:#f0b451">确定性程序，不是 LLM Agent</b>；资源场与全部观测为合成数据，结果不代表真实月面资源。统计表见 data/metrics.json（30 组配对种子）。</div>
+  </div>
+</footer>
+<script src="lp-terrain.js"></script><script src="lp-core.js"></script><script src="lp-metrics.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = LPCore, T = LP_TERRAIN, R = null, pol = 'voi', k = 0, timer = null, showTruth = false, hill = new Image(), hillOk = false;
+  hill.onload = function () { hillOk = true; draw(); }; hill.src = '../../assets/lunar/lola-site20-hillshade.jpg';
+  var $ = function (id) { return document.getElementById(id); };
+  function ramp(stops, t) { t = Math.max(0, Math.min(1, t)); var x = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i, a = stops[i], b = stops[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  var MEAN = [[43,58,103],[63,127,147],[159,191,143],[233,196,106],[231,111,81]], VAR = [[11,16,38],[59,47,122],[123,79,181],[197,139,224],[243,227,255]];
+  function steps() { return R.runs[pol].snapshots; }
+  function compute(seed) { $('status').textContent = '计算中…'; setTimeout(function () { R = C.runAll(seed, T); k = 0; $('budget').textContent = R.scenario.cfg.budget + '（保留 ' + R.scenario.cfg.reserve + '）示例能量单位'; render(); }, 20); }
+  function drawGrid(cv, vals, stops, lo, hi, snap) {
+    var g = cv.getContext('2d'), n = R.scenario.n, s = cv.width / n; g.clearRect(0, 0, cv.width, cv.height);
+    if (hillOk) g.drawImage(hill, 0, 0, cv.width, cv.height); else { g.fillStyle = '#222'; g.fillRect(0, 0, cv.width, cv.height); }
+    for (var i = 0; i < vals.length; i++) { var c = ramp(stops, (vals[i] - lo) / (hi - lo)), x = (i % n) * s, y = Math.floor(i / n) * s; g.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',0.68)'; g.fillRect(x, y, s + .5, s + .5); }
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.2;
+    for (var j = 0; j < R.scenario.N; j++) if (!R.scenario.reachable[j]) { var cx = (j % n + .5) * s, cy = (Math.floor(j / n) + .5) * s; g.beginPath(); g.moveTo(cx - 4, cy - 4); g.lineTo(cx + 4, cy + 4); g.moveTo(cx + 4, cy - 4); g.lineTo(cx - 4, cy + 4); g.strokeStyle = 'rgba(0,0,0,.55)'; g.stroke(); }
+    g.strokeStyle = 'rgba(255,255,255,.45)'; R.scenario.candidates.forEach(function (c) { g.beginPath(); g.arc((c % n + .5) * s, (Math.floor(c / n) + .5) * s, 3, 0, 7); g.stroke(); });
+    // path of executed measurements up to the current snapshot
+    var tr = R.runs[pol].trace, pts = [R.scenario.base]; tr.forEach(function (e) { if (e.observation && e.seq <= snap.seq) pts.push(e.observation.site); });
+    g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); pts.forEach(function (p, q) { var px = (p % n + .5) * s, py = (Math.floor(p / n) + .5) * s; q ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke();
+    pts.forEach(function (p, q) { g.beginPath(); g.arc((p % n + .5) * s, (Math.floor(p / n) + .5) * s, q === pts.length - 1 ? 8 : 5, 0, 7); g.fillStyle = q === pts.length - 1 ? '#fff' : '#0b1b2b'; g.fill(); g.strokeStyle = '#fff'; g.stroke(); });
+  }
+  function draw() { if (!R) return; var sn = steps()[k]; drawGrid($('cMean'), sn.mean, MEAN, 0.1, 0.9, sn);
+    var sd = sn.variance.map(Math.sqrt); if (showTruth) { var f = R.scenario._truth.f; drawGrid($('cVar'), sn.mean.map(function (m, i) { return Math.abs(m - f[i]); }), [[10,20,30],[120,60,40],[230,90,70],[255,200,180]], 0, 0.3, sn); } else drawGrid($('cVar'), sd, VAR, 0, 0.2, sn); }
+  function eventFor(sn) { var tr = R.runs[pol].trace, e = null; for (var i = 0; i < tr.length; i++) if (tr[i].seq <= sn.seq) e = tr[i]; return e; }
+  function render() {
+    if (!R) return; var run = R.runs[pol], sn = steps()[k], e = eventFor(sn), cfg = R.scenario.cfg;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (b) { b.classList.toggle('on', b.getAttribute('data-p') === pol); });
+    $('status').textContent = k === steps().length - 1 ? '已终止：' + run.termination : '正在勘探 · 步 ' + k + '/' + (steps().length - 1) + ' · 已用 ' + sn.spent.toFixed(1);
+    var tl = ''; steps().forEach(function (s, i) { var ev = eventFor(s), cls = i === k ? 'cur' : ''; var near = run.trace.filter(function (t) { return t.seq <= s.seq && (i === 0 || t.seq > steps()[i - 1].seq); });
+      if (near.some(function (t) { return /alarm|quarantine|escalation/.test(t.event_type); })) cls += ' alarm'; if (near.some(function (t) { return t.event_type === 'action.rejected'; })) cls += ' rej'; if (near.some(function (t) { return t.event_type === 'model.recalibrated'; })) cls += ' recal';
+      tl += '<b class="' + cls + '" data-k="' + i + '" title="' + s.label + '">' + i + '</b>'; }); $('timeline').innerHTML = tl;
+    var win = run.trace.filter(function (t) { return t.seq <= sn.seq && (k === 0 || t.seq > steps()[k - 1].seq); });
+    $('evt').innerHTML = win.map(function (t) { return '<b>#' + t.seq + ' ' + t.event_type + '</b> ' + (t.reason || ''); }).join('<br>');
+    var o = e && e.observation, a = e && e.selected_action, chk = e && e.constraint_check, h = '';
+    h += '<h3>当前证据</h3><p>' + (o ? cfg.tools[o.tool].label + ' @ 格 ' + o.site + '：读数 <span style="font-family:var(--mono)">' + o.y.toFixed(3) + '</span>，模型预测 ' + o.predicted_mean.toFixed(3) + ' ± ' + o.predicted_sd.toFixed(3) + '，标准化残差 z=' + o.z.toFixed(2) : '先验 + 轨道粗观测（合成）：只说明“可能”，多数区域证据不足。') + '</p>';
+    var hy = win.filter(function (t) { return t.hypotheses; })[0] || run.trace.filter(function (t) { return t.hypotheses && t.seq <= sn.seq; }).pop();
+    h += '<h3>竞争解释</h3><div class="hyp">' + (hy ? hy.hypotheses.map(function (x) { return '<span class="' + (x.supported ? 'y' : '') + '">' + (x.id === 'instrument_bias' ? '仪器偏差' : '资源确实偏高') + (x.supported ? ' · 被支持' : '') + '</span>'; }).join('') : '<span>资源确实偏高</span><span>仪器偏差</span>') + '</div>' + (hy ? '<p style="font-size:12.5px;color:#8ea3b5;margin-top:4px">' + hy.reason + '</p>' : '');
+    h += '<h3>本步动作与理由</h3><p class="bigact">' + (a ? (a.type === 'recalibrate' ? '重新校准光谱传感器' : a.type === 'abstain' ? '停用可疑传感器并上报' : cfg.tools[a.tool].label + ' → 格 ' + a.site) : (e ? e.event_type : '')) + '</p><p style="font-size:13px;color:#8ea3b5">' + (e ? e.reason : '') + '</p>';
+    h += '<h3>确定性验证门</h3><div class="gate">' + (chk ? chk.checks.map(function (c) { return '<span class="' + (c.ok ? 'ok' : 'no') + '">' + (c.ok ? '✓' : '✗') + ' ' + c.name + '</span> <span style="color:#6f8598">' + c.detail + '</span>'; }).join('<br>') : '<span style="color:#6f8598">本事件无执行动作</span>') + '</div>';
+    var ps = e ? e.posterior_summary : null; h += '<h3>信念摘要</h3><p style="font:13px var(--mono)">平均后验方差 ' + (ps ? ps.mean_var_f.toFixed(5) : '') + '<br>校准偏置估计 ' + (ps ? ps.cal_offset_mean.toFixed(3) + ' ± ' + ps.cal_offset_sd.toFixed(3) : '') + '</p>';
+    $('dec').innerHTML = h;
+    var f3 = function (x) { return x == null ? '–' : x.toFixed(3); }, rows = '<tr><th>同预算对比（种子 ' + R.scenario.seed + '）</th><th>RMSE</th><th>90%覆盖</th><th>已判定</th><th>错判率</th><th>成本</th><th>观测</th><th>弃用证据</th><th>拒绝</th></tr>';
+    rows += '<tr><td>初始信念</td><td>' + f3(R.initial.rmse) + '</td><td>' + R.initial.coverage90.toFixed(2) + '</td><td>' + R.initial.decided_fraction.toFixed(2) + '</td><td>' + f3(R.initial.wrong_decision_rate) + '</td><td>0</td><td>0</td><td>–</td><td>–</td></tr>';
+    ['fixed', 'voi', 'adaptive'].forEach(function (p) { var m = R.metrics[p]; rows += '<tr class="' + (p === pol ? 'sel' : '') + '"><td>' + C.POLICIES[p].label + '</td><td>' + f3(m.rmse) + '</td><td>' + m.coverage90.toFixed(2) + '</td><td>' + m.decided_fraction.toFixed(2) + '</td><td>' + f3(m.wrong_decision_rate) + '</td><td>' + m.cost_spent.toFixed(1) + '</td><td>' + m.observations + '</td><td>' + m.evidence_discarded + '</td><td>' + m.actions_rejected + '</td></tr>'; });
+    $('mt').innerHTML = rows; draw();
+  }
+  function stop() { clearInterval(timer); timer = null; $('play').textContent = '▶ 播放'; }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!R && t.id !== 'back') return;
+    if (t.getAttribute('data-p')) { pol = t.getAttribute('data-p'); k = Math.min(k, steps().length - 1); render(); }
+    else if (t.getAttribute('data-k')) { k = +t.getAttribute('data-k'); render(); }
+    else if (t.id === 'step') { stop(); k = Math.min(k + 1, steps().length - 1); render(); }
+    else if (t.id === 'reset') { stop(); k = 0; showTruth = false; $('truth').classList.remove('on'); render(); }
+    else if (t.id === 'play') { if (timer) return stop(); if (k >= steps().length - 1) k = 0; $('play').textContent = '❚❚ 暂停'; timer = setInterval(function () { if (k >= steps().length - 1) return stop(); k++; render(); }, 900); render(); }
+    else if (t.id === 'truth') { showTruth = !showTruth; t.classList.toggle('on', showTruth); draw(); }
+    else if (t.id === 'back') { if (window.parent !== window) window.parent.postMessage('deck:close-demo', '*'); else history.back(); }
+    else if (t.id === 'export') { var out = { scenario: C.publicScenario(R.scenario), metrics: R.metrics, initial: R.initial, traces: {} }; ['fixed', 'voi', 'adaptive'].forEach(function (p) { out.traces[p] = R.runs[p].trace; });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'lunar-prospector-' + R.scenario.scenario_id + '.json'; a.click(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage('deck:close-demo', '*'); if (e.key === ' ') { e.preventDefault(); $('play').click(); } if (e.key === 'ArrowRight') $('step').click(); });
+  var sel = $('seed'), q = /[?&]seed=(\d+)/.exec(location.search), s0 = q ? +q[1] : (window.LP_METRICS ? LP_METRICS.demo_seed : 7);
+  for (var s = 1; s <= 30; s++) { var op = document.createElement('option'); op.value = s; op.textContent = s; if (s === s0) op.selected = true; sel.appendChild(op); }
+  sel.addEventListener('change', function () { stop(); compute(+sel.value); });
+  var qp = /[?&]policy=(\w+)/.exec(location.search); if (qp && C.POLICIES[qp[1]]) pol = qp[1];
+  var qk = /[?&]step=(\d+)/.exec(location.search); compute(s0); if (qk) setTimeout(function () { k = Math.min(+qk[1], steps().length - 1); render(); }, 1500);
+  window.LP_UI = { state: function () { return { ready: !!R, pol: pol, k: k, steps: R ? steps().length : 0 }; } };
+})();
+</script>
+</body>
+</html>

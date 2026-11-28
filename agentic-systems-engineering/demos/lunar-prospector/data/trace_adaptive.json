@@ -1,0 +1,1526 @@
+[
+ {
+  "event_type": "mission.started",
+  "state_before": null,
+  "observation_id": null,
+  "evidence_ref": [],
+  "selected_action": null,
+  "reason": "共享初始信念：先验 + 轨道粗观测（合成）",
+  "constraint_check": null,
+  "cost": 0,
+  "posterior_summary": {
+   "mean_f": 0.47085413563361134,
+   "mean_var_f": 0.010211594779427383,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 275,
+   "spent": 0,
+   "remaining": 60,
+   "action_index": 0,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "seq": 0,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 275,
+   "spent": 0,
+   "remaining": 60,
+   "action_index": 0,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-00",
+  "evidence_ref": [
+   "ev-adaptive-00"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 179
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.3012，cost=4.80",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "179"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "4.80 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "0 < 60"
+    }
+   ],
+   "cost": 4.8
+  },
+  "cost": 4.8,
+  "observation": {
+   "tool": "contact",
+   "site": 179,
+   "y": 0.5335,
+   "predicted_mean": 0.48958,
+   "predicted_sd": 0.10897,
+   "z": 0.403
+  },
+  "utility": 0.06274032636610154,
+  "posterior_summary": {
+   "mean_f": 0.47722191069798625,
+   "mean_var_f": 0.009650555431624451,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 179,
+   "spent": 4.8,
+   "remaining": 55.2,
+   "action_index": 1,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "seq": 1,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 179,
+   "spent": 4.8,
+   "remaining": 55.2,
+   "action_index": 1,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-01",
+  "evidence_ref": [
+   "ev-adaptive-01"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 125
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.2772，cost=5.26",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "125"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "10.06 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "1 < 60"
+    }
+   ],
+   "cost": 5.264911064067352
+  },
+  "cost": 5.264911064067352,
+  "observation": {
+   "tool": "contact",
+   "site": 125,
+   "y": 0.64291,
+   "predicted_mean": 0.62472,
+   "predicted_sd": 0.10896,
+   "z": 0.167
+  },
+  "utility": 0.05264338086960312,
+  "posterior_summary": {
+   "mean_f": 0.47889833655587677,
+   "mean_var_f": 0.009216894642829473,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 125,
+   "spent": 10.0649,
+   "remaining": 49.9351,
+   "action_index": 2,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "seq": 2,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 125,
+   "spent": 10.0649,
+   "remaining": 49.9351,
+   "action_index": 2,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-02",
+  "evidence_ref": [
+   "ev-adaptive-02"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 267
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.2433，cost=5.26",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "267"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "15.33 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "2 < 60"
+    }
+   ],
+   "cost": 5.264911064067352
+  },
+  "cost": 5.264911064067352,
+  "observation": {
+   "tool": "contact",
+   "site": 267,
+   "y": 0.55251,
+   "predicted_mean": 0.59401,
+   "predicted_sd": 0.108,
+   "z": -0.384
+  },
+  "utility": 0.04621470114982849,
+  "posterior_summary": {
+   "mean_f": 0.47515868076684664,
+   "mean_var_f": 0.008816842685063577,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 267,
+   "spent": 15.3298,
+   "remaining": 44.6702,
+   "action_index": 3,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "seq": 3,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 267,
+   "spent": 15.3298,
+   "remaining": 44.6702,
+   "action_index": 3,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-03",
+  "evidence_ref": [
+   "ev-adaptive-03"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 137
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.2633，cost=7.05",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "137"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "22.38 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "3 < 60"
+    }
+   ],
+   "cost": 7.046309242345563
+  },
+  "cost": 7.046309242345563,
+  "observation": {
+   "tool": "contact",
+   "site": 137,
+   "y": 0.48445,
+   "predicted_mean": 0.54023,
+   "predicted_sd": 0.10811,
+   "z": -0.516
+  },
+  "utility": 0.0373638683802566,
+  "posterior_summary": {
+   "mean_f": 0.46972519845700345,
+   "mean_var_f": 0.008375711915848582,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 137,
+   "spent": 22.3761,
+   "remaining": 37.6239,
+   "action_index": 4,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "seq": 4,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 137,
+   "spent": 22.3761,
+   "remaining": 37.6239,
+   "action_index": 4,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-04",
+  "evidence_ref": [
+   "ev-adaptive-04"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 35
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.1638，cost=5.44",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "35"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "27.82 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "4 < 60"
+    }
+   ],
+   "cost": 5.442220510185596
+  },
+  "cost": 5.442220510185596,
+  "observation": {
+   "tool": "contact",
+   "site": 35,
+   "y": 0.58829,
+   "predicted_mean": 0.5317,
+   "predicted_sd": 0.10897,
+   "z": 0.519
+  },
+  "utility": 0.03009495906634901,
+  "posterior_summary": {
+   "mean_f": 0.47252967591649475,
+   "mean_var_f": 0.00811063409479475,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 35,
+   "spent": 27.8184,
+   "remaining": 32.1816,
+   "action_index": 5,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "seq": 5,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.gated",
+  "state_before": {
+   "position": 35,
+   "spent": 27.8184,
+   "remaining": 32.1816,
+   "action_index": 5,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-05",
+  "evidence_ref": [
+   "ev-adaptive-05"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "spec",
+   "site": 31
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.0509，cost=1.80｜残差超过门限 |z|>3.5，该观测不进入信念",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "31"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "29.62 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "5 < 60"
+    }
+   ],
+   "cost": 1.8
+  },
+  "cost": 1.8,
+  "observation": {
+   "tool": "spec",
+   "site": 31,
+   "y": 0.8752,
+   "predicted_mean": 0.53843,
+   "predicted_sd": 0.09009,
+   "z": 3.738
+  },
+  "utility": 0.028299643371029956,
+  "posterior_summary": {
+   "mean_f": 0.47252967591649475,
+   "mean_var_f": 0.00811063409479475,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 31,
+   "spent": 29.6184,
+   "remaining": 30.3816,
+   "action_index": 6,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 3.238
+  },
+  "seq": 6,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 31,
+   "spent": 29.6184,
+   "remaining": 30.3816,
+   "action_index": 6,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 3.238
+  },
+  "observation_id": "obs-adaptive-06",
+  "evidence_ref": [
+   "ev-adaptive-06"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "spec",
+   "site": 31
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.0509，cost=1.00",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "31"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "30.62 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "6 < 60"
+    }
+   ],
+   "cost": 1
+  },
+  "cost": 1,
+  "observation": {
+   "tool": "spec",
+   "site": 31,
+   "y": 0.72722,
+   "predicted_mean": 0.53843,
+   "predicted_sd": 0.09009,
+   "z": 2.096
+  },
+  "utility": 0.05093933542816187,
+  "posterior_summary": {
+   "mean_f": 0.4746563409148957,
+   "mean_var_f": 0.008032944487555689,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 31,
+   "spent": 30.6184,
+   "remaining": 29.3816,
+   "action_index": 7,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 4.834
+  },
+  "seq": 7,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "mismatch.alarm",
+  "state_before": {
+   "position": 31,
+   "spent": 29.6184,
+   "remaining": 30.3816,
+   "action_index": 6,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 3.238
+  },
+  "observation_id": "obs-adaptive-06",
+  "evidence_ref": [
+   "ev-adaptive-06"
+  ],
+  "selected_action": null,
+  "reason": "光谱传感器残差 CUSUM 超过告警阈值 4；估计变化点为第 5 个动作",
+  "constraint_check": null,
+  "cost": 0,
+  "posterior_summary": {
+   "mean_f": 0.4746563409148957,
+   "mean_var_f": 0.008032944487555689,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 31,
+   "spent": 30.6184,
+   "remaining": 29.3816,
+   "action_index": 7,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 4.834
+  },
+  "seq": 8,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 31,
+   "spent": 30.6184,
+   "remaining": 29.3816,
+   "action_index": 7,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 4.834
+  },
+  "observation_id": "obs-adaptive-07",
+  "evidence_ref": [
+   "ev-adaptive-07"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 31
+  },
+  "reason": "失配诊断：在同一测点做独立接触式测量，区分“资源确实偏高”与“光谱仪器偏差”两种解释",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "31"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "34.62 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "7 < 60"
+    }
+   ],
+   "cost": 4
+  },
+  "cost": 4,
+  "observation": {
+   "tool": "contact",
+   "site": 31,
+   "y": 0.58197,
+   "predicted_mean": 0.6663,
+   "predicted_sd": 0.08273,
+   "z": -1.019
+  },
+  "utility": null,
+  "posterior_summary": {
+   "mean_f": 0.4723207091153347,
+   "mean_var_f": 0.007931242643077112,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 31,
+   "spent": 34.6184,
+   "remaining": 25.3816,
+   "action_index": 8,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 4.834
+  },
+  "seq": 9,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "mismatch.diagnosed",
+  "state_before": {
+   "position": 31,
+   "spent": 30.6184,
+   "remaining": 29.3816,
+   "action_index": 7,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 4.834
+  },
+  "observation_id": "obs-adaptive-07",
+  "evidence_ref": [
+   "ev-adaptive-06",
+   "ev-adaptive-07"
+  ],
+  "selected_action": null,
+  "reason": "配对差 d=0.145，标准化 z_d=1.29：不支持仪器偏差，保留“资源确实变化”解释",
+  "hypotheses": [
+   {
+    "id": "resource_truly_higher",
+    "supported": true
+   },
+   {
+    "id": "instrument_bias",
+    "supported": false
+   }
+  ],
+  "constraint_check": null,
+  "cost": 0,
+  "posterior_summary": {
+   "mean_f": 0.4723207091153347,
+   "mean_var_f": 0.007931242643077112,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 31,
+   "spent": 34.6184,
+   "remaining": 25.3816,
+   "action_index": 8,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 4.834
+  },
+  "seq": 10,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.gated",
+  "state_before": {
+   "position": 31,
+   "spent": 34.6184,
+   "remaining": 25.3816,
+   "action_index": 8,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-08",
+  "evidence_ref": [
+   "ev-adaptive-08"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "spec",
+   "site": 25
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.0601，cost=2.20｜残差超过门限 |z|>3.5，该观测不进入信念",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "25"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "36.82 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "8 < 60"
+    }
+   ],
+   "cost": 2.2
+  },
+  "cost": 2.2,
+  "observation": {
+   "tool": "spec",
+   "site": 25,
+   "y": 0.96141,
+   "predicted_mean": 0.60472,
+   "predicted_sd": 0.09837,
+   "z": 3.626
+  },
+  "utility": 0.02732741151653544,
+  "posterior_summary": {
+   "mean_f": 0.4723207091153347,
+   "mean_var_f": 0.007931242643077112,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 25,
+   "spent": 36.8184,
+   "remaining": 23.1816,
+   "action_index": 9,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 3.126
+  },
+  "seq": 11,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 25,
+   "spent": 36.8184,
+   "remaining": 23.1816,
+   "action_index": 9,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 3.126
+  },
+  "observation_id": "obs-adaptive-09",
+  "evidence_ref": [
+   "ev-adaptive-09"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "spec",
+   "site": 25
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.0601，cost=1.00",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "25"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "37.82 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "9 < 60"
+    }
+   ],
+   "cost": 1
+  },
+  "cost": 1,
+  "observation": {
+   "tool": "spec",
+   "site": 25,
+   "y": 0.85539,
+   "predicted_mean": 0.60472,
+   "predicted_sd": 0.09837,
+   "z": 2.548
+  },
+  "utility": 0.06012027254351695,
+  "posterior_summary": {
+   "mean_f": 0.4767033791545416,
+   "mean_var_f": 0.00783982512625938,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 25,
+   "spent": 37.8184,
+   "remaining": 22.1816,
+   "action_index": 10,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "seq": 12,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "mismatch.alarm",
+  "state_before": {
+   "position": 25,
+   "spent": 36.8184,
+   "remaining": 23.1816,
+   "action_index": 9,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 3.126
+  },
+  "observation_id": "obs-adaptive-09",
+  "evidence_ref": [
+   "ev-adaptive-09"
+  ],
+  "selected_action": null,
+  "reason": "光谱传感器残差 CUSUM 超过告警阈值 4；估计变化点为第 8 个动作",
+  "constraint_check": null,
+  "cost": 0,
+  "posterior_summary": {
+   "mean_f": 0.4767033791545416,
+   "mean_var_f": 0.00783982512625938,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 25,
+   "spent": 37.8184,
+   "remaining": 22.1816,
+   "action_index": 10,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "seq": 13,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 25,
+   "spent": 37.8184,
+   "remaining": 22.1816,
+   "action_index": 10,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "observation_id": "obs-adaptive-10",
+  "evidence_ref": [
+   "ev-adaptive-10"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 25
+  },
+  "reason": "失配诊断：在同一测点做独立接触式测量，区分“资源确实偏高”与“光谱仪器偏差”两种解释",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "25"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "41.82 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "10 < 60"
+    }
+   ],
+   "cost": 4
+  },
+  "cost": 4,
+  "observation": {
+   "tool": "contact",
+   "site": 25,
+   "y": 0.51264,
+   "predicted_mean": 0.73461,
+   "predicted_sd": 0.08985,
+   "z": -2.47
+  },
+  "utility": null,
+  "posterior_summary": {
+   "mean_f": 0.4707186216963928,
+   "mean_var_f": 0.007726063984977141,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 25,
+   "spent": 41.8184,
+   "remaining": 18.1816,
+   "action_index": 11,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "seq": 14,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "mismatch.diagnosed",
+  "state_before": {
+   "position": 25,
+   "spent": 37.8184,
+   "remaining": 22.1816,
+   "action_index": 10,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "observation_id": "obs-adaptive-10",
+  "evidence_ref": [
+   "ev-adaptive-09",
+   "ev-adaptive-10"
+  ],
+  "selected_action": null,
+  "reason": "配对差 d=0.343，标准化 z_d=2.14：支持“仪器偏差”",
+  "hypotheses": [
+   {
+    "id": "resource_truly_higher",
+    "supported": false
+   },
+   {
+    "id": "instrument_bias",
+    "supported": true
+   }
+  ],
+  "constraint_check": null,
+  "cost": 0,
+  "posterior_summary": {
+   "mean_f": 0.4707186216963928,
+   "mean_var_f": 0.007726063984977141,
+   "cal_offset_mean": 0,
+   "cal_offset_sd": 0
+  },
+  "state_after": {
+   "position": 25,
+   "spent": 41.8184,
+   "remaining": 18.1816,
+   "action_index": 11,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "seq": 15,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "model.recalibrated",
+  "state_before": {
+   "position": 25,
+   "spent": 41.8184,
+   "remaining": 18.1816,
+   "action_index": 11,
+   "disabled_tools": [],
+   "calibration_open": false,
+   "cusum": 5.174
+  },
+  "observation_id": null,
+  "evidence_ref": [
+   "ev-adaptive-09"
+  ],
+  "selected_action": {
+   "type": "recalibrate",
+   "tool": "spec"
+  },
+  "reason": "独立测量支持“仪器偏差”解释：申请重新校准，打开校准偏置状态并重算受影响证据",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "43.82 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "11 < 60"
+    }
+   ],
+   "cost": 2
+  },
+  "cost": 2,
+  "posterior_summary": {
+   "mean_f": 0.470982741174455,
+   "mean_var_f": 0.007736355881267658,
+   "cal_offset_mean": 0.25911561839721103,
+   "cal_offset_sd": 0.07607714899309241
+  },
+  "state_after": {
+   "position": 25,
+   "spent": 43.8184,
+   "remaining": 16.1816,
+   "action_index": 12,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0
+  },
+  "seq": 16,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 25,
+   "spent": 43.8184,
+   "remaining": 16.1816,
+   "action_index": 12,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-12",
+  "evidence_ref": [
+   "ev-adaptive-12"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "spec",
+   "site": 121
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.0431，cost=1.80",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "121"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "45.62 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "12 < 60"
+    }
+   ],
+   "cost": 1.8
+  },
+  "cost": 1.8,
+  "observation": {
+   "tool": "spec",
+   "site": 121,
+   "y": 1.05042,
+   "predicted_mean": 1.02091,
+   "predicted_sd": 0.11299,
+   "z": 0.261
+  },
+  "utility": 0.0239246703400556,
+  "posterior_summary": {
+   "mean_f": 0.4713565804137606,
+   "mean_var_f": 0.007663495771643783,
+   "cal_offset_mean": 0.2711136881876614,
+   "cal_offset_sd": 0.06064205916417042
+  },
+  "state_after": {
+   "position": 121,
+   "spent": 45.6184,
+   "remaining": 14.3816,
+   "action_index": 13,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0
+  },
+  "seq": 17,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 121,
+   "spent": 45.6184,
+   "remaining": 14.3816,
+   "action_index": 13,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-13",
+  "evidence_ref": [
+   "ev-adaptive-13"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "contact",
+   "site": 321
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.1608，cost=6.26",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "contact"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "321"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "51.88 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "13 < 60"
+    }
+   ],
+   "cost": 6.262741699796953
+  },
+  "cost": 6.262741699796953,
+  "observation": {
+   "tool": "contact",
+   "site": 321,
+   "y": 0.41988,
+   "predicted_mean": 0.40752,
+   "predicted_sd": 0.10501,
+   "z": 0.118
+  },
+  "utility": 0.025674147348823673,
+  "posterior_summary": {
+   "mean_f": 0.47266778356314393,
+   "mean_var_f": 0.007263557964758348,
+   "cal_offset_mean": 0.27092920852350977,
+   "cal_offset_sd": 0.060621808581149045
+  },
+  "state_after": {
+   "position": 321,
+   "spent": 51.8811,
+   "remaining": 8.1189,
+   "action_index": 14,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0
+  },
+  "seq": 18,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "observation.assimilated",
+  "state_before": {
+   "position": 321,
+   "spent": 51.8811,
+   "remaining": 8.1189,
+   "action_index": 14,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0
+  },
+  "observation_id": "obs-adaptive-14",
+  "evidence_ref": [
+   "ev-adaptive-14"
+  ],
+  "selected_action": {
+   "type": "measure",
+   "tool": "spec",
+   "site": 271
+  },
+  "reason": "单位成本期望不确定性下降最大（决策阈值附近加权）：gain=0.0286，cost=1.57",
+  "constraint_check": {
+   "ok": true,
+   "checks": [
+    {
+     "name": "known_tool",
+     "ok": true,
+     "detail": "spec"
+    },
+    {
+     "name": "site_in_grid",
+     "ok": true,
+     "detail": "271"
+    },
+    {
+     "name": "site_reachable",
+     "ok": true,
+     "detail": "slope limit 12 deg"
+    },
+    {
+     "name": "tool_enabled",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "budget_with_reserve",
+     "ok": true,
+     "detail": "53.45 <= 54"
+    },
+    {
+     "name": "step_limit",
+     "ok": true,
+     "detail": "14 < 60"
+    }
+   ],
+   "cost": 1.5656854249492382
+  },
+  "cost": 1.5656854249492382,
+  "observation": {
+   "tool": "spec",
+   "site": 271,
+   "y": 0.85433,
+   "predicted_mean": 0.72726,
+   "predicted_sd": 0.10193,
+   "z": 1.247
+  },
+  "utility": 0.018236975784768978,
+  "posterior_summary": {
+   "mean_f": 0.47038930645336385,
+   "mean_var_f": 0.0072078919986611435,
+   "cal_offset_mean": 0.31680918275784675,
+   "cal_offset_sd": 0.04817218224228076
+  },
+  "state_after": {
+   "position": 271,
+   "spent": 53.4468,
+   "remaining": 6.5532,
+   "action_index": 15,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0.747
+  },
+  "seq": 19,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ },
+ {
+  "event_type": "mission.terminated",
+  "state_before": {
+   "position": 271,
+   "spent": 53.4468,
+   "remaining": 6.5532,
+   "action_index": 15,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0.747
+  },
+  "observation_id": null,
+  "evidence_ref": [],
+  "selected_action": null,
+  "reason": "budget_reserve_reached",
+  "constraint_check": null,
+  "cost": 0,
+  "posterior_summary": {
+   "mean_f": 0.47038930645336385,
+   "mean_var_f": 0.0072078919986611435,
+   "cal_offset_mean": 0.31680918275784675,
+   "cal_offset_sd": 0.04817218224228076
+  },
+  "state_after": {
+   "position": 271,
+   "spent": 53.4468,
+   "remaining": 6.5532,
+   "action_index": 15,
+   "disabled_tools": [],
+   "calibration_open": true,
+   "cusum": 0.747
+  },
+  "seq": 20,
+  "scenario_id": "lp-seed-7",
+  "policy": "adaptive",
+  "schema": "lunar-prospector-trace/0.1.0"
+ }
+]
